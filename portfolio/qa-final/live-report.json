@@ -12,10 +12,15 @@
     },
     "css": [
       "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
-      "assets/portfolio.css?v=12"
+      "assets/portfolio.css?v=13"
     ],
     "scrollWidth": 1440,
-    "viewportWidth": 1440
+    "viewportWidth": 1440,
+    "font": "\"Open Sans\", Arial, sans-serif",
+    "bodySize": "20px",
+    "bodyWeight": "500",
+    "titleSize": "48px",
+    "subtitleSize": "32px"
   },
   {
     "file": "artifact-1.html",
@@ -30,10 +35,15 @@
     },
     "css": [
       "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
-      "assets/portfolio.css?v=12"
+      "assets/portfolio.css?v=13"
     ],
     "scrollWidth": 1440,
-    "viewportWidth": 1440
+    "viewportWidth": 1440,
+    "font": "\"Open Sans\", Arial, sans-serif",
+    "bodySize": "20px",
+    "bodyWeight": "500",
+    "titleSize": "48px",
+    "subtitleSize": "32px"
   },
   {
     "file": "artifact-2.html",
@@ -48,10 +58,15 @@
     },
     "css": [
       "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
-      "assets/portfolio.css?v=12"
+      "assets/portfolio.css?v=13"
     ],
     "scrollWidth": 1440,
-    "viewportWidth": 1440
+    "viewportWidth": 1440,
+    "font": "\"Open Sans\", Arial, sans-serif",
+    "bodySize": "20px",
+    "bodyWeight": "500",
+    "titleSize": "48px",
+    "subtitleSize": "32px"
   },
   {
     "file": "artifact-3.html",
@@ -66,10 +81,15 @@
     },
     "css": [
       "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
-      "assets/portfolio.css?v=12"
+      "assets/portfolio.css?v=13"
     ],
     "scrollWidth": 1440,
-    "viewportWidth": 1440
+    "viewportWidth": 1440,
+    "font": "\"Open Sans\", Arial, sans-serif",
+    "bodySize": "20px",
+    "bodyWeight": "500",
+    "titleSize": "48px",
+    "subtitleSize": "32px"
   },
   {
     "file": "artifact-4.html",
@@ -84,10 +104,15 @@
     },
     "css": [
       "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
-      "assets/portfolio.css?v=12"
+      "assets/portfolio.css?v=13"
     ],
     "scrollWidth": 1440,
-    "viewportWidth": 1440
+    "viewportWidth": 1440,
+    "font": "\"Open Sans\", Arial, sans-serif",
+    "bodySize": "20px",
+    "bodyWeight": "500",
+    "titleSize": "48px",
+    "subtitleSize": "32px"
   },
   {
     "file": "artifact-5.html",
@@ -102,9 +127,14 @@
     },
     "css": [
       "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
-      "assets/portfolio.css?v=12"
+      "assets/portfolio.css?v=13"
     ],
     "scrollWidth": 1440,
-    "viewportWidth": 1440
+    "viewportWidth": 1440,
+    "font": "\"Open Sans\", Arial, sans-serif",
+    "bodySize": "20px",
+    "bodyWeight": "500",
+    "titleSize": "48px",
+    "subtitleSize": "32px"
   }
 ]
