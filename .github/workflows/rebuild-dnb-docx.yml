@@ -1,0 +1,92 @@
+name: Reformat DNB portfolio Word report
+on:
+  push:
+    paths:
+      - .github/workflows/rebuild-dnb-docx.yml
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install document library
+        run: python3 -m pip install --quiet --user python-docx
+      - name: Rebuild source-faithful paragraphs without extraction line breaks
+        run: |
+          python3 - <<'PY'
+          import re, pathlib
+          from docx import Document
+          from docx.shared import Inches,Pt,RGBColor
+          from docx.enum.text import WD_ALIGN_PARAGRAPH
+          from docx.enum.style import WD_STYLE_TYPE
+          path=pathlib.Path("portfolio/assets/docs/dnb-deepfake-case-analysis.docx")
+          old=Document(path)
+          lines=[p.text.strip() for p in old.paragraphs if p.text.strip()]
+          start=["DNB Bank Deepfake Fraud Attempt (2025)","1. Case Study Selection and Summary","Incident:","Date:","Location:","AI Incident Database:","2. Critical Analysis","Ethical Issue","Why I chose this issue:","My thought process:","Potential solution:","3. Reflection on Critical Thinking","My experience in financial technology","In my future approach to AI development","4. Sources Used for Case Study Validation","AI Incident Database. (2025).","BankShift. (2025).","VIGIL Observatory. (2026).","5. AI Use Disclosure","I used ChatGPT"]
+          # Source-derived lines are retained in their original order.
+          merged=[]
+          current=""
+          for line in lines:
+            new=any(line.startswith(p) for p in start)
+            if new and current:
+              merged.append(current)
+              current=""
+            if not current:
+              current=line
+            else:
+              sep="" if current.endswith("-") else " "
+              current+=sep+line
+          if current:merged.append(current)
+          if len(merged)<25:raise ValueError(f"Too few reconstructed paragraphs: {len(merged)}")
+          before_tokens=re.findall(r"[\w]+", " ".join(lines),flags=re.UNICODE)
+          after_tokens=re.findall(r"[\w]+", " ".join(merged),flags=re.UNICODE)
+          if before_tokens!=after_tokens:
+            import difflib
+            diff=list(difflib.unified_diff([str(x) for x in before_tokens],[str(x) for x in after_tokens],n=1))
+            raise ValueError("Content preservation failed: "+" ".join(diff[:10]))
+          doc=Document()
+          sec=doc.sections[0]
+          sec.top_margin=Inches(.8);sec.bottom_margin=Inches(.75)
+          sec.left_margin=Inches(.9);sec.right_margin=Inches(.9)
+          styles=doc.styles
+          normal=styles["Normal"]
+          normal.font.name="Aptos"; normal.font.size=Pt(10.5)
+          normal.paragraph_format.space_after=Pt(8)
+          for i in (1,2,3):
+            h=styles[f"Heading {i}"]
+            h.font.name="Aptos Display";h.font.color.rgb=RGBColor(20,50,77)
+          heading=doc.add_heading("AI Incidents and Ethics",level=0)
+          heading.runs[0].font.color.rgb=RGBColor(20,50,77)
+          for line in merged:
+            if line=="DNB Bank Deepfake Fraud Attempt (2025)":
+              p=doc.add_paragraph(line,style="Subtitle")
+              continue
+            if line.startswith(("1. Case Study Selection and Summary","2. Critical Analysis","3. Reflection on Critical Thinking","4. Sources Used for Case Study Validation","5. AI Use Disclosure")):
+              doc.add_heading(line,level=1)
+            elif line.startswith("Ethical Issue "):
+              doc.add_heading(line,level=2)
+            elif line in ("Why I chose this issue:","My thought process:","Potential solution:"):
+              p=doc.add_paragraph()
+              run=p.add_run(line);run.bold=True
+            elif line.startswith(("Incident:","Date:","Location:","AI Incident Database:")):
+              p=doc.add_paragraph()
+              k,v=line.split(":",1);r=p.add_run(k+":");r.bold=True;p.add_run(v)
+            else:doc.add_paragraph(line)
+          foot=sec.footer.paragraphs[0]
+          foot.alignment=WD_ALIGN_PARAGRAPH.RIGHT
+          foot.add_run("DNB Bank Deepfake Fraud Attempt (2025)")
+          doc.save(path)
+          print("Rebuilt",len(merged),"content blocks, preserved",len(before_tokens),"tokens, bytes",path.stat().st_size)
+          PY
+      - name: Commit reconstructed Word report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add portfolio/assets/docs/dnb-deepfake-case-analysis.docx
+          if ! git diff --cached --quiet; then
+            git commit -m "Restore source-faithful DNB report paragraph structure"
+            git pull --rebase origin main
+            git push
+          fi
