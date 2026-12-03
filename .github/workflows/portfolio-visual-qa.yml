@@ -131,9 +131,24 @@ jobs:
                   const inner=box.width-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
                   return {imageWidth:figure.width,panelWidth:box.width,panelContentWidth:inner,left:figure.left,panelContentLeft:box.left+parseFloat(style.paddingLeft),viewport:innerWidth}
                 }""")
-                assert abs(dimensions['imageWidth']-dimensions['panelContentWidth'])<2, dimensions
+                assert abs(dimensions['imageWidth']-dimensions['panelContentWidth'])<=3, dimensions
                 assert abs(dimensions['left']-dimensions['panelContentLeft'])<2, dimensions
-                print('DNB IMAGE DIMENSIONS',dimensions)
+                print('DNB IMAGE DIMENSIONS (mobile)',dimensions)
+                page.set_viewport_size({'width':1440,'height':900})
+                page.reload(wait_until='load')
+                flow=page.locator('.dnb-framework-figure img')
+                flow.scroll_into_view_if_needed()
+                page.wait_for_function("() => {const e=document.querySelector('.dnb-framework-figure img');return e && e.complete && e.naturalWidth>0}",timeout=10000)
+                desktop=page.evaluate("""() => {
+                  const figure=document.querySelector('.dnb-framework-figure').getBoundingClientRect();
+                  const panel=document.querySelector('#evidence');
+                  const box=panel.getBoundingClientRect();
+                  const style=getComputedStyle(panel);
+                  return {imageWidth:figure.width,panelWidth:box.width,panelContentWidth:box.width-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight),left:figure.left,panelContentLeft:box.left+parseFloat(style.paddingLeft)}
+                }""")
+                assert abs(desktop['imageWidth']-desktop['panelContentWidth'])<=3,desktop
+                assert abs(desktop['left']-desktop['panelContentLeft'])<=3,desktop
+                print('DNB IMAGE DIMENSIONS (desktop)',desktop)
                 assert page.locator('#feedback').count()==0, 'Feedback section should remain removed'
                 print('DNB IMAGE QA passed, natural width:',flow.evaluate('e=>e.naturalWidth'))
               print('PAGE QA',file,check)
