@@ -24,6 +24,8 @@ jobs:
           path=pathlib.Path("portfolio/assets/docs/dnb-deepfake-case-analysis.docx")
           old=Document(path)
           lines=[p.text.strip() for p in old.paragraphs if p.text.strip()]
+          # Remove front matter added by a previous formatting pass before rebuilding.
+          lines=[v for v in lines if v!="AI Incidents and Ethics" and not v.startswith(("Course:","Assignment:"))]
           start=["DNB Bank Deepfake Fraud Attempt (2025)","1. Case Study Selection and Summary","Incident:","Date:","Location:","AI Incident Database:","2. Critical Analysis","Ethical Issue","Why I chose this issue:","My thought process:","Potential solution:","3. Reflection on Critical Thinking","My experience in financial technology","In my future approach to AI development","4. Sources Used for Case Study Validation","AI Incident Database. (2025).","BankShift. (2025).","VIGIL Observatory. (2026).","5. AI Use Disclosure","I used ChatGPT"]
           # Source-derived lines are retained in their original order.
           merged=[]
@@ -52,13 +54,17 @@ jobs:
           sec.left_margin=Inches(.9);sec.right_margin=Inches(.9)
           styles=doc.styles
           normal=styles["Normal"]
-          normal.font.name="Aptos"; normal.font.size=Pt(10.5)
+          normal.font.name="Arial"; normal.font.size=Pt(10.5)
           normal.paragraph_format.space_after=Pt(8)
           for i in (1,2,3):
             h=styles[f"Heading {i}"]
-            h.font.name="Aptos Display";h.font.color.rgb=RGBColor(20,50,77)
+            h.font.name="Arial";h.font.color.rgb=RGBColor(20,50,77)
           heading=doc.add_heading("AI Incidents and Ethics",level=0)
           heading.runs[0].font.color.rgb=RGBColor(20,50,77)
+          # Restore provenance fields from the submitted original, not the extracted copy.
+          provenance=doc.add_paragraph("Course: AIML-500 – Machine Learning Fundamentals")
+          provenance.paragraph_format.space_after=Pt(0)
+          doc.add_paragraph("Assignment: 6.2 – AI Incidents and Ethics")
           for line in merged:
             if line=="DNB Bank Deepfake Fraud Attempt (2025)":
               p=doc.add_paragraph(line,style="Subtitle")
