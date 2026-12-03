@@ -35,7 +35,7 @@
 .case-tags{display:flex;column-gap:.75rem;row-gap:.65rem;align-items:center;flex-wrap:wrap;margin:1.2rem 0}
 .case-tags span{border:1px solid var(--line);border-radius:999px;padding:.3rem .7rem;background:var(--card);font-size:.83em}
 @media(max-width:600px){.case-card{padding:.9rem}.case-flow li{padding:.85rem .85rem .85rem 3.1rem}.case-flow li::before{left:.8rem;top:.85rem}}
-</style></head>
+.dnb-framework-figure{max-width:920px;margin:1.3rem auto 1.6rem}.dnb-framework-figure>a{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff}.dnb-framework-figure img{display:block;width:100%;height:auto;margin:0}.dnb-framework-figure figcaption{font-size:.82rem;line-height:1.45;color:var(--muted);padding:.7rem .2rem;text-align:center}</style></head>
 <body><header><div class="wrap"><p class="eyebrow">Sushilkumar Shinde</p><p class="portfolio-title">AI &amp; Machine Learning Portfolio</p>
 <p class="sub">From Financial Technology to AI and Machine Learning</p>
 <nav aria-label="Main"><a href="index.html">Home</a><a href="artifact-1.html">Artifact 1</a><a href="artifact-2.html">Artifact 2</a><a href="artifact-3.html">Artifact 3</a><a href="artifact-4.html">Artifact 4</a><a href="artifact-5.html" aria-current="page">Artifact 5</a></nav></div></header>
@@ -96,6 +96,12 @@
 </tbody></table></div>
 
 <h3>Proposed fraud-prevention framework — not an observed result</h3><p>The following control sequence is my recommendation based on the incident. <strong>It is not DNB's documented internal process and was not deployed or experimentally tested as part of this assignment.</strong></p>
+<figure class="dnb-framework-figure" aria-labelledby="dnb-framework-caption">
+<a href="assets/dnb-fraud-prevention-framework.svg" target="_blank" rel="noopener" aria-label="Open the proposed fraud-prevention diagram at full size">
+<img src="assets/dnb-fraud-prevention-framework.svg" alt="Proposed payment-control flowchart: verify the requester independently, confirm payment details, require separate approval, review risk alerts, and stop or hold suspicious payments; proceed only when controls pass." width="960" height="1320" loading="lazy" decoding="async">
+</a>
+<figcaption id="dnb-framework-caption">Proposed fraud-prevention framework based on lessons from the incident. This is <strong>not</strong> DNB's documented internal process. <a href="assets/dnb-fraud-prevention-framework.svg" target="_blank" rel="noopener">View the full-size diagram</a>.</figcaption>
+</figure>
 <ol class="case-flow" aria-label="Recommended high-value payment control sequence">
 <li><b>Receive a high-value payment request</b>Record the requester, payment purpose, beneficiary, and urgency.</li>
 <li class="case-decision"><b>Verify the requester's identity independently</b>Contact the person through an established, separate communication channel. <strong>If verification fails: stop and alert security.</strong></li>
