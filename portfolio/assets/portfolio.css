@@ -95,3 +95,14 @@ nav a[aria-current="page"]{font-weight:700}
 .artifact>h1{max-width:58rem;margin-bottom:.8rem}
 .artifact .artifact-meta{margin:.5rem 0 1.2rem}
 @media(max-width:600px){.artifact-sections{padding:.65rem;gap:.4rem}.artifact-sections a{font-size:.76rem;padding:.3rem .5rem}}
+
+/* Project resources and consistent template sections */
+.artifact-meta{display:inline-block;background:var(--card);border:1px solid var(--line);padding:.48rem .85rem;border-radius:8px;font-size:.86rem;color:var(--muted);margin:.6rem 0 1rem}
+.artifact-meta strong{color:var(--ink)}
+.artifact section p,.artifact section li{line-height:1.6}
+.artifact-sections{gap:.35rem;align-items:center}
+.artifact-sections a{font-size:.67em;padding:.32rem .57rem}
+.artifact #references .btn{vertical-align:middle;margin:.5rem .65rem .5rem 0}
+.resource-original{font-size:.82em;display:inline-block;vertical-align:middle;margin:.3rem .25rem .5rem 0}
+.artifact #references h3{margin-top:1.2rem}
+@media(max-width:600px){.artifact-meta{display:block;font-size:.8rem}.artifact-sections{gap:.32rem}}
