@@ -216,3 +216,50 @@ footer { line-height: 1.5; }
   .artifact-nav { flex-wrap: wrap; justify-content: space-between; }
   .proj { padding: 1rem; }
 }
+
+
+/* Mobile: balanced global navigation and one-row scrollable section links */
+@media (max-width: 600px) {
+  header nav {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: .24rem;
+  }
+  header nav a {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    min-width: 0;
+    padding: .52rem .2rem;
+    font-size: .78rem;
+  }
+  .artifact-sections {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    gap: .45rem;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+    padding: .5rem .55rem .65rem;
+  }
+  .artifact-sections::before {
+    content: "Jump to:";
+    flex: 0 0 auto;
+    align-self: center;
+    color: var(--muted);
+    font-size: .74rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .artifact-sections a {
+    flex: 0 0 auto;
+    width: auto;
+    white-space: nowrap;
+    overflow-wrap: normal;
+    padding: .5rem .65rem;
+    font-size: .74rem;
+    scroll-snap-align: start;
+  }
+}
