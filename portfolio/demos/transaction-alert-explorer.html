@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Interactive educational example: see how a transaction-alert threshold changes precision, recall and false alerts on synthetic scores.">
+<title>Transaction Alert Evaluation — Interactive Demo</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg"><link rel="stylesheet" href="../assets/portfolio.css?v=14">
+<style>
+.demo{max-width:70rem;margin:0 auto}.demo-panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.3rem;margin:1rem 0}.demo-control{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}.demo-control input{flex:1 1 16rem;accent-color:var(--teal)}.demo-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}.demo-metrics div{padding:.8rem;border:1px solid var(--line);border-radius:9px}.demo-metrics strong{display:block;font-size:1.4rem}.demo table{min-width:34rem}.demo .small{font-size:.82rem;color:var(--muted)}.demo footer{margin-top:2rem}
+@media(max-width:700px){.demo-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.demo-panel{padding:1rem}}
+</style></head><body><header><div class="wrap"><p class="eyebrow">Sushilkumar Shinde</p><p class="portfolio-title">AI &amp; Machine Learning Portfolio</p><p class="sub">Interactive educational demonstration</p><nav aria-label="Main"><a href="../index.html">Home</a><a href="../artifact-2.html">Artifact 2</a><a href="../artifact-3.html">Artifact 3</a><a href="../artifact-4.html">Artifact 4</a></nav></div></header>
+<main class="demo"><h1>Transaction Alert Threshold Explorer</h1><p>This runnable illustration uses <strong>12 invented transactions</strong> and made-up risk scores. No model was trained, and no real client data was used. It demonstrates evaluation logic, <strong>not</strong> validated fraud detection.</p>
+<section class="demo-panel" aria-label="Adjust the decision threshold"><h2>Adjust the threshold</h2><div class="demo-control"><label for="threshold">Flag scores at or above <strong id="thresholdValue">0.50</strong></label><input id="threshold" type="range" min="0.05" max="0.95" step="0.05" value="0.50"></div><p class="small">Lower thresholds flag more transactions, which can increase recall and false alerts. Higher thresholds can miss more suspicious cases.</p></section>
+<section class="demo-panel" aria-label="Evaluation metrics"><h2>Live evaluation</h2><div class="demo-metrics"><div><span>Precision</span><strong id="precision">—</strong></div><div><span>Recall</span><strong id="recall">—</strong></div><div><span>False alerts (FP)</span><strong id="falsePositive">—</strong></div><div><span>Missed cases (FN)</span><strong id="falseNegative">—</strong></div></div><p id="explanation" role="status" aria-live="polite"></p><p class="small">Precision = TP ÷ (TP + FP). Recall = TP ÷ (TP + FN). When a denominator is zero, the metric is reported as not defined.</p></section>
+<section class="demo-panel" aria-label="Synthetic transaction table"><h2>Illustrative transactions</h2><div class="tw"><table><thead><tr><th scope="col">Example</th><th scope="col">Made-up score</th><th scope="col">Illustrative label</th><th scope="col">Flag at threshold?</th><th scope="col">Result</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section class="demo-panel"><h2>What this does—and does not—show</h2><p>The example shows the trade-off between missed suspicious activity and false alerts. Changing the threshold can change precision and recall. These 12 labels are invented, so the values have no real-world predictive meaning. A real system would require representative data, secure handling, careful labeling, independent validation, group-level review, and monitoring after deployment.</p><p><a href="transaction-alert-metrics.py">View the matching Python metric calculation</a> · <a href="../artifact-4.html">Return to the Responsible AI artifact</a></p></section></main>
+<footer>Educational extension prepared for the portfolio. Synthetic examples only.</footer>
+<script>
+const examples=[["A",0.95,1],["B",0.87,0],["C",0.80,1],["D",0.69,0],["E",0.62,1],["F",0.55,0],["G",0.48,1],["H",0.43,0],["I",0.30,0],["J",0.28,1],["K",0.16,0],["L",0.08,0]];
+const control=document.getElementById("threshold"), value=document.getElementById("thresholdValue");
+function render(){const t=Number(control.value);value.textContent=t.toFixed(2);let tp=0,fp=0,tn=0,fn=0;
+ const lines=examples.map(([id,score,actual])=>{const flagged=score>=t;const kind=flagged?(actual?"TP":"FP"):(actual?"FN":"TN");if(kind==="TP")tp++;else if(kind==="FP")fp++;else if(kind==="TN")tn++;else fn++;
+ return '<tr><th scope="row">'+id+'</th><td>'+score.toFixed(2)+'</td><td>'+(actual?"Suspicious":"Not suspicious")+'</td><td>'+(flagged?"Yes":"No")+'</td><td>'+kind+'</td></tr>'});
+ document.getElementById("rows").innerHTML=lines.join("");
+ const p=tp+fp?tp/(tp+fp):null,r=tp+fn?tp/(tp+fn):null;
+ document.getElementById("precision").textContent=p===null?"N/A":(100*p).toFixed(1)+"%";
+ document.getElementById("recall").textContent=r===null?"N/A":(100*r).toFixed(1)+"%";
+ document.getElementById("falsePositive").textContent=String(fp);
+ document.getElementById("falseNegative").textContent=String(fn);
+ document.getElementById("explanation").textContent='At '+t.toFixed(2)+': '+tp+' true alerts, '+fp+' false alerts, '+fn+' missed examples, and '+tn+' correctly unflagged examples.';
+}control.addEventListener("input",render);render();
+</script></body></html>
