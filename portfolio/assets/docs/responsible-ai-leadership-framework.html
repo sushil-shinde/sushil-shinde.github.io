@@ -1,0 +1,332 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Responsible AI Leadership Framework — original guide</title><link rel="stylesheet" href="../../assets/portfolio.css?v=8"><style>body{background:var(--bg2)}.doc-shell{max-width:960px;margin:2rem auto;padding:0 1rem}.doc-shell h1{font-size:2rem}.doc-intro{font-size:.9em;color:var(--muted);margin:1rem 0 1.6rem}.page{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.3rem;margin:1rem 0;overflow:auto}.page pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.82em;line-height:1.5;margin:0}@media print{.page{break-after:page}.doc-intro{display:none}}</style></head><body><main class="doc-shell"><p><a href="../../artifact-4.html">← Back to artifact</a></p><h1>Responsible AI Leadership Framework — original guide</h1><p class="doc-intro">Locally hosted readable transcription from the uploaded original document. Formatting, images, tables, and pagination may differ from the source file. This is not a replacement for the original PDF or Word file.</p><div class="page"><pre>&lt;PARSED TEXT FOR PAGE: 1 / 6&gt;</pre></div>
+<div class="page"><pre>ARTIFACT 04 / AIML-500
+
+
+
+
+LEADING
+RESPONSIBLE AI
+IN FINANCIAL
+TECHNOLOGY
+A practical leadership framework for recognizing, testing, and reducing
+human bias in AI-supported decisions.
+
+
+    THE FIVE POINTS OF CONTROL
+
+
+
+       1                       2                       3                         4         5
+
+     DATA                    LABELS                  DESIGN                     TESTING   USE
+
+
+
+
+WHO THIS IS FOR
+
+Engineering leaders, ML practitioners, product owners, and risk and compliance partners.
+
+
+WHAT IT HELPS YOU DO
+
+Challenge assumptions, request measurable evidence, and decide when a release needs more
+review.
+
+
+Coursework-based professional resource | No production deployment is claimed.</pre></div>
+<div class="page"><pre>&lt;PARSED TEXT FOR PAGE: 2 / 6&gt;</pre></div>
+<div class="page"><pre>FIVE PATHWAYS | COURSE CONCEPTS
+
+
+Where human bias enters the system
+
+Human bias can influence the data, requirements, system behavior, tests, and interpretation of results. A leader
+must ask for evidence at each point - not just an accuracy number.
+
+
+
+              DATA SELECTION
+    01
+              Risk: Historic data can underrepresent some customers or transaction types.
+
+              Lead: Review coverage, exclusions, and data provenance with domain experts.
+              EVIDENCE A data-coverage report by segment and use case.
+
+
+
+              LABELING &amp; REQUIREMENTS
+    02
+              Risk: Past investigator decisions and definitions may reflect unstated assumptions.
+
+              Lead: Sample labels with independent reviewers; question what counts as a true alert.
+              EVIDENCE Label audit, disagreement log, revised label rules.
+
+
+
+              ALGORITHM DESIGN
+    03
+              Risk: Feature choices or proxy variables may encode unwanted patterns.
+
+              Lead: Review influential inputs, intended use, and alternatives with risk teams.
+              EVIDENCE Model card, feature review, documented tradeoffs.
+
+
+
+              TESTING &amp; EVALUATION
+    04
+              Risk: Overall accuracy can conceal uneven false alerts across groups.
+
+              Lead: Compare subgroup error rates and relevant operating conditions.
+              EVIDENCE Disaggregated evaluation and tested mitigation plan.
+
+
+
+              INTERPRETATION &amp; USE
+    05
+              Risk: Operators may trust an AI recommendation more than the evidence supports.
+
+              Lead: Explain limitations, allow challenges, and monitor overrides or appeals.
+              EVIDENCE Human-review guide, escalation pathway, monitoring record.
+
+
+
+
+   LEADERSHIP BEHAVIOR: COMMUNICATE / COLLABORATE / COMMIT
+   Explain the why, bring cross-functional voices into decisions, and respond to concerns with documented action. Adapted
+   from CCL change-leadership guidance [3].
+
+
+
+RESPONSIBLE AI LEADERSHIP / ARTIFACT 04                                                                                 02 //06
+                                                                                                                        02    05</pre></div>
+<div class="page"><pre>&lt;PARSED TEXT FOR PAGE: 3 / 6&gt;</pre></div>
+<div class="page"><pre>PRACTICAL EXAMPLE | HYPOTHETICAL
+
+
+A metric that can hide unequal impact
+
+Scenario: An AI-assisted transaction-monitoring tool flags legitimate transactions for review. The example
+below is entirely hypothetical; it is not a result from a real company or trained model.
+
+
+
+
+  ILLUSTRATIVE ONLY
+
+
+
+
+    FALSE-ALERT RATE AMONG LEGITIMATE TRANSACTIONS
+
+
+
+    Group A                                               2.0%
+    160 false alerts / 8,000 legitimate
+
+
+
+    Group B                                                                       6.0%
+    120 false alerts / 2,000 legitimate
+                                          0%         2%           4%            6%          8%
+
+       Combined rate: (160 + 120) / (8,000 + 2,000) = 2.8% | Group B rate = 3x Group A
+
+
+
+
+   WHAT A LEADER SHOULD DO                                        WHAT THIS DOES NOT PROVE
+   Hold broad rollout. Confirm group definitions and              Different error rates alone do not establish unlawful
+   check data quality, label rules, case mix, sample              discrimination or causation. Groups may face
+   sizes, and uncertainty.                                        different underlying risks.
+
+
+
+   Document an investigation, mitigation options, and a           Choose fair metrics with domain, legal, and
+   limited pilot with human review.                               compliance input; review impacts and tradeoffs.
+
+
+
+
+   DECISION RULE
+
+   When a meaningful disparity appears, do not rely on overall accuracy alone. Pause expansion until the team
+   explains the difference, tests remedies, assigns an accountable owner, and defines follow-up monitoring.
+
+
+
+
+RESPONSIBLE AI LEADERSHIP / ARTIFACT 04                                                                             03 //06
+                                                                                                                    03    05</pre></div>
+<div class="page"><pre>&lt;PARSED TEXT FOR PAGE: 4 / 6&gt;</pre></div>
+<div class="page"><pre>HUMAN OVERSIGHT | OPERATING RHYTHM
+
+
+Lead the change, not just the model
+
+Technology adoption also changes who makes decisions and how people trust the results. Leadership must
+build a feedback loop that can challenge the model and the organization.
+
+
+
+  COMMUNICATE                                  COLLABORATE                                  COMMIT
+
+  Explain the system's purpose,                Include engineering, product,                Provide time for audits, make
+  limits, review process, and                  operations, risk, compliance,                decisions visible, and revise
+  consequences of error.                       and users early.                             when evidence changes.
+
+
+
+
+THREE-STEP REVIEW RHYTHM
+
+
+        BEFORE PILOT
+  1
+        Define use, harms and owners. Inspect data origins, labels, proxy variables, and evaluation groups.
+        Establish stop conditions.
+
+
+
+        DURING PILOT
+  2
+        Monitor subgroup errors, override rates, user complaints, and operational burden. Let reviewers
+        challenge outputs.
+
+
+
+        AFTER RELEASE
+  3
+        Re-test after data or model changes. Investigate drift. Document incidents and review unresolved
+        disparities.
+
+
+
+
+   GO / HOLD / REVISE
+
+   GO only with documented evidence and accountable approval. HOLD when subgroup risks, privacy gaps, or
+   unclear requirements remain. REVISE the model, data, workflow, or oversight process, then test again.
+
+
+   NIST AI RMF frames continuous work as Govern, Map, Measure, Manage [2]. This field guide is a learning resource, not a
+   compliance certification.
+
+
+
+
+RESPONSIBLE AI LEADERSHIP / ARTIFACT 04                                                                                     04 //06
+                                                                                                                            04    05</pre></div>
+<div class="page"><pre>&lt;PARSED TEXT FOR PAGE: 5 / 6&gt;</pre></div>
+<div class="page"><pre>PROVENANCE | PROFESSIONAL PRESENTATION
+
+
+Evidence, adaptations, and sources
+
+This portfolio artifact is adapted from my AIML-500 Discussion 4.4, “Navigating Human Bias.” The original work
+was a personal value statement and five financial-technology strategies; the new resource is designed to help
+technical and business leaders act on those ideas.
+
+WHAT CHANGED FOR THE PROFESSIONAL AUDIENCE
+
+
+   SOURCE FORMAT
+   Before: Discussion post: personal views and five strategies.
+
+   Revision: Playbook: five bias pathways with review actions and evidence requests.
+
+   Audience benefit: Managers can scan for actionable controls instead of reading a forum post.
+
+
+
+   ILLUSTRATION
+   Before: Conceptual example of biased transaction alerts.
+
+   Revision: A labeled hypothetical 2% versus 6% false-alert-rate comparison.
+
+   Audience benefit: Readers can see why an overall 2.8% rate may hide group differences.
+
+
+
+   WORKFLOW
+   Before: Discussion emphasized open communication and reviews.
+
+   Revision: Added pre-pilot, pilot, post-release actions and go/hold/revise decisions.
+
+   Audience benefit: Teams gain a practical sequence for acting on concerns.
+
+
+
+   REUSABILITY
+   Before: Original coursework was written for class discussion.
+
+   Revision: Added a standalone, printable leadership review checklist.
+
+   Audience benefit: A leader can record owners, evidence, and a next decision.
+
+
+LIMITATIONS &amp; USE CONDITIONS
+
+The chart is hypothetical. No production system was built, audited, or deployed for this artifact. Its controls are examples for
+professional discussion; any real use requires local law, risk context, suitable protected-data handling, and documented
+validation.
+
+REFERENCES
+[1] NIST SP 1270 - Identifying and Managing Bias in AI (2022)
+[2] NIST AI Risk Management Framework 1.0 (2023)
+[3] Center for Creative Leadership - How to Be a Successful Change Leader (2024)
+
+Course source: IWU AIML-500, Discussion 4.4. AI-assisted drafting and layout; reviewed for accuracy.
+
+
+
+
+RESPONSIBLE AI LEADERSHIP / ARTIFACT 04                                                                                    05 //06
+                                                                                                                           05    05</pre></div>
+<div class="page"><pre>&lt;PARSED TEXT FOR PAGE: 6 / 6&gt;</pre></div>
+<div class="page"><pre>SOURCES | VERIFIED REFERENCES
+
+
+References and evidence notes
+
+The sources below support this course-based leadership guide. The hypothetical example and release checklist
+are adaptations created for the portfolio, not results from a deployed AI system.
+
+
+   01     Human bias across AI development
+   Schwartz, R., Vassilev, A., Greene, K., Perine, L., Burt, A., &amp; Hall, P. (2022). Towards a standard for identifying and
+   managing bias in artificial intelligence (NIST Special Publication 1270). National Institute of Standards and Technology.
+   https://doi.org/10.6028/NIST.SP.1270
+   Used for: bias from people, processes, data, and system design.
+
+
+
+
+   02     Organizational AI risk controls
+   Tabassi, E. (2023). Artificial intelligence risk management framework (AI RMF 1.0) (NIST AI 100-1). National Institute of
+   Standards and Technology.
+   https://doi.org/10.6028/NIST.AI.100-1
+   Used for: the Govern, Map, Measure, Manage risk-management cycle.
+
+
+
+
+   03     Leadership during technology change
+   Center for Creative Leadership. (2024, August 15). How to be a successful change leader.
+   https://www.ccl.org/articles/leading-effectively-articles/successful-change-leader/
+   Used for: communicating, collaborating, committing, and learning.
+
+
+
+
+ORIGINAL COURSE SOURCE &amp; DISCLOSURE
+Indiana Wesleyan University, AIML-500, Discussion 4.4: Navigating Human Bias (2026). Original work: personal value statement
+and strategies for addressing bias in financial technology.
+
+ChatGPT assisted with drafting, editing, and layout. Illustrative figures are hypothetical. This resource does not claim production
+deployment, an audited system, or validation of a fairness outcome.
+
+
+
+
+RESPONSIBLE AI LEADERSHIP / ARTIFACT 04                                                                                           06 / 06</pre></div></main></body></html>
