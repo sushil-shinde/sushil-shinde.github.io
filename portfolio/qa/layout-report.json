@@ -1,0 +1,1148 @@
+[
+  {
+    "file": "index.html",
+    "width": 1440,
+    "boxes": {
+      "header .wrap": {
+        "x": 160,
+        "y": 36,
+        "width": 1120,
+        "height": 200
+      },
+      "header nav": {
+        "x": 160,
+        "y": 187.2,
+        "width": 1120,
+        "height": 48.8
+      },
+      "main .wrap": {
+        "x": 160,
+        "y": 270.4,
+        "width": 1120,
+        "height": 2303
+      },
+      "main article.wrap": null,
+      "main h1": null,
+      "main section": null,
+      "main .artifact-sections": null,
+      "main .artifact-meta": null,
+      "main .case-grid": null,
+      "main .case-flow": null,
+      "footer": {
+        "x": 0,
+        "y": 2621.4,
+        "width": 1440,
+        "height": 92.2
+      }
+    },
+    "scrollWidth": 1440,
+    "viewportWidth": 1440,
+    "overflow": [],
+    "navLinks": [
+      {
+        "label": "Home",
+        "top": 187,
+        "left": 160
+      },
+      {
+        "label": "Artifact 1",
+        "top": 187,
+        "left": 236
+      },
+      {
+        "label": "Artifact 2",
+        "top": 187,
+        "left": 332
+      },
+      {
+        "label": "Artifact 3",
+        "top": 187,
+        "left": 427
+      },
+      {
+        "label": "Artifact 4",
+        "top": 187,
+        "left": 523
+      },
+      {
+        "label": "Artifact 5",
+        "top": 187,
+        "left": 618
+      }
+    ],
+    "font": "\"Open Sans\", Arial, sans-serif"
+  },
+  {
+    "file": "artifact-1.html",
+    "width": 1440,
+    "boxes": {
+      "header .wrap": {
+        "x": 160,
+        "y": 36,
+        "width": 1120,
+        "height": 200
+      },
+      "header nav": {
+        "x": 160,
+        "y": 187.2,
+        "width": 1120,
+        "height": 48.8
+      },
+      "main .wrap": {
+        "x": 160,
+        "y": 270.4,
+        "width": 1120,
+        "height": 7035.3
+      },
+      "main article.wrap": {
+        "x": 160,
+        "y": 270.4,
+        "width": 1120,
+        "height": 7035.3
+      },
+      "main h1": {
+        "x": 160,
+        "y": 270.4,
+        "width": 1120,
+        "height": 45.1
+      },
+      "main section": {
+        "x": 160,
+        "y": 589.5,
+        "width": 1120,
+        "height": 201.2
+      },
+      "main .artifact-sections": {
+        "x": 160,
+        "y": 404.2,
+        "width": 1120,
+        "height": 160.6
+      },
+      "main .artifact-meta": {
+        "x": 160,
+        "y": 331.5,
+        "width": 338.2,
+        "height": 39.1
+      },
+      "main .case-grid": null,
+      "main .case-flow": null,
+      "footer": {
+        "x": 0,
+        "y": 7353.7,
+        "width": 1440,
+        "height": 92.2
+      }
+    },
+    "scrollWidth": 1440,
+    "viewportWidth": 1440,
+    "overflow": [],
+    "navLinks": [
+      {
+        "label": "Home",
+        "top": 187,
+        "left": 160
+      },
+      {
+        "label": "Artifact 1",
+        "top": 187,
+        "left": 233
+      },
+      {
+        "label": "Artifact 2",
+        "top": 187,
+        "left": 332
+      },
+      {
+        "label": "Artifact 3",
+        "top": 187,
+        "left": 427
+      },
+      {
+        "label": "Artifact 4",
+        "top": 187,
+        "left": 523
+      },
+      {
+        "label": "Artifact 5",
+        "top": 187,
+        "left": 618
+      }
+    ],
+    "font": "\"Open Sans\", Arial, sans-serif"
+  },
+  {
+    "file": "artifact-2.html",
+    "width": 1440,
+    "boxes": {
+      "header .wrap": {
+        "x": 160,
+        "y": 36,
+        "width": 1120,
+        "height": 200
+      },
+      "header nav": {
+        "x": 160,
+        "y": 187.2,
+        "width": 1120,
+        "height": 48.8
+      },
+      "main .wrap": {
+        "x": 160,
+        "y": 270.4,
+        "width": 1120,
+        "height": 4514.7
+      },
+      "main article.wrap": {
+        "x": 160,
+        "y": 270.4,
+        "width": 1120,
+        "height": 4514.7
+      },
+      "main h1": {
+        "x": 160,
+        "y": 270.4,
+        "width": 1120,
+        "height": 45.1
+      },
+      "main section": {
+        "x": 160,
+        "y": 589.5,
+        "width": 1120,
+        "height": 192.4
+      },
+      "main .artifact-sections": {
+        "x": 160,
+        "y": 404.2,
+        "width": 1120,
+        "height": 160.6
+      },
+      "main .artifact-meta": {
+        "x": 160,
+        "y": 331.5,
+        "width": 392.2,
+        "height": 39.1
+      },
+      "main .case-grid": null,
+      "main .case-flow": null,
+      "footer": {
+        "x": 0,
+        "y": 4833.1,
+        "width": 1440,
+        "height": 92.2
+      }
+    },
+    "scrollWidth": 1440,
+    "viewportWidth": 1440,
+    "overflow": [],
+    "navLinks": [
+      {
+        "label": "Home",
+        "top": 187,
+        "left": 160
+      },
+      {
+        "label": "Artifact 1",
+        "top": 187,
+        "left": 233
+      },
+      {
+        "label": "Artifact 2",
+        "top": 187,
+        "left": 329
+      },
+      {
+        "label": "Artifact 3",
+        "top": 187,
+        "left": 427
+      },
+      {
+        "label": "Artifact 4",
+        "top": 187,
+        "left": 523
+      },
+      {
+        "label": "Artifact 5",
+        "top": 187,
+        "left": 618
+      }
+    ],
+    "font": "\"Open Sans\", Arial, sans-serif"
+  },
+  {
+    "file": "artifact-3.html",
+    "width": 1440,
+    "boxes": {
+      "header .wrap": {
+        "x": 160,
+        "y": 36,
+        "width": 1120,
+        "height": 200
+      },
+      "header nav": {
+        "x": 160,
+        "y": 187.2,
+        "width": 1120,
+        "height": 48.8
+      },
+      "main .wrap": {
+        "x": 160,
+        "y": 270.4,
+        "width": 1120,
+        "height": 5935.4
+      },
+      "main article.wrap": {
+        "x": 160,
+        "y": 270.4,
+        "width": 1120,
+        "height": 5935.4
+      },
+      "main h1": {
+        "x": 160,
+        "y": 270.4,
+        "width": 1120,
+        "height": 90.2
+      },
+      "main section": {
+        "x": 160,
+        "y": 671.9,
+        "width": 1120,
+        "height": 1034.7
+      },
+      "main .artifact-sections": {
+        "x": 160,
+        "y": 449.3,
+        "width": 1120,
+        "height": 160.6
+      },
+      "main .artifact-meta": {
+        "x": 160,
+        "y": 376.6,
+        "width": 379.2,
+        "height": 39.1
+      },
+      "main .case-grid": null,
+      "main .case-flow": null,
+      "footer": {
+        "x": 0,
+        "y": 6253.8,
+        "width": 1440,
+        "height": 92.2
+      }
+    },
+    "scrollWidth": 1440,
+    "viewportWidth": 1440,
+    "overflow": [],
+    "navLinks": [
+      {
+        "label": "Home",
+        "top": 187,
+        "left": 160
+      },
+      {
+        "label": "Artifact 1",
+        "top": 187,
+        "left": 233
+      },
+      {
+        "label": "Artifact 2",
+        "top": 187,
+        "left": 329
+      },
+      {
+        "label": "Artifact 3",
+        "top": 187,
+        "left": 424
+      },
+      {
+        "label": "Artifact 4",
+        "top": 187,
+        "left": 523
+      },
+      {
+        "label": "Artifact 5",
+        "top": 187,
+        "left": 618
+      }
+    ],
+    "font": "\"Open Sans\", Arial, sans-serif"
+  },
+  {
+    "file": "artifact-4.html",
+    "width": 1440,
+    "boxes": {
+      "header .wrap": {
+        "x": 160,
+        "y": 36,
+        "width": 1120,
+        "height": 200
+      },
+      "header nav": {
+        "x": 160,
+        "y": 187.2,
+        "width": 1120,
+        "height": 48.8
+      },
+      "main .wrap": {
+        "x": 160,
+        "y": 270.4,
+        "width": 1120,
+        "height": 5221.5
+      },
+      "main article.wrap": {
+        "x": 160,
+        "y": 270.4,
+        "width": 1120,
+        "height": 5221.5
+      },
+      "main h1": {
+        "x": 160,
+        "y": 270.4,
+        "width": 1120,
+        "height": 45.1
+      },
+      "main section": {
+        "x": 160,
+        "y": 692.5,
+        "width": 1120,
+        "height": 230
+      },
+      "main .artifact-sections": {
+        "x": 160,
+        "y": 404.2,
+        "width": 1120,
+        "height": 160.6
+      },
+      "main .artifact-meta": {
+        "x": 160,
+        "y": 331.5,
+        "width": 379.2,
+        "height": 39.1
+      },
+      "main .case-grid": null,
+      "main .case-flow": null,
+      "footer": {
+        "x": 0,
+        "y": 5539.9,
+        "width": 1440,
+        "height": 92.2
+      }
+    },
+    "scrollWidth": 1440,
+    "viewportWidth": 1440,
+    "overflow": [],
+    "navLinks": [
+      {
+        "label": "Home",
+        "top": 187,
+        "left": 160
+      },
+      {
+        "label": "Artifact 1",
+        "top": 187,
+        "left": 233
+      },
+      {
+        "label": "Artifact 2",
+        "top": 187,
+        "left": 329
+      },
+      {
+        "label": "Artifact 3",
+        "top": 187,
+        "left": 424
+      },
+      {
+        "label": "Artifact 4",
+        "top": 187,
+        "left": 520
+      },
+      {
+        "label": "Artifact 5",
+        "top": 187,
+        "left": 618
+      }
+    ],
+    "font": "\"Open Sans\", Arial, sans-serif"
+  },
+  {
+    "file": "artifact-5.html",
+    "width": 1440,
+    "boxes": {
+      "header .wrap": {
+        "x": 160,
+        "y": 36,
+        "width": 1120,
+        "height": 200
+      },
+      "header nav": {
+        "x": 160,
+        "y": 187.2,
+        "width": 1120,
+        "height": 48.8
+      },
+      "main .wrap": {
+        "x": 160,
+        "y": 270.4,
+        "width": 1120,
+        "height": 6967.5
+      },
+      "main article.wrap": {
+        "x": 160,
+        "y": 270.4,
+        "width": 1120,
+        "height": 6967.5
+      },
+      "main h1": {
+        "x": 160,
+        "y": 270.4,
+        "width": 1120,
+        "height": 90.2
+      },
+      "main section": {
+        "x": 160,
+        "y": 785,
+        "width": 1120,
+        "height": 599.8
+      },
+      "main .artifact-sections": {
+        "x": 160,
+        "y": 449.3,
+        "width": 1120,
+        "height": 160.6
+      },
+      "main .artifact-meta": {
+        "x": 160,
+        "y": 376.6,
+        "width": 384.2,
+        "height": 39.1
+      },
+      "main .case-grid": {
+        "x": 186.6,
+        "y": 1087.6,
+        "width": 1066.8,
+        "height": 193.2
+      },
+      "main .case-flow": {
+        "x": 186.6,
+        "y": 4078.7,
+        "width": 1066.8,
+        "height": 744.7
+      },
+      "footer": {
+        "x": 0,
+        "y": 7285.9,
+        "width": 1440,
+        "height": 92.2
+      }
+    },
+    "scrollWidth": 1440,
+    "viewportWidth": 1440,
+    "overflow": [],
+    "navLinks": [
+      {
+        "label": "Home",
+        "top": 187,
+        "left": 160
+      },
+      {
+        "label": "Artifact 1",
+        "top": 187,
+        "left": 233
+      },
+      {
+        "label": "Artifact 2",
+        "top": 187,
+        "left": 329
+      },
+      {
+        "label": "Artifact 3",
+        "top": 187,
+        "left": 424
+      },
+      {
+        "label": "Artifact 4",
+        "top": 187,
+        "left": 520
+      },
+      {
+        "label": "Artifact 5",
+        "top": 187,
+        "left": 615
+      }
+    ],
+    "font": "\"Open Sans\", Arial, sans-serif"
+  },
+  {
+    "file": "index.html",
+    "width": 390,
+    "boxes": {
+      "header .wrap": {
+        "x": 16,
+        "y": 26.4,
+        "width": 358,
+        "height": 278.9
+      },
+      "header nav": {
+        "x": 16,
+        "y": 219.4,
+        "width": 358,
+        "height": 85.9
+      },
+      "main .wrap": {
+        "x": 16,
+        "y": 325.3,
+        "width": 358,
+        "height": 4065.8
+      },
+      "main article.wrap": null,
+      "main h1": null,
+      "main section": null,
+      "main .artifact-sections": null,
+      "main .artifact-meta": null,
+      "main .case-grid": null,
+      "main .case-flow": null,
+      "footer": {
+        "x": 0,
+        "y": 4423,
+        "width": 390,
+        "height": 135.4
+      }
+    },
+    "scrollWidth": 390,
+    "viewportWidth": 390,
+    "overflow": [],
+    "navLinks": [
+      {
+        "label": "Home",
+        "top": 219,
+        "left": 16
+      },
+      {
+        "label": "Artifact 1",
+        "top": 219,
+        "left": 76
+      },
+      {
+        "label": "Artifact 2",
+        "top": 219,
+        "left": 152
+      },
+      {
+        "label": "Artifact 3",
+        "top": 219,
+        "left": 227
+      },
+      {
+        "label": "Artifact 4",
+        "top": 264,
+        "left": 16
+      },
+      {
+        "label": "Artifact 5",
+        "top": 264,
+        "left": 92
+      }
+    ],
+    "font": "\"Open Sans\", Arial, sans-serif"
+  },
+  {
+    "file": "artifact-1.html",
+    "width": 390,
+    "boxes": {
+      "header .wrap": {
+        "x": 16,
+        "y": 26.4,
+        "width": 358,
+        "height": 278.9
+      },
+      "header nav": {
+        "x": 16,
+        "y": 219.4,
+        "width": 358,
+        "height": 85.9
+      },
+      "main .wrap": {
+        "x": 16,
+        "y": 325.3,
+        "width": 358,
+        "height": 8770.2
+      },
+      "main article.wrap": {
+        "x": 16,
+        "y": 325.3,
+        "width": 358,
+        "height": 8770.2
+      },
+      "main h1": {
+        "x": 16,
+        "y": 325.3,
+        "width": 358,
+        "height": 68.3
+      },
+      "main section": {
+        "x": 16,
+        "y": 803.1,
+        "width": 358,
+        "height": 304.9
+      },
+      "main .artifact-sections": {
+        "x": 16,
+        "y": 457.6,
+        "width": 358,
+        "height": 320.8
+      },
+      "main .artifact-meta": {
+        "x": 16,
+        "y": 402.4,
+        "width": 358,
+        "height": 37.6
+      },
+      "main .case-grid": null,
+      "main .case-flow": null,
+      "footer": {
+        "x": 0,
+        "y": 9127.5,
+        "width": 390,
+        "height": 113.8
+      }
+    },
+    "scrollWidth": 390,
+    "viewportWidth": 390,
+    "overflow": [],
+    "navLinks": [
+      {
+        "label": "Home",
+        "top": 219,
+        "left": 16
+      },
+      {
+        "label": "Artifact 1",
+        "top": 219,
+        "left": 75
+      },
+      {
+        "label": "Artifact 2",
+        "top": 219,
+        "left": 155
+      },
+      {
+        "label": "Artifact 3",
+        "top": 219,
+        "left": 230
+      },
+      {
+        "label": "Artifact 4",
+        "top": 264,
+        "left": 16
+      },
+      {
+        "label": "Artifact 5",
+        "top": 264,
+        "left": 92
+      }
+    ],
+    "font": "\"Open Sans\", Arial, sans-serif"
+  },
+  {
+    "file": "artifact-2.html",
+    "width": 390,
+    "boxes": {
+      "header .wrap": {
+        "x": 16,
+        "y": 26.4,
+        "width": 358,
+        "height": 278.9
+      },
+      "header nav": {
+        "x": 16,
+        "y": 219.4,
+        "width": 358,
+        "height": 85.9
+      },
+      "main .wrap": {
+        "x": 16,
+        "y": 325.3,
+        "width": 358,
+        "height": 7673.4
+      },
+      "main article.wrap": {
+        "x": 16,
+        "y": 325.3,
+        "width": 358,
+        "height": 7673.4
+      },
+      "main h1": {
+        "x": 16,
+        "y": 325.3,
+        "width": 358,
+        "height": 102.5
+      },
+      "main section": {
+        "x": 16,
+        "y": 837.3,
+        "width": 358,
+        "height": 296.1
+      },
+      "main .artifact-sections": {
+        "x": 16,
+        "y": 491.7,
+        "width": 358,
+        "height": 320.8
+      },
+      "main .artifact-meta": {
+        "x": 16,
+        "y": 436.6,
+        "width": 358,
+        "height": 37.6
+      },
+      "main .case-grid": null,
+      "main .case-flow": null,
+      "footer": {
+        "x": 0,
+        "y": 8030.7,
+        "width": 390,
+        "height": 113.8
+      }
+    },
+    "scrollWidth": 390,
+    "viewportWidth": 390,
+    "overflow": [],
+    "navLinks": [
+      {
+        "label": "Home",
+        "top": 219,
+        "left": 16
+      },
+      {
+        "label": "Artifact 1",
+        "top": 219,
+        "left": 75
+      },
+      {
+        "label": "Artifact 2",
+        "top": 219,
+        "left": 151
+      },
+      {
+        "label": "Artifact 3",
+        "top": 219,
+        "left": 230
+      },
+      {
+        "label": "Artifact 4",
+        "top": 264,
+        "left": 16
+      },
+      {
+        "label": "Artifact 5",
+        "top": 264,
+        "left": 92
+      }
+    ],
+    "font": "\"Open Sans\", Arial, sans-serif"
+  },
+  {
+    "file": "artifact-3.html",
+    "width": 390,
+    "boxes": {
+      "header .wrap": {
+        "x": 16,
+        "y": 26.4,
+        "width": 358,
+        "height": 278.9
+      },
+      "header nav": {
+        "x": 16,
+        "y": 219.4,
+        "width": 358,
+        "height": 85.9
+      },
+      "main .wrap": {
+        "x": 16,
+        "y": 325.3,
+        "width": 358,
+        "height": 9061.9
+      },
+      "main article.wrap": {
+        "x": 16,
+        "y": 325.3,
+        "width": 358,
+        "height": 9061.9
+      },
+      "main h1": {
+        "x": 16,
+        "y": 325.3,
+        "width": 358,
+        "height": 136.7
+      },
+      "main section": {
+        "x": 16,
+        "y": 994,
+        "width": 358,
+        "height": 806.4
+      },
+      "main .artifact-sections": {
+        "x": 16,
+        "y": 525.9,
+        "width": 358,
+        "height": 320.8
+      },
+      "main .artifact-meta": {
+        "x": 16,
+        "y": 470.8,
+        "width": 358,
+        "height": 37.6
+      },
+      "main .case-grid": null,
+      "main .case-flow": null,
+      "footer": {
+        "x": 0,
+        "y": 9419.1,
+        "width": 390,
+        "height": 113.8
+      }
+    },
+    "scrollWidth": 390,
+    "viewportWidth": 390,
+    "overflow": [],
+    "navLinks": [
+      {
+        "label": "Home",
+        "top": 219,
+        "left": 16
+      },
+      {
+        "label": "Artifact 1",
+        "top": 219,
+        "left": 75
+      },
+      {
+        "label": "Artifact 2",
+        "top": 219,
+        "left": 151
+      },
+      {
+        "label": "Artifact 3",
+        "top": 219,
+        "left": 226
+      },
+      {
+        "label": "Artifact 4",
+        "top": 264,
+        "left": 16
+      },
+      {
+        "label": "Artifact 5",
+        "top": 264,
+        "left": 92
+      }
+    ],
+    "font": "\"Open Sans\", Arial, sans-serif"
+  },
+  {
+    "file": "artifact-4.html",
+    "width": 390,
+    "boxes": {
+      "header .wrap": {
+        "x": 16,
+        "y": 26.4,
+        "width": 358,
+        "height": 278.9
+      },
+      "header nav": {
+        "x": 16,
+        "y": 219.4,
+        "width": 358,
+        "height": 85.9
+      },
+      "main .wrap": {
+        "x": 16,
+        "y": 325.3,
+        "width": 358,
+        "height": 9203
+      },
+      "main article.wrap": {
+        "x": 16,
+        "y": 325.3,
+        "width": 358,
+        "height": 9203
+      },
+      "main h1": {
+        "x": 16,
+        "y": 325.3,
+        "width": 358,
+        "height": 102.5
+      },
+      "main section": {
+        "x": 16,
+        "y": 1025.5,
+        "width": 358,
+        "height": 477.7
+      },
+      "main .artifact-sections": {
+        "x": 16,
+        "y": 491.7,
+        "width": 358,
+        "height": 320.8
+      },
+      "main .artifact-meta": {
+        "x": 16,
+        "y": 436.6,
+        "width": 358,
+        "height": 37.6
+      },
+      "main .case-grid": null,
+      "main .case-flow": null,
+      "footer": {
+        "x": 0,
+        "y": 9560.2,
+        "width": 390,
+        "height": 113.8
+      }
+    },
+    "scrollWidth": 390,
+    "viewportWidth": 390,
+    "overflow": [],
+    "navLinks": [
+      {
+        "label": "Home",
+        "top": 219,
+        "left": 16
+      },
+      {
+        "label": "Artifact 1",
+        "top": 219,
+        "left": 75
+      },
+      {
+        "label": "Artifact 2",
+        "top": 219,
+        "left": 151
+      },
+      {
+        "label": "Artifact 3",
+        "top": 219,
+        "left": 226
+      },
+      {
+        "label": "Artifact 4",
+        "top": 264,
+        "left": 16
+      },
+      {
+        "label": "Artifact 5",
+        "top": 264,
+        "left": 96
+      }
+    ],
+    "font": "\"Open Sans\", Arial, sans-serif"
+  },
+  {
+    "file": "artifact-5.html",
+    "width": 390,
+    "boxes": {
+      "header .wrap": {
+        "x": 16,
+        "y": 26.4,
+        "width": 358,
+        "height": 278.9
+      },
+      "header nav": {
+        "x": 16,
+        "y": 219.4,
+        "width": 358,
+        "height": 85.9
+      },
+      "main .wrap": {
+        "x": 16,
+        "y": 325.3,
+        "width": 358,
+        "height": 12773.7
+      },
+      "main article.wrap": {
+        "x": 16,
+        "y": 325.3,
+        "width": 358,
+        "height": 12773.7
+      },
+      "main h1": {
+        "x": 16,
+        "y": 325.3,
+        "width": 358,
+        "height": 136.7
+      },
+      "main section": {
+        "x": 16,
+        "y": 1186.3,
+        "width": 358,
+        "height": 1414.9
+      },
+      "main .artifact-sections": {
+        "x": 16,
+        "y": 525.9,
+        "width": 358,
+        "height": 320.8
+      },
+      "main .artifact-meta": {
+        "x": 16,
+        "y": 470.8,
+        "width": 358,
+        "height": 37.6
+      },
+      "main .case-grid": {
+        "x": 33,
+        "y": 1943,
+        "width": 324,
+        "height": 507.2
+      },
+      "main .case-flow": {
+        "x": 33,
+        "y": 7206.3,
+        "width": 324,
+        "height": 1250.9
+      },
+      "footer": {
+        "x": 0,
+        "y": 13131,
+        "width": 390,
+        "height": 113.8
+      }
+    },
+    "scrollWidth": 390,
+    "viewportWidth": 390,
+    "overflow": [],
+    "navLinks": [
+      {
+        "label": "Home",
+        "top": 219,
+        "left": 16
+      },
+      {
+        "label": "Artifact 1",
+        "top": 219,
+        "left": 75
+      },
+      {
+        "label": "Artifact 2",
+        "top": 219,
+        "left": 151
+      },
+      {
+        "label": "Artifact 3",
+        "top": 219,
+        "left": 226
+      },
+      {
+        "label": "Artifact 4",
+        "top": 219,
+        "left": 302
+      },
+      {
+        "label": "Artifact 5",
+        "top": 264,
+        "left": 16
+      }
+    ],
+    "font": "\"Open Sans\", Arial, sans-serif"
+  }
+]
