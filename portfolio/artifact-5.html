@@ -4,7 +4,7 @@
 <title>DNB Bank Deepfake Fraud – AI Ethics and Financial Security | AI &amp; Machine Learning Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/portfolio.css?v=7">
+<link rel="stylesheet" href="assets/portfolio.css?v=8">
 <style>
 .case-lead{font-size:1.08em;line-height:1.55}.case-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin:1.2rem 0}
 .case-card{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:1.1rem 1.3rem;box-shadow:var(--shadow)}
@@ -28,23 +28,23 @@
 <nav aria-label="Main"><a href="index.html">Home</a><a href="artifact-1.html">Artifact 1</a><a href="artifact-2.html">Artifact 2</a><a href="artifact-3.html">Artifact 3</a><a href="artifact-4.html">Artifact 4</a><a href="artifact-5.html" aria-current="page">Artifact 5</a></nav></div></header>
 <main><article class="wrap artifact">
 <h1>Artifact 5: DNB Bank Deepfake Fraud – AI Ethics and Financial Security</h1>
+<nav class="artifact-sections" aria-label="On this page"><a href="#intro">Introduction</a><a href="#objective">Objective</a><a href="#process">Process and Methodology</a><a href="#tools">Tools and Technologies</a><a href="#evidence">Evidence and Results</a><a href="#value">Unique Value</a><a href="#audience">Target Audience and Professional Relevance</a><a href="#reflection">Reflection</a><a href="#references">References and Supporting Resources</a></nav>
+
 <p class="artifact-meta">AIML-500 · Assignment 6.2 · AI incident analysis · Financial technology and cybersecurity</p>
 <div class="case-tags"><span>Responsible AI</span><span>Identity verification</span><span>Transaction security</span><span>Human oversight</span></div>
 <p class="case-lead">How can a bank protect financial transactions when attackers can convincingly impersonate its executives? This research-based project examines a reported 2025 deepfake fraud attempt and develops practical safeguards from the lessons learned.</p>
 
-<section><h2>1. Introduction</h2>
+<section id="intro"><h2>Introduction</h2>
 <p>Artificial intelligence creates useful opportunities, but it also introduces new security risks. In January 2025, fraudsters reportedly used AI-generated audio and video to impersonate senior DNB Bank executives during a Microsoft Teams meeting. The attackers attempted to persuade employees at the bank's Singapore office to transfer several million Singapore dollars. Suspicious communication had already been reported to the security team, and no financial loss was reported.</p>
 <p>I selected this incident because my software engineering background includes financial technology systems where transaction validation, reliability, and security are essential. The case shows how manipulated digital communication can undermine trust, even when established software systems remain operational.</p>
 <div class="case-grid" aria-label="Incident facts"><div class="case-card"><span class="case-label">REPORTED INCIDENT</span><strong>January 2025</strong><span>Singapore office of DNB Bank</span></div><div class="case-card"><span class="case-label">ATTEMPTED TRANSFER</span><strong>Several million SGD</strong><span>Reported fraudulent payment request</span></div><div class="case-card"><span class="case-label">REPORTED LOSS</span><strong>No financial loss</strong><span>Attempt interrupted following employee reporting and security intervention</span></div></div>
 <p class="case-small">The sources describe purported AI-generated impersonation; the specific underlying deepfake technology was not independently established.</p>
 </section>
-
-<section><h2>2. Project Objective</h2>
+<section id="objective"><h2>Objective</h2>
 <p>My objective was to evaluate an AI-related financial security incident, identify ethical concerns, and recommend measures that reduce the risk of unauthorized transactions.</p>
 <ul><li>Investigate how AI-enabled impersonation can influence financial decisions.</li><li>Identify issues involving identity, authorization, and organizational responsibility.</li><li>Evaluate the importance of employee reporting and human oversight.</li><li>Recommend independent verification and payment-security controls.</li><li>Connect the incident to real financial technology risks.</li></ul>
 </section>
-
-<section><h2>3. Process and Methodology</h2>
+<section id="process"><h2>Process and Methodology</h2>
 <h3>Research and incident selection</h3>
 <p>I selected the case through the AI Incident Database and reviewed supporting reporting, including the VIGIL Observatory. I separated the reported sequence from my own analysis and recommendations.</p>
 <h3>Reported incident timeline</h3>
@@ -63,8 +63,18 @@
 <tr><td><strong>Human oversight and accountability</strong></td><td>Employees may hesitate to challenge apparent instructions from executives.</td><td>Provide deepfake-awareness training, clear escalation routes, and protection for good-faith reporting.</td></tr>
 </tbody></table></div>
 </section>
-
-<section><h2>4. Proposed Fraud-Prevention Framework</h2>
+<section id="tools"><h2>Tools and Technologies</h2>
+<div class="tw" tabindex="0" role="region" aria-label="Research tools"><table><thead><tr><th scope="col">Tool or resource</th><th scope="col">How I used or analyzed it</th></tr></thead><tbody>
+<tr><td>AI Incident Database</td><td>Incident selection and primary research reference.</td></tr>
+<tr><td>VIGIL Observatory and linked reporting</td><td>Supporting context and cross-checking reported events.</td></tr>
+<tr><td>Deepfake and generative AI concepts</td><td>Understanding the impersonation mechanism and ethical risks.</td></tr>
+<tr><td>Microsoft Teams</td><td>Communication platform described in the reported fraud attempt; not a tool I developed or tested.</td></tr>
+<tr><td>Ethical risk analysis</td><td>Classifying concerns and proposing preventive controls.</td></tr>
+<tr><td>ChatGPT</td><td>Research assistance, content organization, and draft refinement, with human review.</td></tr>
+</tbody></table></div>
+<p class="case-small">This artifact is a research and risk-analysis project. It does not claim that I implemented deepfake detection, trained an AI model, or tested a live banking system.</p>
+</section>
+<section id="evidence"><h2>Evidence and Results</h2>
 <p>The following control sequence is my recommendation based on the incident. <strong>It is not DNB's documented internal process and was not deployed or experimentally tested as part of this assignment.</strong></p>
 <ol class="case-flow" aria-label="Recommended high-value payment control sequence">
 <li><b>1. Receive a high-value payment request</b>Record the requester, payment purpose, beneficiary, and urgency.</li>
@@ -76,45 +86,30 @@
 </ol>
 <div class="case-callout"><strong>Central lesson:</strong> A familiar voice or face is not sufficient proof of identity. For sensitive financial requests, verification, authorization, monitoring, and human judgment should work together.</div>
 </section>
-
-<section><h2>5. Tools and Technologies</h2>
-<div class="tw" tabindex="0" role="region" aria-label="Research tools"><table><thead><tr><th scope="col">Tool or resource</th><th scope="col">How I used or analyzed it</th></tr></thead><tbody>
-<tr><td>AI Incident Database</td><td>Incident selection and primary research reference.</td></tr>
-<tr><td>VIGIL Observatory and linked reporting</td><td>Supporting context and cross-checking reported events.</td></tr>
-<tr><td>Deepfake and generative AI concepts</td><td>Understanding the impersonation mechanism and ethical risks.</td></tr>
-<tr><td>Microsoft Teams</td><td>Communication platform described in the reported fraud attempt; not a tool I developed or tested.</td></tr>
-<tr><td>Ethical risk analysis</td><td>Classifying concerns and proposing preventive controls.</td></tr>
-<tr><td>ChatGPT</td><td>Research assistance, content organization, and draft refinement, with human review.</td></tr>
-</tbody></table></div>
-<p class="case-small">This artifact is a research and risk-analysis project. It does not claim that I implemented deepfake detection, trained an AI model, or tested a live banking system.</p>
-</section>
-
-<section><h2>6. Key Findings and Unique Value</h2>
+<section id="value"><h2>Unique Value</h2>
 <ul><li><strong>AI can imitate authority:</strong> apparent identity in audio or video does not guarantee authenticity.</li>
 <li><strong>Controls must be independent:</strong> a convincing request should not override payment approval procedures.</li>
 <li><strong>Human reporting matters:</strong> employee awareness and prompt escalation can prevent harm.</li>
 <li><strong>Risk assessment must consider misuse:</strong> responsible AI discussions should include how adversaries exploit AI capabilities.</li></ul>
 <p>The unique value of this artifact is the connection between AI ethics and real operational controls in financial services. Unlike my fourth artifact, which focuses on fairness and responsible leadership in AI deployment, this case investigates adversarial impersonation, fraud prevention, and secure financial authorization.</p>
 </section>
-
-<section><h2>7. Target Audience and Professional Relevance</h2>
+<section id="audience"><h2>Target Audience and Professional Relevance</h2>
 <p>This artifact is intended for hiring managers, financial technology teams, engineering leaders, AI governance professionals, and cybersecurity or fraud-risk teams. Its timeline, risk table, and proposed control sequence allow readers to evaluate both the incident and the practical safeguards.</p>
 <p>My work at JPMorgan Chase and Nomura involved financial technology systems where reliability, accurate processing, and risk management were important. At JPMorgan Chase, I led development of an equity trading platform where a defect could have client financial consequences and affect organizational trust. This experience shaped my focus on independent verification, transaction controls, and accountable decisions.</p>
 </section>
-
-<section><h2>8. Reflection</h2>
+<section id="reflection"><h2>Reflection</h2>
 <p>Before analyzing this incident, I focused mainly on software reliability, system security, and transaction validation as protections against financial fraud. The DNB case showed me that attackers can also target the trust people place in familiar voices, faces, and senior executives.</p>
 <p>The employee's decision to report suspicious communication changed how I think about effective security. Technical controls are essential, but employees also need clear procedures and confidence to question unusual instructions.</p>
 <p>As I continue studying AI and machine learning, I want to evaluate not only what a technology can accomplish, but also how it could be misused. Responsible systems need sound engineering, independent authorization, human oversight, and organizational accountability.</p>
 </section>
-
-<section><h2>9. References and Supporting Evidence</h2>
+<section id="references"><h2>References and Supporting Resources</h2>
 <ul class="references"><li><a href="https://incidentdatabase.ai/cite/1246" target="_blank" rel="noopener">AI Incident Database · Incident #1246: Purported AI-generated deepfake impersonation of DNB executives</a></li>
 <li><a href="https://incidentdatabase.ai/reports/6292/" target="_blank" rel="noopener">AI Incident Database · Linked reporting on the DNB attack (Report #6292)</a></li>
 <li><a href="https://www.cam-initiative.org/observatory/cases/VIGIL-INC-000145/" target="_blank" rel="noopener">VIGIL Observatory · DNB executive impersonation case</a></li></ul>
 <h3>AI Use Disclosure</h3>
 <p>I used ChatGPT to support research, review sources, organize my analysis, and draft this portfolio page. I provided my professional background and reviewed the material to ensure it reflects my own understanding and distinguishes reported facts from proposed safeguards.</p>
 </section>
+
 
 <nav class="artifact-nav" aria-label="Browse artifacts"><a href="artifact-4.html">← Artifact 4</a><a href="index.html">Portfolio home →</a></nav>
 </article></main>
