@@ -60,6 +60,9 @@ jobs:
                   page.locator('.project-list').screenshot(path=str(shot),type='jpeg',quality=55)
                   (output/(shot.stem+'.b64.txt')).write_text(base64.b64encode(shot.read_bytes()).decode('ascii'))
                 if filename=='artifact-5.html':
+                  shot=output/('new-dnb-diagram-'+str(width)+'.jpg')
+                  page.locator('.dnb-framework-figure').screenshot(path=str(shot),type='jpeg',quality=65)
+                  (output/(shot.stem+'.b64.txt')).write_text(base64.b64encode(shot.read_bytes()).decode('ascii'))
                   shot=output/('risk-control-flow-'+str(width)+'.jpg')
                   page.locator('.case-flow').screenshot(path=str(shot),type='jpeg',quality=55)
                   (output/(shot.stem+'.b64.txt')).write_text(base64.b64encode(shot.read_bytes()).decode('ascii'))
@@ -113,6 +116,13 @@ jobs:
               assert check['width']==0 and check['bodyFont']=='20px', (file,check)
               if file.startswith('artifact-'):
                 assert check['hasSnapshot'], (file,check)
+              if file=='artifact-5.html':
+                flow=page.locator('.dnb-framework-figure img')
+                assert flow.count()==1, 'Diagram image missing'
+                valid=flow.evaluate('e=>e.complete && e.naturalWidth>0 && e.naturalHeight>0')
+                assert valid, 'Diagram failed to load'
+                assert page.locator('#feedback').count()==0, 'Feedback section should remain removed'
+                print('DNB IMAGE QA passed, natural width:',flow.evaluate('e=>e.naturalWidth'))
               print('PAGE QA',file,check)
             page.goto((root/'demos/transaction-alert-explorer.html').as_uri(),wait_until='load')
             assert page.locator('#precision').inner_text()=='50.0%'
