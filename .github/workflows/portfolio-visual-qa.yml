@@ -119,6 +119,8 @@ jobs:
               if file=='artifact-5.html':
                 flow=page.locator('.dnb-framework-figure img')
                 assert flow.count()==1, 'Diagram image missing'
+                flow.scroll_into_view_if_needed()
+                page.wait_for_function("() => {const e=document.querySelector('.dnb-framework-figure img');return e && e.complete && e.naturalWidth>0 && e.naturalHeight>0}",timeout=10000)
                 valid=flow.evaluate('e=>e.complete && e.naturalWidth>0 && e.naturalHeight>0')
                 assert valid, 'Diagram failed to load'
                 assert page.locator('#feedback').count()==0, 'Feedback section should remain removed'
