@@ -1,0 +1,39 @@
+name: Extract neural report for source review
+on:
+  push:
+    paths: [".github/workflows/neural-source-review.yml"]
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract readable source text from committed DOCX
+        run: |
+          python3 - <<'PY'
+          import zipfile
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          doc=Path("portfolio/assets/docs/neural-network-original-report.docx")
+          with zipfile.ZipFile(doc) as z:
+            root=ET.fromstring(z.read("word/document.xml"))
+          ns={"w":"http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
+          p=[]
+          for paragraph in root.findall(".//w:p",ns):
+              words=[e.text for e in paragraph.findall(".//w:t",ns) if e.text]
+              if words: p.append("".join(words))
+          output=Path("portfolio/qa/neural-source-review.txt")
+          output.parent.mkdir(parents=True,exist_ok=True)
+          output.write_text("\n".join(p),encoding="utf-8")
+          print("Paragraphs:",len(p))
+          PY
+      - name: Commit temporary readable audit copy
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add portfolio/qa/neural-source-review.txt
+          git commit -m "Temporary source transcription for document accuracy review"
+          git pull --rebase origin main
+          git push
