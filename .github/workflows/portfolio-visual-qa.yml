@@ -125,12 +125,14 @@ jobs:
                 assert valid, 'Diagram failed to load'
                 dimensions=page.evaluate("""() => {
                   const figure=document.querySelector('.dnb-framework-figure').getBoundingClientRect();
-                  const panel=document.querySelector('#evidence').getBoundingClientRect();
-                  return {imageWidth:figure.width,panelWidth:panel.width,viewport:innerWidth}
+                  const panel=document.querySelector('#evidence');
+                  const box=panel.getBoundingClientRect();
+                  const style=getComputedStyle(panel);
+                  const inner=box.width-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
+                  return {imageWidth:figure.width,panelWidth:box.width,panelContentWidth:inner,left:figure.left,panelContentLeft:box.left+parseFloat(style.paddingLeft),viewport:innerWidth}
                 }""")
-                assert dimensions['imageWidth']<=960.1, dimensions
-                assert dimensions['imageWidth']<dimensions['panelWidth'], dimensions
-                assert dimensions['imageWidth']/dimensions['panelWidth']>0.8, dimensions
+                assert abs(dimensions['imageWidth']-dimensions['panelContentWidth'])<2, dimensions
+                assert abs(dimensions['left']-dimensions['panelContentLeft'])<2, dimensions
                 print('DNB IMAGE DIMENSIONS',dimensions)
                 assert page.locator('#feedback').count()==0, 'Feedback section should remain removed'
                 print('DNB IMAGE QA passed, natural width:',flow.evaluate('e=>e.naturalWidth'))
