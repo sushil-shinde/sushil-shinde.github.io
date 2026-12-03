@@ -47,24 +47,9 @@
 </section>
 <section id="process"><h2>Process</h2>
 <p class="project-role"><strong>Project role:</strong> This was an individual case-study research and ethical analysis project. I selected the incident, reviewed supporting reports, identified three ethical issues, and developed proposed controls.</p>
-<h3>Research and incident selection</h3>
-<p>I selected the case through the AI Incident Database and reviewed supporting reporting, including the VIGIL Observatory. I separated the reported sequence from my own analysis and recommendations.</p>
-<h3>Reported incident timeline</h3>
-<div class="tw" tabindex="0" role="region" aria-label="DNB reported incident timeline"><table><caption>Key events reported for January 21–23, 2025</caption><thead><tr><th scope="col">When</th><th scope="col">Reported event</th><th scope="col">Why it matters</th></tr></thead><tbody>
-<tr><td>January 21</td><td>Suspicious messages appeared to come from senior executives.</td><td>Trust in apparent authority was targeted.</td></tr>
-<tr><td>Before the meeting</td><td>An employee alerted the bank's security team.</td><td>Escalation enabled early investigation.</td></tr>
-<tr><td>January 23</td><td>A Microsoft Teams meeting featured purported impersonations of senior executives.</td><td>Audio and video were used to reinforce credibility.</td></tr>
-<tr><td>During the attempt</td><td>Fraudsters sought a transfer of several million Singapore dollars.</td><td>The request created direct financial exposure.</td></tr>
-<tr><td>Outcome</td><td>Security personnel intervened; no loss was reported.</td><td>Human reporting and response helped interrupt the attempt.</td></tr>
-</tbody></table></div>
-<p class="case-small">Timeline is a summary of published incident accounts, not an independent reconstruction of private bank records.</p>
-<h3>Ethical risk analysis</h3>
-<div class="tw" tabindex="0" role="region" aria-label="Three ethical issues and proposed safeguards"><table><caption>Ethical issues and recommended safeguards</caption><thead><tr><th scope="col">Issue</th><th scope="col">Risk</th><th scope="col">Recommended mitigation</th></tr></thead><tbody>
-<tr><td><strong>Identity impersonation</strong></td><td>Manipulated voices or images may make false instructions appear authentic.</td><td>Verify sensitive instructions through a separate, trusted channel.</td></tr>
-<tr><td><strong>Transaction authorization</strong></td><td>A convincing request could bypass informal decision-making and lead to an unauthorized transfer.</td><td>Use independent approvals, beneficiary checks, and alerts for unusual payments.</td></tr>
-<tr><td><strong>Human oversight and accountability</strong></td><td>Employees may hesitate to challenge apparent instructions from executives.</td><td>Provide deepfake-awareness training, clear escalation routes, and protection for good-faith reporting.</td></tr>
-</tbody></table></div>
-</section>
+<h3>Incident selection and verification</h3><p>I selected the incident from the AI Incident Database and compared the reported sequence with linked accounts and the VIGIL Observatory. I marked the use of deepfake technology as reported, rather than independently confirmed.</p>
+<h3>Ethical assessment</h3><p>I organized the analysis around impersonation, payment authorization, and organizational oversight. For each issue, I described its risk and identified practical safeguards to consider.</p>
+<h3>Framework development</h3><p>I designed a proposed six-step control sequence and distinguished those recommendations from the bank's reported actions. This was a research and analysis assignment, not a deployed security system.</p></section>
 <section id="tools"><h2>Tools and Technologies</h2>
 <div class="tw" tabindex="0" role="region" aria-label="Research tools"><table><thead><tr><th scope="col">Tool or resource</th><th scope="col">How I used or analyzed it</th></tr></thead><tbody>
 <tr><td>AI Incident Database</td><td>Incident selection and primary research reference.</td></tr>
@@ -77,7 +62,25 @@
 <p class="case-small">This artifact is a research and risk-analysis project. It does not claim that I implemented deepfake detection, trained an AI model, or tested a live banking system.</p>
 </section>
 <section id="evidence"><h2>Evidence and Results</h2>
-<p>The following control sequence is my recommendation based on the incident. <strong>It is not DNB's documented internal process and was not deployed or experimentally tested as part of this assignment.</strong></p>
+<h3>Reported incident sequence and outcome</h3><p>Published reports describe an attempted executive impersonation and a fraudulent request for several million Singapore dollars. An employee alerted the security team, and no financial loss was reported. The timing below reflects those accounts; it is not an independently verified bank transaction log.</p>
+
+<div class="tw" tabindex="0" role="region" aria-label="DNB reported incident timeline"><table><caption>Key events reported for January 21–23, 2025</caption><thead><tr><th scope="col">When</th><th scope="col">Reported event</th><th scope="col">Why it matters</th></tr></thead><tbody>
+<tr><td>January 21</td><td>Suspicious messages appeared to come from senior executives.</td><td>Trust in apparent authority was targeted.</td></tr>
+<tr><td>Before the meeting</td><td>An employee alerted the bank's security team.</td><td>Escalation enabled early investigation.</td></tr>
+<tr><td>January 23</td><td>A Microsoft Teams meeting featured purported impersonations of senior executives.</td><td>Audio and video were used to reinforce credibility.</td></tr>
+<tr><td>During the attempt</td><td>Fraudsters sought a transfer of several million Singapore dollars.</td><td>The request created direct financial exposure.</td></tr>
+<tr><td>Outcome</td><td>Security personnel intervened; no loss was reported.</td><td>Human reporting and response helped interrupt the attempt.</td></tr>
+</tbody></table></div>
+<p class="case-small">Timeline is a summary of published incident accounts, not an independent reconstruction of private bank records.</p>
+
+<h3>Ethical issues and recommended mitigations</h3>
+<div class="tw" tabindex="0" role="region" aria-label="Three ethical issues and proposed safeguards"><table><caption>Ethical issues and recommended safeguards</caption><thead><tr><th scope="col">Issue</th><th scope="col">Risk</th><th scope="col">Recommended mitigation</th></tr></thead><tbody>
+<tr><td><strong>Identity impersonation</strong></td><td>Manipulated voices or images may make false instructions appear authentic.</td><td>Verify sensitive instructions through a separate, trusted channel.</td></tr>
+<tr><td><strong>Transaction authorization</strong></td><td>A convincing request could bypass informal decision-making and lead to an unauthorized transfer.</td><td>Use independent approvals, beneficiary checks, and alerts for unusual payments.</td></tr>
+<tr><td><strong>Human oversight and accountability</strong></td><td>Employees may hesitate to challenge apparent instructions from executives.</td><td>Provide deepfake-awareness training, clear escalation routes, and protection for good-faith reporting.</td></tr>
+</tbody></table></div>
+
+<h3>Proposed fraud-prevention framework — not an observed result</h3><p>The following control sequence is my recommendation based on the incident. <strong>It is not DNB's documented internal process and was not deployed or experimentally tested as part of this assignment.</strong></p>
 <ol class="case-flow" aria-label="Recommended high-value payment control sequence">
 <li><b>1. Receive a high-value payment request</b>Record the requester, payment purpose, beneficiary, and urgency.</li>
 <li class="case-decision"><b>2. Verify the requester's identity independently</b>Contact the person through an established, separate communication channel. <strong>If verification fails: stop and alert security.</strong></li>
@@ -87,6 +90,7 @@
 <li class="case-stop"><b>6. Release only after all controls pass</b>Otherwise, preserve evidence and investigate through the incident response process.</li>
 </ol>
 <div class="case-callout"><strong>Central lesson:</strong> A familiar voice or face is not sufficient proof of identity. For sensitive financial requests, verification, authorization, monitoring, and human judgment should work together.</div>
+
 </section>
 <section id="value"><h2>Unique Value</h2>
 <ul><li><strong>AI can imitate authority:</strong> apparent identity in audio or video does not guarantee authenticity.</li>
