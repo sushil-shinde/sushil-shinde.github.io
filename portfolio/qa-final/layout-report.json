@@ -19,7 +19,7 @@
         "x": 160,
         "y": 298.1,
         "width": 1120,
-        "height": 2369
+        "height": 2129
       },
       "main article.wrap": null,
       "main h1": null,
@@ -30,7 +30,7 @@
       "main .case-flow": null,
       "footer": {
         "x": 0,
-        "y": 2715.1,
+        "y": 2475.1,
         "width": 1440,
         "height": 92.2
       }
@@ -99,13 +99,13 @@
         "x": 160,
         "y": 298.1,
         "width": 1120,
-        "height": 7038.5
+        "height": 7140.6
       },
       "main article.wrap": {
         "x": 160,
         "y": 298.1,
         "width": 1120,
-        "height": 7038.5
+        "height": 7140.6
       },
       "main h1": {
         "x": 160,
@@ -115,13 +115,13 @@
       },
       "main section": {
         "x": 160,
-        "y": 620.9,
+        "y": 709.1,
         "width": 1120,
         "height": 199.7
       },
       "main .artifact-sections": {
         "x": 160,
-        "y": 435.5,
+        "y": 523.8,
         "width": 1120,
         "height": 160.6
       },
@@ -135,7 +135,7 @@
       "main .case-flow": null,
       "footer": {
         "x": 0,
-        "y": 7384.6,
+        "y": 7486.7,
         "width": 1440,
         "height": 92.2
       }
@@ -204,13 +204,13 @@
         "x": 160,
         "y": 298.1,
         "width": 1120,
-        "height": 4500.3
+        "height": 4882
       },
       "main article.wrap": {
         "x": 160,
         "y": 298.1,
         "width": 1120,
-        "height": 4500.3
+        "height": 4882
       },
       "main h1": {
         "x": 160,
@@ -220,13 +220,13 @@
       },
       "main section": {
         "x": 160,
-        "y": 620.9,
+        "y": 709.1,
         "width": 1120,
         "height": 190.9
       },
       "main .artifact-sections": {
         "x": 160,
-        "y": 435.5,
+        "y": 523.8,
         "width": 1120,
         "height": 160.6
       },
@@ -240,7 +240,7 @@
       "main .case-flow": null,
       "footer": {
         "x": 0,
-        "y": 4846.4,
+        "y": 5228.1,
         "width": 1440,
         "height": 92.2
       }
@@ -309,13 +309,13 @@
         "x": 160,
         "y": 298.1,
         "width": 1120,
-        "height": 6063.3
+        "height": 6476
       },
       "main article.wrap": {
         "x": 160,
         "y": 298.1,
         "width": 1120,
-        "height": 6063.3
+        "height": 6476
       },
       "main h1": {
         "x": 160,
@@ -325,13 +325,13 @@
       },
       "main section": {
         "x": 160,
-        "y": 736.4,
+        "y": 824.6,
         "width": 1120,
         "height": 1027.7
       },
       "main .artifact-sections": {
         "x": 160,
-        "y": 487,
+        "y": 575.3,
         "width": 1120,
         "height": 160.6
       },
@@ -345,7 +345,7 @@
       "main .case-flow": null,
       "footer": {
         "x": 0,
-        "y": 6409.5,
+        "y": 6822.1,
         "width": 1440,
         "height": 92.2
       }
@@ -414,13 +414,13 @@
         "x": 160,
         "y": 298.1,
         "width": 1120,
-        "height": 5199.8
+        "height": 5592.1
       },
       "main article.wrap": {
         "x": 160,
         "y": 298.1,
         "width": 1120,
-        "height": 5199.8
+        "height": 5592.1
       },
       "main h1": {
         "x": 160,
@@ -430,13 +430,13 @@
       },
       "main section": {
         "x": 160,
-        "y": 772.8,
+        "y": 861,
         "width": 1120,
         "height": 227.3
       },
       "main .artifact-sections": {
         "x": 160,
-        "y": 487,
+        "y": 575.3,
         "width": 1120,
         "height": 160.6
       },
@@ -450,7 +450,7 @@
       "main .case-flow": null,
       "footer": {
         "x": 0,
-        "y": 5545.9,
+        "y": 5938.3,
         "width": 1440,
         "height": 92.2
       }
@@ -519,13 +519,13 @@
         "x": 160,
         "y": 298.1,
         "width": 1120,
-        "height": 6938.6
+        "height": 7030
       },
       "main article.wrap": {
         "x": 160,
         "y": 298.1,
         "width": 1120,
-        "height": 6938.6
+        "height": 7030
       },
       "main h1": {
         "x": 160,
@@ -535,13 +535,13 @@
       },
       "main section": {
         "x": 160,
-        "y": 832.1,
+        "y": 923.5,
         "width": 1120,
         "height": 614.6
       },
       "main .artifact-sections": {
         "x": 160,
-        "y": 487,
+        "y": 575.3,
         "width": 1120,
         "height": 160.6
       },
@@ -553,19 +553,19 @@
       },
       "main .case-grid": {
         "x": 186.6,
-        "y": 1156,
+        "y": 1247.4,
         "width": 1066.8,
         "height": 188.9
       },
       "main .case-flow": {
         "x": 186.6,
-        "y": 4077.3,
+        "y": 4168.7,
         "width": 1066.8,
-        "height": 729
+        "height": 756.6
       },
       "footer": {
         "x": 0,
-        "y": 7284.7,
+        "y": 7376.1,
         "width": 1440,
         "height": 92.2
       }
@@ -634,7 +634,7 @@
         "x": 16,
         "y": 370.8,
         "width": 358,
-        "height": 4170.7
+        "height": 4056.5
       },
       "main article.wrap": null,
       "main h1": null,
@@ -645,7 +645,7 @@
       "main .case-flow": null,
       "footer": {
         "x": 0,
-        "y": 4573.5,
+        "y": 4459.3,
         "width": 390,
         "height": 135.4
       }
@@ -714,13 +714,13 @@
         "x": 16,
         "y": 370.8,
         "width": 358,
-        "height": 8631.2
+        "height": 8835.4
       },
       "main article.wrap": {
         "x": 16,
         "y": 370.8,
         "width": 358,
-        "height": 8631.2
+        "height": 8835.4
       },
       "main h1": {
         "x": 16,
@@ -730,13 +730,13 @@
       },
       "main section": {
         "x": 16,
-        "y": 580.7,
+        "y": 815.8,
         "width": 358,
         "height": 355.6
       },
       "main .artifact-sections": {
         "x": 16,
-        "y": 502.1,
+        "y": 737.2,
         "width": 358,
         "height": 53.8
       },
@@ -750,7 +750,7 @@
       "main .case-flow": null,
       "footer": {
         "x": 0,
-        "y": 9034,
+        "y": 9238.2,
         "width": 390,
         "height": 113.8
       }
@@ -874,13 +874,13 @@
         "x": 16,
         "y": 370.8,
         "width": 358,
-        "height": 7681.3
+        "height": 8509.1
       },
       "main article.wrap": {
         "x": 16,
         "y": 370.8,
         "width": 358,
-        "height": 7681.3
+        "height": 8509.1
       },
       "main h1": {
         "x": 16,
@@ -890,13 +890,13 @@
       },
       "main section": {
         "x": 16,
-        "y": 615.6,
+        "y": 850.7,
         "width": 358,
         "height": 319.3
       },
       "main .artifact-sections": {
         "x": 16,
-        "y": 537.1,
+        "y": 772.1,
         "width": 358,
         "height": 53.8
       },
@@ -910,7 +910,7 @@
       "main .case-flow": null,
       "footer": {
         "x": 0,
-        "y": 8084.1,
+        "y": 8911.9,
         "width": 390,
         "height": 113.8
       }
@@ -1034,13 +1034,13 @@
         "x": 16,
         "y": 370.8,
         "width": 358,
-        "height": 9192.4
+        "height": 10168.1
       },
       "main article.wrap": {
         "x": 16,
         "y": 370.8,
         "width": 358,
-        "height": 9192.4
+        "height": 10168.1
       },
       "main h1": {
         "x": 16,
@@ -1050,13 +1050,13 @@
       },
       "main section": {
         "x": 16,
-        "y": 769.8,
+        "y": 1004.8,
         "width": 358,
         "height": 840.8
       },
       "main .artifact-sections": {
         "x": 16,
-        "y": 572,
+        "y": 807.1,
         "width": 358,
         "height": 53.8
       },
@@ -1070,7 +1070,7 @@
       "main .case-flow": null,
       "footer": {
         "x": 0,
-        "y": 9595.2,
+        "y": 10570.9,
         "width": 390,
         "height": 113.8
       }
@@ -1194,13 +1194,13 @@
         "x": 16,
         "y": 370.8,
         "width": 358,
-        "height": 9341
+        "height": 10338.3
       },
       "main article.wrap": {
         "x": 16,
         "y": 370.8,
         "width": 358,
-        "height": 9341
+        "height": 10338.3
       },
       "main h1": {
         "x": 16,
@@ -1210,13 +1210,13 @@
       },
       "main section": {
         "x": 16,
-        "y": 854,
+        "y": 1089,
         "width": 358,
         "height": 493.6
       },
       "main .artifact-sections": {
         "x": 16,
-        "y": 537.1,
+        "y": 772.1,
         "width": 358,
         "height": 53.8
       },
@@ -1230,7 +1230,7 @@
       "main .case-flow": null,
       "footer": {
         "x": 0,
-        "y": 9743.8,
+        "y": 10741.2,
         "width": 390,
         "height": 113.8
       }
@@ -1354,13 +1354,13 @@
         "x": 16,
         "y": 370.8,
         "width": 358,
-        "height": 13100.5
+        "height": 13369.6
       },
       "main article.wrap": {
         "x": 16,
         "y": 370.8,
         "width": 358,
-        "height": 13100.5
+        "height": 13369.6
       },
       "main h1": {
         "x": 16,
@@ -1370,13 +1370,13 @@
       },
       "main section": {
         "x": 16,
-        "y": 1097.7,
+        "y": 1339.1,
         "width": 358,
         "height": 1511.5
       },
       "main .artifact-sections": {
         "x": 16,
-        "y": 572,
+        "y": 807.1,
         "width": 358,
         "height": 53.8
       },
@@ -1388,19 +1388,19 @@
       },
       "main .case-grid": {
         "x": 33,
-        "y": 1941,
+        "y": 2182.4,
         "width": 324,
         "height": 496.7
       },
       "main .case-flow": {
         "x": 33,
-        "y": 7272.1,
+        "y": 7513.6,
         "width": 324,
-        "height": 1296.4
+        "height": 1379.2
       },
       "footer": {
         "x": 0,
-        "y": 13503.4,
+        "y": 13772.4,
         "width": 390,
         "height": 113.8
       }
