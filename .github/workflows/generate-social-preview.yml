@@ -1,0 +1,50 @@
+name: Generate portfolio social preview PNG
+on:
+  push:
+    paths:
+      - .github/workflows/generate-social-preview.yml
+permissions:
+  contents: write
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install rasterizer
+        run: python3 -m pip install --quiet --user pillow
+      - name: Create image
+        run: |
+          python3 - <<'PY'
+          from PIL import Image, ImageDraw, ImageFont
+          from pathlib import Path
+          w,h=1200,630
+          im=Image.new("RGB",(w,h))
+          d=ImageDraw.Draw(im)
+          for y in range(h):
+              t=y/max(1,h-1)
+              d.line((0,y,w,y),fill=(int(12+10*t),int(30+67*t),int(57+78*t)))
+          d.rounded_rectangle((72,89,83,542),radius=5,fill=(90,209,223))
+          def font(size,serif=False):
+              path="/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf" if serif else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+              try:return ImageFont.truetype(path,size)
+              except:return ImageFont.load_default()
+          d.text((124,132),"SUSHILKUMAR SHINDE",font=font(30),fill=(171,232,239))
+          d.text((124,220),"AI & Machine Learning",font=font(57,True),fill=(255,255,255))
+          d.text((124,300),"Professional Portfolio",font=font(57,True),fill=(255,255,255))
+          d.text((124,430),"Fintech  |  Model Evaluation  |  Responsible AI",font=font(25),fill=(211,236,245))
+          d.line([(835,530),(913,452),(995,486),(1100,317)],fill=(107,217,226),width=10)
+          out=Path("portfolio/assets/social-preview.png")
+          out.parent.mkdir(parents=True,exist_ok=True)
+          im.save(out,optimize=True)
+          print(out,out.stat().st_size)
+          PY
+      - name: Commit PNG once
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add portfolio/assets/social-preview.png
+          if ! git diff --cached --quiet; then
+            git commit -m "Add social preview image"
+            git pull --rebase origin main
+            git push
+          fi
