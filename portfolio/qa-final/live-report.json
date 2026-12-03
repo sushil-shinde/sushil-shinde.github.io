@@ -1,0 +1,110 @@
+[
+  {
+    "file": "index.html",
+    "status": 200,
+    "header": {
+      "left": 8,
+      "width": 1424
+    },
+    "main": {
+      "left": 8,
+      "width": 1424
+    },
+    "css": [
+      "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
+      "assets/portfolio.css?v=12"
+    ],
+    "scrollWidth": 1440,
+    "viewportWidth": 1440
+  },
+  {
+    "file": "artifact-1.html",
+    "status": 200,
+    "header": {
+      "left": 160,
+      "width": 1120
+    },
+    "main": {
+      "left": 160,
+      "width": 1120
+    },
+    "css": [
+      "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
+      "assets/portfolio.css?v=12"
+    ],
+    "scrollWidth": 1440,
+    "viewportWidth": 1440
+  },
+  {
+    "file": "artifact-2.html",
+    "status": 200,
+    "header": {
+      "left": 160,
+      "width": 1120
+    },
+    "main": {
+      "left": 160,
+      "width": 1120
+    },
+    "css": [
+      "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
+      "assets/portfolio.css?v=12"
+    ],
+    "scrollWidth": 1440,
+    "viewportWidth": 1440
+  },
+  {
+    "file": "artifact-3.html",
+    "status": 200,
+    "header": {
+      "left": 160,
+      "width": 1120
+    },
+    "main": {
+      "left": 160,
+      "width": 1120
+    },
+    "css": [
+      "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
+      "assets/portfolio.css?v=12"
+    ],
+    "scrollWidth": 1440,
+    "viewportWidth": 1440
+  },
+  {
+    "file": "artifact-4.html",
+    "status": 200,
+    "header": {
+      "left": 160,
+      "width": 1120
+    },
+    "main": {
+      "left": 160,
+      "width": 1120
+    },
+    "css": [
+      "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
+      "assets/portfolio.css?v=12"
+    ],
+    "scrollWidth": 1440,
+    "viewportWidth": 1440
+  },
+  {
+    "file": "artifact-5.html",
+    "status": 200,
+    "header": {
+      "left": 160,
+      "width": 1120
+    },
+    "main": {
+      "left": 160,
+      "width": 1120
+    },
+    "css": [
+      "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
+      "assets/portfolio.css?v=12"
+    ],
+    "scrollWidth": 1440,
+    "viewportWidth": 1440
+  }
+]
