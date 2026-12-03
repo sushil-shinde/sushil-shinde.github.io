@@ -128,8 +128,9 @@ jobs:
                   const panel=document.querySelector('#evidence').getBoundingClientRect();
                   return {imageWidth:figure.width,panelWidth:panel.width,viewport:innerWidth}
                 }""")
-                assert dimensions['imageWidth']<=640.1, dimensions
+                assert dimensions['imageWidth']<=960.1, dimensions
                 assert dimensions['imageWidth']<dimensions['panelWidth'], dimensions
+                assert dimensions['imageWidth']/dimensions['panelWidth']>0.8, dimensions
                 print('DNB IMAGE DIMENSIONS',dimensions)
                 assert page.locator('#feedback').count()==0, 'Feedback section should remain removed'
                 print('DNB IMAGE QA passed, natural width:',flow.evaluate('e=>e.naturalWidth'))
