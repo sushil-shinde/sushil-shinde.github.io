@@ -1,0 +1,121 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Machine Learning vs Deep Learning — original report</title><link rel="stylesheet" href="../../assets/portfolio.css?v=8"><style>body{background:var(--bg2)}.doc-shell{max-width:960px;margin:2rem auto;padding:0 1rem}.doc-shell h1{font-size:2rem}.doc-intro{font-size:.9em;color:var(--muted);margin:1rem 0 1.6rem}.page{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.3rem;margin:1rem 0;overflow:auto}.page pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.82em;line-height:1.5;margin:0}@media print{.page{break-after:page}.doc-intro{display:none}}</style></head><body><main class="doc-shell"><p><a href="../../artifact-2.html">← Back to artifact</a></p><h1>Machine Learning vs Deep Learning — original report</h1><p class="doc-intro">Locally hosted readable transcription from the uploaded original document. Formatting, images, tables, and pagination may differ from the source file. This is not a replacement for the original PDF or Word file.</p><div class="page"><pre>&lt;PARSED TEXT FOR PAGE: 1 / 3&gt;</pre></div>
+<div class="page"><pre>                                                          INDIANA WESLEYAN UNIVERSITY / AIML-500
+
+
+Machine Learning vs. Deep Learning
+A comparison of two real-world applications
+
+Course: AIML-500 Machine Learning Fundamentals          Assignment: 2.3
+
+Introduction
+Machine learning (ML) and deep learning (DL) both use data to recognize patterns and make
+predictions. Traditional ML often relies on features selected by people, while DL uses
+multilayer neural networks that can learn detailed features from data. This report compares a
+traditional ML example, email spam detection, with a DL example, medical image recognition.
+Both are real applications, but each solves a different type of problem.
+
+Example 1: Traditional ML — Email Spam Detection
+Real-world application: Apache SpamAssassin, an open-source email filtering system.
+
+SpamAssassin combines several tests to decide whether a message is likely to be spam. One
+component is a Bayesian learning filter. Administrators can train it using emails already
+marked as spam and legitimate email (“ham”). The filter then learns which words and short
+text patterns are associated with each group. Apache documents both this classifier and the sa-
+learn training tool (Apache Software Foundation, n.d.-a, n.d.-b).
+
+Why traditional ML is suitable. This is a classification problem with labeled examples: spam
+or not spam. A Bayesian classifier can learn from those examples without needing a large
+neural network. It works well alongside SpamAssassin’s existing rules, provides relatively
+straightforward text-based signals, and can be updated when new labeled emails become
+available.
+
+Why deep learning is less suitable here. A deep learning model could also classify spam and
+might better understand complicated language. However, using a large neural network for a
+token-based filter may add unnecessary training requirements, computing cost, and
+maintenance. For this particular system, a simpler classifier supported by rules is a practical
+choice. This does not mean DL is unsuitable for every email security application.
+
+Example 2: Deep Learning — Retinal Image Recognition
+Real-world application: LumineticsCore (formerly IDx-DR), developed by Digital Diagnostics.
+
+LumineticsCore uses photographs of the retina to detect more-than-mild diabetic retinopathy
+in eligible adults with diabetes. The images are captured during a clinical visit, and the system
+provides a screening result that helps determine whether a referral is needed (Digital
+Diagnostics, n.d.). Its earlier IDx-DR version received an FDA De Novo decision in 2018 (U.S.
+Food and Drug Administration, 2018).
+
+
+
+                                                      Assignment 2.3 • Machine Learning vs. Deep Learning</pre></div>
+<div class="page"><pre>&lt;PARSED TEXT FOR PAGE: 2 / 3&gt;</pre></div>
+<div class="page"><pre>                                                                 INDIANA WESLEYAN UNIVERSITY / AIML-500
+
+The published clinical study explains that the system uses multilayer convolutional neural
+networks (CNNs) to identify several signs of disease in retinal images. It also combines these
+outputs with other detection methods, so the whole system is not simply one CNN (Abràmoff et
+al., 2018).
+
+Why deep learning is suitable. Retinal images contain detailed visual patterns that vary in
+shape, size, and appearance. CNNs can learn useful features directly from many image
+examples, instead of requiring developers to write rules for every possible pattern. This makes
+DL well suited to a complex image-recognition task. Clinical validation is still essential because
+incorrect results may affect patient care.
+
+Why traditional ML is less suitable here. A simpler classifier would often need image
+features to be identified or measured first. Creating enough reliable handcrafted features for
+complex retinal photographs can be difficult. Traditional ML could still support parts of the
+system, but CNN-based analysis is better suited to learning rich visual patterns from the
+images.
+
+Key Comparison
+ Aspect                           Traditional ML: SpamAssassin           DL: LumineticsCore
+
+ Problem                          Email classification                   Retinal image analysis
+
+ Input                            Labeled spam and legitimate emails     Retinal photographs
+
+ Learning                         Bayesian text-pattern learning         CNN-based visual feature learning
+
+                                  Practical, simpler classifier with
+ Why it fits                                                             Recognizes complex visual patterns
+                                  existing rules
+
+                                  Changing spam tactics and              Clinical safety, validation, and
+ Key concern
+                                  misclassification                      image quality
+
+
+Conclusion
+These examples show that model selection should follow the problem, not the popularity of the
+technology. Traditional ML is a strong fit when the task has clear labels and useful,
+manageable features. Deep learning offers advantages when the input contains complex
+patterns, such as images. From my software engineering experience in financial technology, I
+also see the importance of reliability, accurate data, and testing. Whatever model is selected, it
+should be evaluated for the needs and risks of its real users.
+
+
+
+
+                                                            Assignment 2.3 • Machine Learning vs. Deep Learning</pre></div>
+<div class="page"><pre>&lt;PARSED TEXT FOR PAGE: 3 / 3&gt;</pre></div>
+<div class="page"><pre>                                                              INDIANA WESLEYAN UNIVERSITY / AIML-500
+
+
+References
+Abràmoff, M. D., Lavin, P. T., Birch, M., Shah, N., &amp; Folk, J. C. (2018). Pivotal trial of an
+   autonomous AI-based diagnostic system for detection of diabetic retinopathy in primary
+   care offices. npj Digital Medicine, 1(39). https://doi.org/10.1038/s41746-018-0040-6
+Apache Software Foundation. (n.d.-a). Apache SpamAssassin: Welcome.
+   https://spamassassin.apache.org/
+Apache Software Foundation. (n.d.-b). sa-learn.
+   https://spamassassin.apache.org/full/4.0.x/doc/sa-learn.html
+Digital Diagnostics. (n.d.). LumineticsCore. https://www.digitaldiagnostics.com/products/eye-
+   disease/lumineticscore/
+U.S. Food and Drug Administration. (2018, April 11). Device classification under Section 513(f)(2)
+   (De Novo): IDx-DR (DEN180001).
+   https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/denovo.cfm?id=DEN180001
+
+
+
+
+                                                          Assignment 2.3 • Machine Learning vs. Deep Learning</pre></div></main></body></html>
