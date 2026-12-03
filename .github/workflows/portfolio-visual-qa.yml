@@ -47,7 +47,7 @@ jobs:
                       over.push({tag:el.tagName,cls:String(el.className||'').slice(0,80),left:Math.round(r.left),right:Math.round(r.right)});
                     }
                   }
-                  return {boxes,scrollWidth:document.documentElement.scrollWidth,viewportWidth:innerWidth,bodyMargin:getComputedStyle(document.body).marginLeft,overflow:over.slice(0,12),navLinks:[...document.querySelectorAll('header nav a')].map(e=>({label:e.textContent,top:Math.round(e.getBoundingClientRect().top),left:Math.round(e.getBoundingClientRect().left)})), font:getComputedStyle(document.body).fontFamily};
+                  return {boxes,scrollWidth:document.documentElement.scrollWidth,viewportWidth:innerWidth,bodyMargin:getComputedStyle(document.body).marginLeft,overflow:over.slice(0,12),navLinks:[...document.querySelectorAll('header nav a')].map(e=>({label:e.textContent,top:Math.round(e.getBoundingClientRect().top),left:Math.round(e.getBoundingClientRect().left)})), font:getComputedStyle(document.body).fontFamily, typography:{bodySize:getComputedStyle(document.body).fontSize,bodyWeight:getComputedStyle(document.body).fontWeight,titleSize:getComputedStyle(document.querySelector('header h1, header .portfolio-title')).fontSize,subtitleSize:getComputedStyle(document.querySelector('header .sub')).fontSize}};
                 }''')
                 rows.append({'file':filename,'width':width,**values})
                 if filename in ('index.html','artifact-1.html','artifact-5.html'):
@@ -68,7 +68,7 @@ jobs:
                 try:
                   response=page.goto(url,wait_until='load',timeout=30000)
                   page.wait_for_timeout(350)
-                  values=page.evaluate('''() => { const rect=s=>{const e=document.querySelector(s);const r=e?.getBoundingClientRect();return r ? {left:r.left,width:r.width}:null};return {header:rect('header .wrap'), main:rect('main .wrap'),css:[...document.querySelectorAll('link[rel=stylesheet]')].map(e=>e.getAttribute('href')),scrollWidth:document.documentElement.scrollWidth,viewportWidth:innerWidth}}''')
+                  values=page.evaluate('''() => { const rect=s=>{const e=document.querySelector(s);const r=e?.getBoundingClientRect();return r ? {left:r.left,width:r.width}:null};return {header:rect('header .wrap'), main:rect('main .wrap'),css:[...document.querySelectorAll('link[rel=stylesheet]')].map(e=>e.getAttribute('href')),scrollWidth:document.documentElement.scrollWidth,viewportWidth:innerWidth,font:getComputedStyle(document.body).fontFamily,bodySize:getComputedStyle(document.body).fontSize,bodyWeight:getComputedStyle(document.body).fontWeight,titleSize:getComputedStyle(document.querySelector('header h1, header .portfolio-title')).fontSize,subtitleSize:getComputedStyle(document.querySelector('header .sub')).fontSize}}''')
                   live.append({'file':filename,'status':response.status if response else None,**values})
                 except Exception as e:
                   live.append({'file':filename,'error':str(e)[:180]})
@@ -91,4 +91,4 @@ jobs:
             git push
           fi
 
-# Final check: shared columns and mobile navigation, stylesheet v12.
+# Final check: typography restored with responsive alignment, stylesheet v13.
