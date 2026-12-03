@@ -61,13 +61,13 @@ jobs:
             h.font.name="Arial";h.font.color.rgb=RGBColor(20,50,77)
           heading=doc.add_heading("AI Incidents and Ethics",level=0)
           heading.runs[0].font.color.rgb=RGBColor(20,50,77)
-          # Restore provenance fields from the submitted original, not the extracted copy.
-          provenance=doc.add_paragraph("Course: AIML-500 – Machine Learning Fundamentals")
-          provenance.paragraph_format.space_after=Pt(0)
-          doc.add_paragraph("Assignment: 6.2 – AI Incidents and Ethics")
           for line in merged:
             if line=="DNB Bank Deepfake Fraud Attempt (2025)":
               p=doc.add_paragraph(line,style="Subtitle")
+              # Source metadata follows the subtitle in the submitted original.
+              provenance=doc.add_paragraph("Course: AIML-500 – Machine Learning Fundamentals")
+              provenance.paragraph_format.space_after=Pt(0)
+              doc.add_paragraph("Assignment: 6.2 – AI Incidents and Ethics")
               continue
             if line.startswith(("1. Case Study Selection and Summary","2. Critical Analysis","3. Reflection on Critical Thinking","4. Sources Used for Case Study Validation","5. AI Use Disclosure")):
               doc.add_heading(line,level=1)
