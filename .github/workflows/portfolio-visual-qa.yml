@@ -47,7 +47,7 @@ jobs:
                       over.push({tag:el.tagName,cls:String(el.className||'').slice(0,80),left:Math.round(r.left),right:Math.round(r.right)});
                     }
                   }
-                  return {boxes,scrollWidth:document.documentElement.scrollWidth,viewportWidth:innerWidth,overflow:over.slice(0,12),navLinks:[...document.querySelectorAll('header nav a')].map(e=>({label:e.textContent,top:Math.round(e.getBoundingClientRect().top),left:Math.round(e.getBoundingClientRect().left)})), font:getComputedStyle(document.body).fontFamily};
+                  return {boxes,scrollWidth:document.documentElement.scrollWidth,viewportWidth:innerWidth,bodyMargin:getComputedStyle(document.body).marginLeft,overflow:over.slice(0,12),navLinks:[...document.querySelectorAll('header nav a')].map(e=>({label:e.textContent,top:Math.round(e.getBoundingClientRect().top),left:Math.round(e.getBoundingClientRect().left)})), font:getComputedStyle(document.body).fontFamily};
                 }''')
                 rows.append({'file':filename,'width':width,**values})
                 if filename in ('index.html','artifact-1.html','artifact-5.html'):
@@ -66,7 +66,8 @@ jobs:
               for filename in ['index.html']+[f'artifact-{i}.html' for i in range(1,6)]:
                 url='https://sushil-shinde.github.io/portfolio/'+filename
                 try:
-                  response=page.goto(url,wait_until='domcontentloaded',timeout=30000)
+                  response=page.goto(url,wait_until='load',timeout=30000)
+                  page.wait_for_timeout(350)
                   values=page.evaluate('''() => { const rect=s=>{const e=document.querySelector(s);const r=e?.getBoundingClientRect();return r ? {left:r.left,width:r.width}:null};return {header:rect('header .wrap'), main:rect('main .wrap'),css:[...document.querySelectorAll('link[rel=stylesheet]')].map(e=>e.getAttribute('href')),scrollWidth:document.documentElement.scrollWidth,viewportWidth:innerWidth}}''')
                   live.append({'file':filename,'status':response.status if response else None,**values})
                 except Exception as e:
