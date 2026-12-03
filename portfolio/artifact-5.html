@@ -1,31 +1,121 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Commercial Applications of AI Across Industries | AI &amp; Machine Learning Portfolio | Sushilkumar Shinde</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/portfolio.css?v=7"></head>
+<meta name="description" content="DNB Bank deepfake fraud case study: AI ethics, transaction security, human oversight, and practical safeguards.">
+<title>DNB Bank Deepfake Fraud – AI Ethics and Financial Security | AI &amp; Machine Learning Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/portfolio.css?v=7">
+<style>
+.case-lead{font-size:1.08em;line-height:1.55}.case-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin:1.2rem 0}
+.case-card{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:1.1rem 1.3rem;box-shadow:var(--shadow)}
+.case-card strong{display:block;margin:.3rem 0;font-size:1.15em}
+.case-label{font-size:.8em;color:var(--muted);font-weight:600;letter-spacing:.035em}
+.case-callout{border-left:5px solid var(--teal);background:var(--card);padding:1rem 1.25rem;border-radius:9px;margin:1.2rem 0}
+.case-flow{list-style:none;padding:0;display:grid;gap:.8rem;max-width:48rem;margin:1.3rem auto}
+.case-flow li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem;box-shadow:var(--shadow)}
+.case-flow li:not(:last-child){margin-bottom:1rem}
+.case-flow li:not(:last-child):after{content:"↓";position:absolute;left:50%;bottom:-1.8rem;transform:translateX(-50%);font-size:1.5rem;color:var(--teal)}
+.case-flow b{display:block}
+.case-decision{border-left:5px solid var(--teal)!important}
+.case-stop{border-left:5px solid #b26a23!important}
+.case-small{font-size:.9em;color:var(--muted)}
+.case-tags{display:flex;gap:.55rem;flex-wrap:wrap;margin:1rem 0}
+.case-tags span{border:1px solid var(--line);border-radius:999px;padding:.3rem .7rem;background:var(--card);font-size:.83em}
+@media(max-width:600px){.case-card{padding:.9rem}.case-flow li{padding:.85rem}}
+</style></head>
 <body><header><div class="wrap"><p class="eyebrow">Sushilkumar Shinde</p><p class="portfolio-title">AI &amp; Machine Learning Portfolio</p>
 <p class="sub">From Financial Technology to AI and Machine Learning</p>
 <nav aria-label="Main"><a href="index.html">Home</a><a href="artifact-1.html">Artifact 1</a><a href="artifact-2.html">Artifact 2</a><a href="artifact-3.html">Artifact 3</a><a href="artifact-4.html">Artifact 4</a><a href="artifact-5.html" aria-current="page">Artifact 5</a></nav></div></header>
 <main><article class="wrap artifact">
-<h1>Artifact 5: Commercial Applications of AI Across Industries</h1>
-<p class="artifact-meta">AIML-500 · Commercial AI · Cross-industry case analysis</p>
-<section><h2>Overview</h2>
-<p>This portfolio analysis compares how AI supports three business decisions: scoring card transactions, placing retail inventory, and guiding referral after diabetic retinopathy screening. It focuses on the evidence an engineering or operations team would need before expanding each use.</p></section>
-<section><h2>Objective</h2>
-<p>Compare how commercial AI supports a decision in three industries and identify what a team would need to measure before expanding each use.</p></section>
-<section><h2>Process</h2>
-<p>The comparison uses published descriptions from Visa and Walmart, plus a peer-reviewed trial and FDA decision for the screening system. Each case is assessed using the same questions. What decision changes? What data and signals inform it? Which errors matter most? Who acts on the output?</p></section>
-<section><h2>Tools and Resources</h2>
-<p>Commercial product documentation, a peer-reviewed clinical study, an FDA decision, and the NIST AI Risk Management Framework informed the comparison.</p></section>
-<section><h2>Outcomes and Reflection</h2>
-<div class="tw" tabindex="0" role="region" aria-label="Commercial AI decisions and proposed measures"><table><caption>Commercial AI decisions and proposed measures</caption><thead><tr><th scope="col">Industry and example</th><th scope="col">How AI supports the decision</th><th scope="col">What to measure and review</th></tr></thead><tbody><tr><td>Payments · Visa Advanced Authorization</td><td>Visa analyzes network transaction signals to generate a risk score during authorization. Issuers can factor the score into the authorization decision.</td><td>Fraud losses, legitimate declines, and authorization latency. Review error rates across relevant transaction and customer segments.</td></tr><tr><td>Retail · Walmart demand forecasting</td><td>Machine learning forecasts how much product customers are likely to need and where. Forecasts inform inventory placement and replenishment.</td><td>Forecast bias, stockouts, and excess inventory by item and location. Review the system during promotions and unusual demand.</td></tr><tr><td>Health care · LumineticsCore</td><td>The system analyzes retinal images to screen for more-than-mild diabetic retinopathy in the indicated population. The result informs whether a referral is warranted.</td><td>Screening sensitivity and specificity, ungradable images, and referral follow-through. Define the clinical response when image quality is inadequate.</td></tr></tbody></table></div><p>The measures above are proposed evaluation criteria. For payments, errors appear as fraud losses or legitimate purchase friction. Retail teams balance product availability against excess inventory. In screening, missed disease and unusable images affect the care pathway. Each case needs a baseline, an owner for exceptions, and a review process when performance changes.</p></section>
-<section><h2>Artifact-Specific Value Proposition</h2>
-<p>The same comparison questions link each model output to a business decision, operational consequence, and oversight need.</p>
-<h3>Target Audience and Customization</h3>
-<p>The case table gives instructors, hiring managers, and engineering leaders the business decision and evaluation criteria for each application at a glance.</p>
-<h3>Relevance to My Professional Goals</h3>
-<p>My financial technology experience makes the payments case especially relevant. Applying the same evaluation questions across three industries shows how I connect model output to operational decisions, measure the cost of mistakes, and plan for human review.</p></section>
-<section><h2>Supporting Evidence and References</h2>
-<ul class="references"><li><a href="https://corporate.visa.com/en/solutions/visa-protect/insights/ai-fraud-detection.html">Visa · AI solutions for fraud prevention and detection</a></li><li><a href="https://tech.walmart.com/content/dam/walmart-global-tech/documents/Walmart%20CES%20Keynote%20Script%20Transcript_1.9.24.pdf#page=12">Walmart Global Tech (2024) · CES keynote transcript, p. 12</a></li><li><a href="https://doi.org/10.1038/s41746-018-0040-6">Abràmoff et al. (2018) · Pivotal trial of an autonomous diabetic retinopathy screening system</a></li><li><a href="https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/denovo.cfm?id=DEN180001">FDA (2018) · IDx-DR De Novo decision</a></li><li><a href="https://doi.org/10.6028/NIST.AI.100-1">NIST (2023) · AI Risk Management Framework 1.0</a></li></ul></section>
+<h1>Artifact 5: DNB Bank Deepfake Fraud – AI Ethics and Financial Security</h1>
+<p class="artifact-meta">AIML-500 · Assignment 6.2 · AI incident analysis · Financial technology and cybersecurity</p>
+<div class="case-tags"><span>Responsible AI</span><span>Identity verification</span><span>Transaction security</span><span>Human oversight</span></div>
+<p class="case-lead">How can a bank protect financial transactions when attackers can convincingly impersonate its executives? This research-based project examines a reported 2025 deepfake fraud attempt and develops practical safeguards from the lessons learned.</p>
+
+<section><h2>1. Introduction</h2>
+<p>Artificial intelligence creates useful opportunities, but it also introduces new security risks. In January 2025, fraudsters reportedly used AI-generated audio and video to impersonate senior DNB Bank executives during a Microsoft Teams meeting. The attackers attempted to persuade employees at the bank's Singapore office to transfer several million Singapore dollars. Suspicious communication had already been reported to the security team, and no financial loss was reported.</p>
+<p>I selected this incident because my software engineering background includes financial technology systems where transaction validation, reliability, and security are essential. The case shows how manipulated digital communication can undermine trust, even when established software systems remain operational.</p>
+<div class="case-grid" aria-label="Incident facts"><div class="case-card"><span class="case-label">REPORTED INCIDENT</span><strong>January 2025</strong><span>Singapore office of DNB Bank</span></div><div class="case-card"><span class="case-label">ATTEMPTED TRANSFER</span><strong>Several million SGD</strong><span>Reported fraudulent payment request</span></div><div class="case-card"><span class="case-label">REPORTED LOSS</span><strong>No financial loss</strong><span>Attempt interrupted following employee reporting and security intervention</span></div></div>
+<p class="case-small">The sources describe purported AI-generated impersonation; the specific underlying deepfake technology was not independently established.</p>
+</section>
+
+<section><h2>2. Project Objective</h2>
+<p>My objective was to evaluate an AI-related financial security incident, identify ethical concerns, and recommend measures that reduce the risk of unauthorized transactions.</p>
+<ul><li>Investigate how AI-enabled impersonation can influence financial decisions.</li><li>Identify issues involving identity, authorization, and organizational responsibility.</li><li>Evaluate the importance of employee reporting and human oversight.</li><li>Recommend independent verification and payment-security controls.</li><li>Connect the incident to real financial technology risks.</li></ul>
+</section>
+
+<section><h2>3. Process and Methodology</h2>
+<h3>Research and incident selection</h3>
+<p>I selected the case through the AI Incident Database and reviewed supporting reporting, including the VIGIL Observatory. I separated the reported sequence from my own analysis and recommendations.</p>
+<h3>Reported incident timeline</h3>
+<div class="tw" tabindex="0" role="region" aria-label="DNB reported incident timeline"><table><caption>Key events reported for January 21–23, 2025</caption><thead><tr><th scope="col">When</th><th scope="col">Reported event</th><th scope="col">Why it matters</th></tr></thead><tbody>
+<tr><td>January 21</td><td>Suspicious messages appeared to come from senior executives.</td><td>Trust in apparent authority was targeted.</td></tr>
+<tr><td>Before the meeting</td><td>An employee alerted the bank's security team.</td><td>Escalation enabled early investigation.</td></tr>
+<tr><td>January 23</td><td>A Microsoft Teams meeting featured purported impersonations of senior executives.</td><td>Audio and video were used to reinforce credibility.</td></tr>
+<tr><td>During the attempt</td><td>Fraudsters sought a transfer of several million Singapore dollars.</td><td>The request created direct financial exposure.</td></tr>
+<tr><td>Outcome</td><td>Security personnel intervened; no loss was reported.</td><td>Human reporting and response helped interrupt the attempt.</td></tr>
+</tbody></table></div>
+<p class="case-small">Timeline is a summary of published incident accounts, not an independent reconstruction of private bank records.</p>
+<h3>Ethical risk analysis</h3>
+<div class="tw" tabindex="0" role="region" aria-label="Three ethical issues and proposed safeguards"><table><caption>Ethical issues and recommended safeguards</caption><thead><tr><th scope="col">Issue</th><th scope="col">Risk</th><th scope="col">Recommended mitigation</th></tr></thead><tbody>
+<tr><td><strong>Identity impersonation</strong></td><td>Manipulated voices or images may make false instructions appear authentic.</td><td>Verify sensitive instructions through a separate, trusted channel.</td></tr>
+<tr><td><strong>Transaction authorization</strong></td><td>A convincing request could bypass informal decision-making and lead to an unauthorized transfer.</td><td>Use independent approvals, beneficiary checks, and alerts for unusual payments.</td></tr>
+<tr><td><strong>Human oversight and accountability</strong></td><td>Employees may hesitate to challenge apparent instructions from executives.</td><td>Provide deepfake-awareness training, clear escalation routes, and protection for good-faith reporting.</td></tr>
+</tbody></table></div>
+</section>
+
+<section><h2>4. Proposed Fraud-Prevention Framework</h2>
+<p>The following control sequence is my recommendation based on the incident. <strong>It is not DNB's documented internal process and was not deployed or experimentally tested as part of this assignment.</strong></p>
+<ol class="case-flow" aria-label="Recommended high-value payment control sequence">
+<li><b>1. Receive a high-value payment request</b>Record the requester, payment purpose, beneficiary, and urgency.</li>
+<li class="case-decision"><b>2. Verify the requester's identity independently</b>Contact the person through an established, separate communication channel. <strong>If verification fails: stop and alert security.</strong></li>
+<li><b>3. Check payment details and beneficiary</b>Investigate unexpected destinations, changed instructions, or unusual amounts.</li>
+<li class="case-decision"><b>4. Require independent payment authorization</b>Use an authorized approver outside the original communication. <strong>If approval is missing: hold the payment.</strong></li>
+<li class="case-decision"><b>5. Review monitoring alerts</b>Assess unusual payment patterns and escalate suspicious activity for human review.</li>
+<li class="case-stop"><b>6. Release only after all controls pass</b>Otherwise, preserve evidence and investigate through the incident response process.</li>
+</ol>
+<div class="case-callout"><strong>Central lesson:</strong> A familiar voice or face is not sufficient proof of identity. For sensitive financial requests, verification, authorization, monitoring, and human judgment should work together.</div>
+</section>
+
+<section><h2>5. Tools and Technologies</h2>
+<div class="tw" tabindex="0" role="region" aria-label="Research tools"><table><thead><tr><th scope="col">Tool or resource</th><th scope="col">How I used or analyzed it</th></tr></thead><tbody>
+<tr><td>AI Incident Database</td><td>Incident selection and primary research reference.</td></tr>
+<tr><td>VIGIL Observatory and linked reporting</td><td>Supporting context and cross-checking reported events.</td></tr>
+<tr><td>Deepfake and generative AI concepts</td><td>Understanding the impersonation mechanism and ethical risks.</td></tr>
+<tr><td>Microsoft Teams</td><td>Communication platform described in the reported fraud attempt; not a tool I developed or tested.</td></tr>
+<tr><td>Ethical risk analysis</td><td>Classifying concerns and proposing preventive controls.</td></tr>
+<tr><td>ChatGPT</td><td>Research assistance, content organization, and draft refinement, with human review.</td></tr>
+</tbody></table></div>
+<p class="case-small">This artifact is a research and risk-analysis project. It does not claim that I implemented deepfake detection, trained an AI model, or tested a live banking system.</p>
+</section>
+
+<section><h2>6. Key Findings and Unique Value</h2>
+<ul><li><strong>AI can imitate authority:</strong> apparent identity in audio or video does not guarantee authenticity.</li>
+<li><strong>Controls must be independent:</strong> a convincing request should not override payment approval procedures.</li>
+<li><strong>Human reporting matters:</strong> employee awareness and prompt escalation can prevent harm.</li>
+<li><strong>Risk assessment must consider misuse:</strong> responsible AI discussions should include how adversaries exploit AI capabilities.</li></ul>
+<p>The unique value of this artifact is the connection between AI ethics and real operational controls in financial services. Unlike my fourth artifact, which focuses on fairness and responsible leadership in AI deployment, this case investigates adversarial impersonation, fraud prevention, and secure financial authorization.</p>
+</section>
+
+<section><h2>7. Target Audience and Professional Relevance</h2>
+<p>This artifact is intended for hiring managers, financial technology teams, engineering leaders, AI governance professionals, and cybersecurity or fraud-risk teams. Its timeline, risk table, and proposed control sequence allow readers to evaluate both the incident and the practical safeguards.</p>
+<p>My work at JPMorgan Chase and Nomura involved financial technology systems where reliability, accurate processing, and risk management were important. At JPMorgan Chase, I led development of an equity trading platform where a defect could have client financial consequences and affect organizational trust. This experience shaped my focus on independent verification, transaction controls, and accountable decisions.</p>
+</section>
+
+<section><h2>8. Reflection</h2>
+<p>Before analyzing this incident, I focused mainly on software reliability, system security, and transaction validation as protections against financial fraud. The DNB case showed me that attackers can also target the trust people place in familiar voices, faces, and senior executives.</p>
+<p>The employee's decision to report suspicious communication changed how I think about effective security. Technical controls are essential, but employees also need clear procedures and confidence to question unusual instructions.</p>
+<p>As I continue studying AI and machine learning, I want to evaluate not only what a technology can accomplish, but also how it could be misused. Responsible systems need sound engineering, independent authorization, human oversight, and organizational accountability.</p>
+</section>
+
+<section><h2>9. References and Supporting Evidence</h2>
+<ul class="references"><li><a href="https://incidentdatabase.ai/cite/1246" target="_blank" rel="noopener">AI Incident Database · Incident #1246: Purported AI-generated deepfake impersonation of DNB executives</a></li>
+<li><a href="https://incidentdatabase.ai/reports/6292/" target="_blank" rel="noopener">AI Incident Database · Linked reporting on the DNB attack (Report #6292)</a></li>
+<li><a href="https://www.cam-initiative.org/observatory/cases/VIGIL-INC-000145/" target="_blank" rel="noopener">VIGIL Observatory · DNB executive impersonation case</a></li></ul>
+<h3>AI Use Disclosure</h3>
+<p>I used ChatGPT to support research, review sources, organize my analysis, and draft this portfolio page. I provided my professional background and reviewed the material to ensure it reflects my own understanding and distinguishes reported facts from proposed safeguards.</p>
+</section>
+
 <nav class="artifact-nav" aria-label="Browse artifacts"><a href="artifact-4.html">← Artifact 4</a><a href="index.html">Portfolio home →</a></nav>
 </article></main>
 <footer><a href="../">← Back to main site</a><br>© 2026 Sushilkumar Shinde · AI &amp; Machine Learning Portfolio · AIML-500 · Indiana Wesleyan University</footer>
