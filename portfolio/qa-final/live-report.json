@@ -3,12 +3,12 @@
     "file": "index.html",
     "status": 200,
     "header": {
-      "left": 8,
-      "width": 1424
+      "left": 160,
+      "width": 1120
     },
     "main": {
-      "left": 8,
-      "width": 1424
+      "left": 160,
+      "width": 1120
     },
     "css": [
       "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",

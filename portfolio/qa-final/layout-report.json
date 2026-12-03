@@ -37,6 +37,7 @@
     },
     "scrollWidth": 1440,
     "viewportWidth": 1440,
+    "bodyMargin": "0px",
     "overflow": [],
     "navLinks": [
       {
@@ -135,6 +136,7 @@
     },
     "scrollWidth": 1440,
     "viewportWidth": 1440,
+    "bodyMargin": "0px",
     "overflow": [],
     "navLinks": [
       {
@@ -233,6 +235,7 @@
     },
     "scrollWidth": 1440,
     "viewportWidth": 1440,
+    "bodyMargin": "0px",
     "overflow": [],
     "navLinks": [
       {
@@ -331,6 +334,7 @@
     },
     "scrollWidth": 1440,
     "viewportWidth": 1440,
+    "bodyMargin": "0px",
     "overflow": [],
     "navLinks": [
       {
@@ -429,6 +433,7 @@
     },
     "scrollWidth": 1440,
     "viewportWidth": 1440,
+    "bodyMargin": "0px",
     "overflow": [],
     "navLinks": [
       {
@@ -537,6 +542,7 @@
     },
     "scrollWidth": 1440,
     "viewportWidth": 1440,
+    "bodyMargin": "0px",
     "overflow": [],
     "navLinks": [
       {
@@ -610,6 +616,7 @@
     },
     "scrollWidth": 390,
     "viewportWidth": 390,
+    "bodyMargin": "0px",
     "overflow": [],
     "navLinks": [
       {
@@ -708,6 +715,7 @@
     },
     "scrollWidth": 390,
     "viewportWidth": 390,
+    "bodyMargin": "0px",
     "overflow": [
       {
         "tag": "A",
@@ -861,6 +869,7 @@
     },
     "scrollWidth": 390,
     "viewportWidth": 390,
+    "bodyMargin": "0px",
     "overflow": [
       {
         "tag": "A",
@@ -1014,6 +1023,7 @@
     },
     "scrollWidth": 390,
     "viewportWidth": 390,
+    "bodyMargin": "0px",
     "overflow": [
       {
         "tag": "A",
@@ -1167,6 +1177,7 @@
     },
     "scrollWidth": 390,
     "viewportWidth": 390,
+    "bodyMargin": "0px",
     "overflow": [
       {
         "tag": "A",
@@ -1330,6 +1341,7 @@
     },
     "scrollWidth": 390,
     "viewportWidth": 390,
+    "bodyMargin": "0px",
     "overflow": [
       {
         "tag": "A",
