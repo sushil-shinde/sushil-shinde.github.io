@@ -647,7 +647,7 @@
         "x": 0,
         "y": 4459.3,
         "width": 390,
-        "height": 135.4
+        "height": 113.8
       }
     },
     "scrollWidth": 390,
@@ -1354,13 +1354,13 @@
         "x": 16,
         "y": 370.8,
         "width": 358,
-        "height": 13369.6
+        "height": 13342
       },
       "main article.wrap": {
         "x": 16,
         "y": 370.8,
         "width": 358,
-        "height": 13369.6
+        "height": 13342
       },
       "main h1": {
         "x": 16,
@@ -1394,13 +1394,13 @@
       },
       "main .case-flow": {
         "x": 33,
-        "y": 7513.6,
+        "y": 7486,
         "width": 324,
         "height": 1379.2
       },
       "footer": {
         "x": 0,
-        "y": 13772.4,
+        "y": 13744.8,
         "width": 390,
         "height": 113.8
       }
