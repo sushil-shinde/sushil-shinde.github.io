@@ -11,17 +11,18 @@
 .case-card strong{display:block;margin:.3rem 0;font-size:1.15em}
 .case-label{font-size:.8em;color:var(--muted);font-weight:600;letter-spacing:.035em}
 .case-callout{border-left:5px solid var(--teal);background:var(--card);padding:1rem 1.25rem;border-radius:9px;margin:1.2rem 0}
-.case-flow{list-style:none;padding:0;display:grid;gap:.8rem;max-width:48rem;margin:1.3rem auto}
-.case-flow li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem;box-shadow:var(--shadow)}
+.case-flow{list-style:none;padding:0;counter-reset:step;display:grid;gap:.8rem;max-width:48rem;margin:1.3rem auto}
+.case-flow li{counter-increment:step;position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem 1rem 3.35rem;box-shadow:var(--shadow)}
+.case-flow li::before{content:counter(step);position:absolute;left:1rem;top:1rem;width:1.65rem;height:1.65rem;display:grid;place-items:center;border-radius:50%;font-weight:700;font-size:.85em;color:#fff;background:var(--teal)}
 .case-flow li:not(:last-child){margin-bottom:1rem}
 .case-flow li:not(:last-child):after{content:"↓";position:absolute;left:50%;bottom:-1.8rem;transform:translateX(-50%);font-size:1.5rem;color:var(--teal)}
 .case-flow b{display:block}
 .case-decision{border-left:5px solid var(--teal)!important}
 .case-stop{border-left:5px solid #b26a23!important}
 .case-small{font-size:.9em;color:var(--muted)}
-.case-tags{display:flex;gap:.55rem;flex-wrap:wrap;margin:1rem 0}
+.case-tags{display:flex;column-gap:.75rem;row-gap:.65rem;align-items:center;flex-wrap:wrap;margin:1.2rem 0}
 .case-tags span{border:1px solid var(--line);border-radius:999px;padding:.3rem .7rem;background:var(--card);font-size:.83em}
-@media(max-width:600px){.case-card{padding:.9rem}.case-flow li{padding:.85rem}}
+@media(max-width:600px){.case-card{padding:.9rem}.case-flow li{padding:.85rem .85rem .85rem 3.1rem}.case-flow li::before{left:.8rem;top:.85rem}}
 </style></head>
 <body><header><div class="wrap"><p class="eyebrow">Sushilkumar Shinde</p><p class="portfolio-title">AI &amp; Machine Learning Portfolio</p>
 <p class="sub">From Financial Technology to AI and Machine Learning</p>
@@ -29,6 +30,8 @@
 <main><article class="wrap artifact">
 <h1>Artifact 5: DNB Bank Deepfake Fraud – AI Ethics and Financial Security</h1>
 <p class="artifact-meta"><strong>Project Type:</strong> AI Ethics and Cybersecurity Case Study</p>
+<div class="artifact-snapshot" aria-label="Project summary"><p><strong>Problem</strong>Deepfakes can impersonate trusted executives.</p><p><strong>My work</strong>I analyzed a reported DNB fraud attempt.</p><p><strong>Evidence</strong>No loss was reported; safeguards are recommendations.</p></div>
+
 <nav class="artifact-sections" aria-label="On this page"><a href="#intro">Introduction</a><a href="#description">Artifact Description</a><a href="#objective">Objective</a><a href="#process">Process</a><a href="#tools">Tools and Technologies</a><a href="#evidence">Evidence and Results</a><a href="#value">Unique Value</a><a href="#audience">Target Audience and Relevance</a><a href="#customization">Customization for Audience</a><a href="#reflection">Reflection</a><a href="#feedback">Feedback and Revisions</a><a href="#references">Resources and References</a></nav>
 
 <div class="case-tags"><span>Responsible AI</span><span>Identity verification</span><span>Transaction security</span><span>Human oversight</span></div>
@@ -82,12 +85,12 @@
 
 <h3>Proposed fraud-prevention framework — not an observed result</h3><p>The following control sequence is my recommendation based on the incident. <strong>It is not DNB's documented internal process and was not deployed or experimentally tested as part of this assignment.</strong></p>
 <ol class="case-flow" aria-label="Recommended high-value payment control sequence">
-<li><b>1. Receive a high-value payment request</b>Record the requester, payment purpose, beneficiary, and urgency.</li>
-<li class="case-decision"><b>2. Verify the requester's identity independently</b>Contact the person through an established, separate communication channel. <strong>If verification fails: stop and alert security.</strong></li>
-<li><b>3. Check payment details and beneficiary</b>Investigate unexpected destinations, changed instructions, or unusual amounts.</li>
-<li class="case-decision"><b>4. Require independent payment authorization</b>Use an authorized approver outside the original communication. <strong>If approval is missing: hold the payment.</strong></li>
-<li class="case-decision"><b>5. Review monitoring alerts</b>Assess unusual payment patterns and escalate suspicious activity for human review.</li>
-<li class="case-stop"><b>6. Release only after all controls pass</b>Otherwise, preserve evidence and investigate through the incident response process.</li>
+<li><b>Receive a high-value payment request</b>Record the requester, payment purpose, beneficiary, and urgency.</li>
+<li class="case-decision"><b>Verify the requester's identity independently</b>Contact the person through an established, separate communication channel. <strong>If verification fails: stop and alert security.</strong></li>
+<li><b>Check payment details and beneficiary</b>Investigate unexpected destinations, changed instructions, or unusual amounts.</li>
+<li class="case-decision"><b>Require independent payment authorization</b>Use an authorized approver outside the original communication. <strong>If approval is missing: hold the payment.</strong></li>
+<li class="case-decision"><b>Review monitoring alerts</b>Assess unusual payment patterns and escalate suspicious activity for human review.</li>
+<li class="case-stop"><b>Release only after all controls pass</b>Otherwise, preserve evidence and investigate through the incident response process.</li>
 </ol>
 <div class="case-callout"><strong>Central lesson:</strong> A familiar voice or face is not sufficient proof of identity. For sensitive financial requests, verification, authorization, monitoring, and human judgment should work together.</div>
 
