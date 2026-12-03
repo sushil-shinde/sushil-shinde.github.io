@@ -1,0 +1,72 @@
+name: Portfolio visual layout QA
+on:
+  push:
+    paths:
+      - .github/workflows/portfolio-visual-qa.yml
+      - portfolio/assets/portfolio.css
+      - portfolio/index.html
+      - 'portfolio/artifact-*.html'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  visual-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install browser tooling
+        run: |
+          python3 -m pip install --quiet --user playwright
+          python3 -m playwright install chromium --with-deps >/dev/null
+      - name: Render and measure layouts
+        run: |
+          python3 - <<'PY'
+          import base64, json, pathlib, os, time
+          from playwright.sync_api import sync_playwright
+          root=pathlib.Path.cwd()
+          output=root/'portfolio'/'qa'
+          output.mkdir(parents=True,exist_ok=True)
+          rows=[]
+          with sync_playwright() as p:
+            browser=p.chromium.launch(headless=True,args=['--no-sandbox'])
+            for width,height in ((1440,900),(390,844)):
+              page=browser.new_page(viewport={'width':width,'height':height},device_scale_factor=1)
+              for filename in ['index.html']+[f'artifact-{i}.html' for i in range(1,6)]:
+                target=(root/'portfolio'/filename).as_uri()
+                page.goto(target,wait_until='load',timeout=30000)
+                page.wait_for_timeout(100)
+                values=page.evaluate('''() => {
+                  const pick = s => { const el=document.querySelector(s); if(!el) return null; const r=el.getBoundingClientRect(); return {x:Math.round(r.x*10)/10,y:Math.round(r.y*10)/10,width:Math.round(r.width*10)/10,height:Math.round(r.height*10)/10}; };
+                  const selectors=['header .wrap','header nav','main .wrap','main article.wrap','main h1','main section','main .artifact-sections','main .artifact-meta','main .case-grid','main .case-flow','footer'];
+                  const boxes=Object.fromEntries(selectors.map(s=>[s,pick(s)]));
+                  const over=[];
+                  for(const el of document.querySelectorAll('body *')){
+                    const r=el.getBoundingClientRect();
+                    if(r.width>0 && (r.right>innerWidth+2 || r.left < -2) && !el.closest('.tw')){
+                      over.push({tag:el.tagName,cls:String(el.className||'').slice(0,80),left:Math.round(r.left),right:Math.round(r.right)});
+                    }
+                  }
+                  return {boxes,scrollWidth:document.documentElement.scrollWidth,viewportWidth:innerWidth,overflow:over.slice(0,12),navLinks:[...document.querySelectorAll('header nav a')].map(e=>({label:e.textContent,top:Math.round(e.getBoundingClientRect().top),left:Math.round(e.getBoundingClientRect().left)})), font:getComputedStyle(document.body).fontFamily};
+                }''')
+                rows.append({'file':filename,'width':width,**values})
+                if filename in ('index.html','artifact-1.html','artifact-5.html'):
+                  out=output/(filename.replace('.html','')+f'-{width}.jpg')
+                  page.screenshot(path=str(out),type='jpeg',quality=50,full_page=False)
+                  # Small base64 text for visual inspection.
+                  (output/(out.stem+'.b64.txt')).write_text(base64.b64encode(out.read_bytes()).decode('ascii'))
+              page.close()
+            browser.close()
+          (output/'layout-report.json').write_text(json.dumps(rows,indent=2))
+          for r in rows:
+            print(r['file'],r['width'],'header',r['boxes']['header .wrap'],'main',r['boxes']['main article.wrap'] or r['boxes']['main .wrap'],'overflow',r['scrollWidth']-r['viewportWidth'])
+          PY
+      - name: Save QA report and screenshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add portfolio/qa
+          if ! git diff --cached --quiet; then
+            git commit -m "Capture portfolio layout measurements"
+            git push
+          fi
