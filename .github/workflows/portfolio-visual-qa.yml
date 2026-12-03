@@ -50,7 +50,7 @@ jobs:
                   return {boxes,scrollWidth:document.documentElement.scrollWidth,viewportWidth:innerWidth,bodyMargin:getComputedStyle(document.body).marginLeft,overflow:over.slice(0,12),navLinks:[...document.querySelectorAll('header nav a')].map(e=>({label:e.textContent,top:Math.round(e.getBoundingClientRect().top),left:Math.round(e.getBoundingClientRect().left)})), font:getComputedStyle(document.body).fontFamily, typography:{bodySize:getComputedStyle(document.body).fontSize,bodyWeight:getComputedStyle(document.body).fontWeight,titleSize:getComputedStyle(document.querySelector('header h1, header .portfolio-title')).fontSize,subtitleSize:getComputedStyle(document.querySelector('header .sub')).fontSize}};
                 }''')
                 rows.append({'file':filename,'width':width,**values})
-                if filename in ('index.html','artifact-1.html','artifact-5.html'):
+                if True:
                   out=output/(filename.replace('.html','')+f'-{width}.jpg')
                   page.screenshot(path=str(out),type='jpeg',quality=50,full_page=False)
                   # Small base64 text for visual inspection.
@@ -79,6 +79,41 @@ jobs:
             (output/'live-report.json').write_text(json.dumps({'error':str(e)},indent=2))
           for r in rows:
             print(r['file'],r['width'],'header',r['boxes']['header .wrap'],'main',r['boxes']['main article.wrap'] or r['boxes']['main .wrap'],'overflow',r['scrollWidth']-r['viewportWidth'])
+          PY
+      - name: Check metadata and interactive demonstration
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          root=Path.cwd()/'portfolio'
+          files=['index.html']+[f'artifact-{i}.html' for i in range(1,6)]
+          with sync_playwright() as p:
+            browser=p.chromium.launch(headless=True,args=['--no-sandbox'])
+            page=browser.new_page(viewport={'width':390,'height':844})
+            for file in files:
+              page.goto((root/file).as_uri(),wait_until='load')
+              check=page.evaluate("""() => ({
+                favicon: !!document.querySelector('link[rel="icon"]'),
+                og: !!document.querySelector('meta[property="og:image"]'),
+                current: document.querySelectorAll('header nav a[aria-current="page"]').length,
+                missingAlts: [...document.querySelectorAll('img')].filter(e=>!e.hasAttribute('alt')).length,
+                width: document.documentElement.scrollWidth-innerWidth,
+                bodyFont: getComputedStyle(document.body).fontSize,
+                hasSnapshot: !!document.querySelector('.artifact-snapshot')
+              })""")
+              assert check['favicon'] and check['og'] and check['current']==1 and check['missingAlts']==0, (file,check)
+              assert check['width']==0 and check['bodyFont']=='20px', (file,check)
+              if file.startswith('artifact-'):
+                assert check['hasSnapshot'], (file,check)
+              print('PAGE QA',file,check)
+            page.goto((root/'demos/transaction-alert-explorer.html').as_uri(),wait_until='load')
+            assert page.locator('#precision').inner_text()=='50.0%'
+            assert page.locator('#recall').inner_text()=='60.0%'
+            page.locator('#threshold').evaluate("el=>{el.value='0.70';el.dispatchEvent(new Event('input',{bubbles:true}))}")
+            assert page.locator('#precision').inner_text()=='66.7%'
+            assert page.locator('#recall').inner_text()=='40.0%'
+            print('INTERACTIVE DEMO QA passed')
+            browser.close()
           PY
       - name: Save QA report and screenshots
         run: |
