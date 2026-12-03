@@ -123,6 +123,14 @@ jobs:
                 page.wait_for_function("() => {const e=document.querySelector('.dnb-framework-figure img');return e && e.complete && e.naturalWidth>0 && e.naturalHeight>0}",timeout=10000)
                 valid=flow.evaluate('e=>e.complete && e.naturalWidth>0 && e.naturalHeight>0')
                 assert valid, 'Diagram failed to load'
+                dimensions=page.evaluate("""() => {
+                  const figure=document.querySelector('.dnb-framework-figure').getBoundingClientRect();
+                  const panel=document.querySelector('#evidence').getBoundingClientRect();
+                  return {imageWidth:figure.width,panelWidth:panel.width,viewport:innerWidth}
+                }""")
+                assert dimensions['imageWidth']<=640.1, dimensions
+                assert dimensions['imageWidth']<dimensions['panelWidth'], dimensions
+                print('DNB IMAGE DIMENSIONS',dimensions)
                 assert page.locator('#feedback').count()==0, 'Feedback section should remain removed'
                 print('DNB IMAGE QA passed, natural width:',flow.evaluate('e=>e.naturalWidth'))
               print('PAGE QA',file,check)
