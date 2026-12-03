@@ -1,0 +1,91 @@
+DNB Bank Deepfake Fraud Attempt (2025)
+1. Case Study Selection and Summary
+Incident: DNB Bank Deepfake Executive Impersonation
+Date: January 21–23, 2025
+Location: DNB Bank, Singapore Office
+AI Incident Database: Incident #1246
+In January 2025, fraudsters targeted DNB Bank’s Singapore office using AI-generated deepfake
+technology. They impersonated senior executives, including the CEO and CFO, during a Microsoft
+Teams meeting. The attackers used convincing video and audio to request a transfer of several
+million Singapore dollars for a supposed investment opportunity. However, an employee had
+already reported suspicious messages to the bank’s security team. The security team monitored
+the meeting and identified the fraud attempt before any money was transferred. The incident
+demonstrated how AI-generated impersonation can threaten financial security and
+organizational trust.
+2. Critical Analysis
+Ethical Issue 1: Misuse of AI for Identity Impersonation
+Why I chose this issue:
+I chose this issue because the fraudsters used AI technology to impersonate trusted bank
+executives. This raises serious ethical concerns about how AI-generated content can be misused
+to deceive people and influence financial decisions.
+My thought process:
+Initially, I considered deepfake technology mainly a problem involving fake videos and
+misleading information. However, this incident made me realize that deepfakes can also be used
+to create false authority in financial transactions. An employee might trust instructions because
+the person on screen looks and sounds like a senior executive. This made me question whether
+traditional identity verification methods are sufficient when AI can imitate familiar voices and
+appearances.
+Potential solution:
+Organizations should require independent identity verification for sensitive financial instructions,
+even when requests appear to come from senior management. Employees should confirm
+unusual requests through established communication channels rather than relying only on video
+meetings or voice recognition.
+Ethical Issue 2: Financial Security and Transaction Authorization
+Why I chose this issue:
+I selected this issue because unauthorized financial transactions can create significant losses for
+organizations and customers. My experience working with financial technology systems has
+taught me the importance of accurate processing, transaction validation, and reliable controls.
+My thought process:
+My initial focus was on how employees could recognize fraudulent communication. After
+examining the incident, I realized that recognizing suspicious activity is only one part of
+protecting financial systems. Even if an employee believes a request is legitimate, transaction
+controls should prevent a single misleading instruction from causing a financial loss. I also
+recognized that financial security must account for new threats as AI technologies become more
+sophisticated.
+Potential solution:
+Banks should use multiple levels of authorization for high-value transactions, including
+independent approval and confirmation through trusted channels. Automated monitoring
+should also flag unusual payment requests for additional review before funds are released.
+Ethical Issue 3: Human Oversight and Organizational Accountability
+Why I chose this issue:
+I chose this issue because the incident shows how important human judgment remains when
+dealing with AI-related threats. It also raises questions about an organization’s responsibility to
+prepare employees for new forms of fraud.
+My thought process:
+Initially, I believed that improving cybersecurity technology would be the main solution to AI-
+enabled fraud. However, DNB’s response demonstrated that employee awareness and
+established reporting procedures can also prevent financial losses. The employee’s decision to
+report suspicious communication allowed the security team to investigate before any funds were
+transferred. This helped me understand that effective AI risk management depends on both
+technical safeguards and people making informed decisions.
+Potential solution:
+Organizations should provide regular training on deepfake fraud, suspicious communication,
+and financial authorization procedures. They should also establish clear reporting processes and
+encourage employees to question unusual instructions, regardless of the sender’s apparent
+position.
+3. Reflection on Critical Thinking
+Before analyzing this incident, I assumed that strong cybersecurity systems and transaction
+controls would provide sufficient protection against most financial fraud. However, the DNB case
+changed my perspective. I realized that AI-generated content can make fraudulent instructions
+appear trustworthy, even when they seem to come directly from senior executives.
+My experience in financial technology has taught me the importance of system reliability and
+validation. This incident helped me understand that human awareness is equally important. DNB
+prevented financial losses because employees followed established security procedures rather
+than trusting appearances.
+In my future approach to AI development, I will place greater importance on identity verification,
+independent authorization, and human oversight. I will also consider how AI systems might be
+misused, not just how they are intended to work. Responsible AI development must combine
+technical reliability, ethical judgment, and organizational accountability.
+4. Sources Used for Case Study Validation
+AI Incident Database. (2025). Incident #1246: Purportedly AI-Generated Deepfake Reportedly
+Used to Impersonate DNB Bank CFO and CEO in Live Teams Meeting.
+https://incidentdatabase.ai/cite/1246
+BankShift. (2025). DNB exposed to sophisticated deepfake attack. Available through AI Incident
+Database Report #6292. https://incidentdatabase.ai/reports/6292/
+VIGIL Observatory. (2026). DNB employees faced live deepfake impersonation of bank executives
+in attempted transfer fraud. https://www.cam-initiative.org/observatory/cases/VIGIL-
+INC-000145/
+5. AI Use Disclosure
+I used ChatGPT to research the incident and verify information. I provided my professional
+background and reviewed the suggested analysis to reflect and ensure they accurately represent
+my own understanding.
