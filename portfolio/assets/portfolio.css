@@ -332,3 +332,28 @@ h2, h3 {
     font-size: 1.9rem;
   }
 }
+
+
+/* Evidence-first artifact summaries and scannable project cards. */
+.project-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:1.15rem}
+.project-list .proj{margin:0;display:flex;flex-direction:column;min-width:0;border-left-width:4px}
+.project-list .proj:last-child:nth-child(odd){grid-column:1/-1}
+.proj-head{display:flex;align-items:center;gap:.9rem;margin-bottom:.85rem}
+.proj-thumb{width:82px;height:82px;flex:0 0 82px;display:grid;place-items:center;background:linear-gradient(135deg,#133761,#187a8c);color:#e9ffff;border-radius:12px}
+.proj-thumb svg{width:59px;height:59px}
+.proj-head h3{font-size:1.12rem;line-height:1.25;margin:0}
+.proj-facts{display:grid;gap:.45rem;font-size:.86rem;margin:.15rem 0 .8rem;line-height:1.45}
+.proj-facts>div{display:grid;grid-template-columns:4.75rem minmax(0,1fr);gap:.5rem}
+.proj-facts dt{font-weight:700;color:var(--teal)}
+.proj-facts dd{margin:0;overflow-wrap:break-word}
+.project-list .proj>.btn{align-self:flex-start;margin-top:auto;font-size:.84rem}
+.artifact-snapshot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:.25rem 0 1rem}
+.artifact-snapshot p{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.75rem .9rem;margin:0;font-size:.82rem;line-height:1.4;overflow-wrap:break-word}
+.artifact-snapshot strong{display:block;color:var(--teal);font-size:.78rem;text-transform:uppercase;letter-spacing:.035em;margin-bottom:.25rem}
+.source-note,.extension{padding:.85rem 1rem;border-left:4px solid var(--teal);border-radius:8px;background:var(--bg2);margin:1rem 0}
+.extension{border:1px solid var(--line);border-left:4px solid var(--teal)}
+.extension h3{margin:.1rem 0 .45rem}
+.extension p{font-size:.88rem;line-height:1.5}
+@media(max-width:900px){.project-list{grid-template-columns:1fr}.project-list .proj:last-child:nth-child(odd){grid-column:auto}.artifact-snapshot{grid-template-columns:1fr}}
+@media(max-width:600px){.proj-thumb{width:64px;height:64px;flex-basis:64px}.proj-thumb svg{width:44px;height:44px}.proj-head h3{font-size:1rem}.proj-facts>div{grid-template-columns:4.6rem minmax(0,1fr)}.artifact-snapshot p{padding:.55rem .75rem}.project-list{gap:.9rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,nav a{transition:none}}
