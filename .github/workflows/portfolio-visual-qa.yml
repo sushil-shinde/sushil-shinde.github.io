@@ -89,3 +89,5 @@ jobs:
             git pull --rebase origin main
             git push
           fi
+
+# Final check: shared columns and mobile navigation, stylesheet v12.
