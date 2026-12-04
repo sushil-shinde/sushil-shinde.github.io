@@ -1,3 +1,17 @@
+/* Center EngRef content within the viewport. */
+html body {
+  width: 100%;
+  max-width: none;
+}
+
+body > header .wrap,
+body > main > .wrap,
+body > footer .wrap {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+}
+
 .qa-layout {
   display: grid;
   grid-template-columns: minmax(13rem, 1fr) minmax(0, 3fr);
