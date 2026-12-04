@@ -3,83 +3,203 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Read the June 2005 Sybase Question document in its original order or download the original Word file.">
+  <meta name="description" content="The June 2005 Sybase Question document with section navigation.">
   <title>Sybase Question — June 2005</title>
   <style>
     html { background: #fff; }
     body {
-      max-width: 76rem;
+      box-sizing: border-box;
+      max-width: 88rem;
       margin: 0 auto;
       padding: clamp(1.25rem, 4vw, 3rem);
-      color: #111;
+      color: #000;
       font: 12pt/1.5 "Times New Roman", Times, serif;
-    }
-    h1 { color: #1f3864; margin: 0 0 .5rem; }
-    nav a { color: #1f3864; margin-inline-end: 1rem; }
-    main { margin-top: 1.5rem; border-top: 1px solid #c6ceda; }
-    pre {
-      font: 15pt/1.5 "Times New Roman", Times, serif;
-      white-space: pre-wrap;
       overflow-wrap: anywhere;
-      tab-size: 4;
+    }
+    header { text-align: center; }
+    .running-head { color: #595959; margin: 0 0 12pt; }
+    h1 { color: #1f3864; font-size: 23pt; margin: 0 0 3pt; }
+    .subtitle { color: #2e4057; font-size: 15pt; font-weight: bold; margin: 0 0 3pt; }
+    .tagline { color: #595959; font-style: italic; margin: 0 0 12pt; }
+    h2 {
+      color: #1f3864;
+      font-size: 14pt;
+      text-transform: uppercase;
+      margin: 12pt 0 6pt;
+      padding-bottom: 4pt;
+      border-bottom: .75pt solid #1f3864;
+    }
+    .question { font-size: 15pt; color: #1f3864; margin: 5pt 0 2pt; }
+    .answer { font-size: 15pt; margin: 0 0 4pt; text-align: justify; white-space: pre-wrap; }
+    .source-text { white-space: pre-wrap; tab-size: 4; }
+    .answer strong { color: #c00000; }
+    footer { margin-top: 18pt; border-top: .75pt solid #1f3864; padding-top: 6pt; }
+    footer a { color: #1f3864; margin-inline-end: 12pt; }
+    .reading-layout {
+      display: grid;
+      grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr);
+      align-items: start;
+      gap: clamp(1.5rem, 4vw, 3rem);
+    }
+    .categories {
+      position: sticky;
+      top: 1rem;
+      max-height: calc(100vh - 2rem);
+      overflow: auto;
+      padding-inline-end: .8rem;
+      border-inline-end: 1px solid #c6ceda;
+      font-size: 11pt;
+    }
+    .category-toggle {
+      display: block;
+      margin: 0 0 1rem;
+      padding: .35rem .65rem;
+      border: 1px solid #c6ceda;
+      border-radius: .25rem;
+      background: #fff;
+      color: #1f3864;
+      font: bold 11pt "Times New Roman", Times, serif;
+      cursor: pointer;
+    }
+    .category-toggle[hidden], .categories[hidden] { display: none; }
+    .reading-layout.categories-hidden { grid-template-columns: minmax(0, 1fr); }
+    .categories h2 { margin-top: 0; }
+    .categories ul { list-style: none; margin: 0; padding: 0; }
+    .categories a {
+      display: block;
+      padding: .28rem .15rem;
+      color: #1f3864;
+      text-decoration: none;
+    }
+    .categories a:hover, .categories a:focus-visible { text-decoration: underline; }
+    .reading-layout main { min-width: 0; }
+    section[id] { scroll-margin-top: 1rem; }
+    @media (max-width: 760px) {
+      .reading-layout { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+      .categories {
+        position: static;
+        max-height: none;
+        border-inline-end: 0;
+        padding-inline-end: 0;
+      }
+    }
+    @media print {
+      @page { size: letter; margin: .5in; }
+      body { max-width: none; padding: 0; }
+      h2, .question { break-after: avoid; }
+      .reading-layout { display: block; }
+      .categories, .category-toggle, footer { display: none; }
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>Sybase Question — June 2005</h1>
-    <nav aria-label="Document links">
-      <a href="Sybase_Question_Jun05.doc" download>Download the original Word document</a>
-      <a href="../index.html">Back to EngRef</a>
-    </nav>
+    <h1>SYBASE QUESTION</h1>
+    <p class="subtitle">June 2005</p>
+    <p class="tagline"><a href="Sybase_Question_Jun05.doc" download>Download the original Word document</a></p>
   </header>
+  <button class="category-toggle" type="button" aria-controls="category-list" aria-expanded="true" hidden>Hide categories</button>
+  <div class="reading-layout">
+    <nav class="categories" id="category-list" aria-labelledby="categories-heading">
+      <h2 id="categories-heading">Categories</h2>
+      <ul>
+        <li><a href="#topic-1">Sybase questions</a></li>
+        <li><a href="#topic-2">Personal interview questions</a></li>
+        <li><a href="#topic-3">Index hints and reference questions</a></li>
+        <li><a href="#topic-4">Sybase SQL Server 11</a></li>
+        <li><a href="#topic-5">FUC - Frequently Used Commands</a></li>
+        <li><a href="#topic-6">SELECT</a></li>
+        <li><a href="#topic-7">JOIN</a></li>
+        <li><a href="#topic-8">select into, insert, update, delete</a></li>
+        <li><a href="#topic-9">Datatypes</a></li>
+        <li><a href="#topic-10">Views and Temporary Tables</a></li>
+        <li><a href="#topic-11">Rules &amp; Defaults</a></li>
+        <li><a href="#topic-12">Indexes and Constraints</a></li>
+        <li><a href="#topic-13">Triggers</a></li>
+        <li><a href="#topic-14">T-SQL programming constructs</a></li>
+        <li><a href="#topic-15">Stored procedures</a></li>
+        <li><a href="#topic-16">Stored procedure with a cursor</a></li>
+        <li><a href="#topic-17">Transactions</a></li>
+        <li><a href="#topic-18">Getting info from sys. tables</a></li>
+        <li><a href="#topic-19">script to copy data between databases</a></li>
+        <li><a href="#topic-20">misc</a></li>
+        <li><a href="#topic-21">tune your SQL</a></li>
+        <li><a href="#topic-22">First interview question set</a></li>
+        <li><a href="#topic-23">Second interview question set</a></li>
+        <li><a href="#topic-24">Third interview question set</a></li>
+      </ul>
+    </nav>
   <main>
-    <pre aria-label="June 2005 Sybase Question document">Sybase Question
+    <section id="topic-1">
+      <h2>Sybase questions</h2>
+      <div class="answer source-text">Sybase Question
 
-What are Fast BCP and Slow BCP?
-Fast BCP: - when you drop the triggers, indexes from the table and run the BCP command and recreate the same then that is so called FAST BCP. This BCP is fast because it need not do the checking of triggers and update the indexes.
+</div>
+      <h3 class="question source-text">What are Fast BCP and Slow BCP?
+</h3>
+      <div class="answer source-text">Fast BCP: - when you drop the triggers, indexes from the table and run the BCP command and recreate the same then that is so called FAST BCP. This BCP is fast because it need not do the checking of triggers and update the indexes.
 Slow BCP: - Without doing any changes if you run the BCP then that is so called SLOW BCP
 
-What is view? What is use of view?
-Views are a logical way of looking at the physical data located in the tables. A view does not represent any physical data. Dropping a view has no effect on underlying tables. But insert and update on view affects the base tables.
+</div>
+      <h3 class="question source-text">What is view? What is use of view?
+</h3>
+      <div class="answer source-text">Views are a logical way of looking at the physical data located in the tables. A view does not represent any physical data. Dropping a view has no effect on underlying tables. But insert and update on view affects the base tables.
 Use: -
 Restrict data access to users: - You can give access to selected columns (vertical restriction) or selected rows (horizontal restriction). 
 Ease of SQL query: - You can create a view on complex but frequently used queries so that users can access the result using simple select * from view.
 
-I have a Table and I create a View. I drop the Table and recreate the Table with the same name. Will the View be working?
-Yes that will work fine because it take the ID of the table from sysobjects table at the time of execution.
+</div>
+      <h3 class="question source-text">I have a Table and I create a View. I drop the Table and recreate the Table with the same name. Will the View be working?
+</h3>
+      <div class="answer source-text">Yes that will work fine because it take the ID of the table from sysobjects table at the time of execution.
 
-Can I update a View if I am using 2 tables?
-Yes you can. You can update columns of only one table using a single update statement. i.e. columns to be updated are from different tables, you have to use multiple update statements – one for each table.
+</div>
+      <h3 class="question source-text">Can I update a View if I am using 2 tables?
+</h3>
+      <div class="answer source-text">Yes you can. You can update columns of only one table using a single update statement. i.e. columns to be updated are from different tables, you have to use multiple update statements – one for each table.
 View should not contain distinct clause or aggregate functions.
 
-Can I delete from a View?
-Yes you can. A single delete statement deletes rows from multiple base tables.
+</div>
+      <h3 class="question source-text">Can I delete from a View?
+</h3>
+      <div class="answer source-text">Yes you can. A single delete statement deletes rows from multiple base tables.
 View should not contain distinct clause or aggregate functions.
 
-Can you insert in a View if it is created on multiple base tables?
-Yes you can. Columns being inserted into the view should belong to a single base table. 
+</div>
+      <h3 class="question source-text">Can you insert in a View if it is created on multiple base tables?
+</h3>
+      <div class="answer source-text">Yes you can. Columns being inserted into the view should belong to a single base table. 
 All the columns in the base tables, which are not included in the view, should be defined to allow null or should have a default values defined.
 View should not contain distinct clause or aggregate functions.
 
-While inserting records through a View, what precautions will you take?
-Explained above
+</div>
+      <h3 class="question source-text">While inserting records through a View, what precautions will you take?
+</h3>
+      <div class="answer source-text">Explained above
 
-Where does the text of a View creation stored?
-In syscomments system table
+</div>
+      <h3 class="question source-text">Where does the text of a View creation stored?
+</h3>
+      <div class="answer source-text">In syscomments system table
 
-How will you see the definition of a View?
-select text from syscomments
+</div>
+      <h3 class="question source-text">How will you see the definition of a View?
+</h3>
+      <div class="answer source-text">select text from syscomments
 where id = object_id (‘NameOfTheView’)
 sp_helptext ‘NameOfTheView’
 
 What are the limitations of Views? (can’t use order by, select into, union, compute by) 
 
-Can I use group by in views? Can I use compute by clause in a View?
-You can have group by clause but you can not have compute/compute by clause in view.
+</div>
+      <h3 class="question source-text">Can I use group by in views? Can I use compute by clause in a View?
+</h3>
+      <div class="answer source-text">You can have group by clause but you can not have compute/compute by clause in view.
 
-What if with check option in view?
-The with check option flag prevents insertion or updating of rows that will not meet the view criteria.
+</div>
+      <h3 class="question source-text">What if with check option in view?
+</h3>
+      <div class="answer source-text">The with check option flag prevents insertion or updating of rows that will not meet the view criteria.
 	e.g.:
 		create view cal_publishers_chk as
 		select *
@@ -92,8 +212,10 @@ The with check option flag prevents insertion or updating of rows that will not 
 
 Update fails because, after the update, the modified rows would fail to appear in the view. 
 
-Tell about 5 system tables?
-sysobjects  :- all the objects in the database
+</div>
+      <h3 class="question source-text">Tell about 5 system tables?
+</h3>
+      <div class="answer source-text">sysobjects  :- all the objects in the database
 syscolumns :- all columns of tables 
 sysindexes :- Index details
 syscomments :- comments and texts of stored procedure, view, trigger, rule, default and other database objects.
@@ -104,52 +226,74 @@ sysprocedures :- Details of procedure, defaults, rules, trigger and views
 syssegments:- 
 segment	Name	status		0	system	0		1	default	1		2	logsegment	0		
 
-What is stored in sysprocedures?
-Details of procedure, defaults, rules, trigger and views
+</div>
+      <h3 class="question source-text">What is stored in sysprocedures?
+</h3>
+      <div class="answer source-text">Details of procedure, defaults, rules, trigger and views
 
-What is normalization?
-Normalization in a relational database is an approach to structuring information in order to avoid redundancy and inconsistency. This is done to promote efficient maintenance, storage, and updating.
+</div>
+      <h3 class="question source-text">What is normalization?
+</h3>
+      <div class="answer source-text">Normalization in a relational database is an approach to structuring information in order to avoid redundancy and inconsistency. This is done to promote efficient maintenance, storage, and updating.
 There are three main rules or levels of normal forms. First, Second and Third.
 First normal forms, the least structured, are groups of records in which each field (column) contains unique and non-repeating information. Second and third normal forms break down first normal forms, separating them into different tables by defining successively finer interrelationships between fields.
 For relational databases such as Adaptive Server, the standard design creates tables in Third Normal Form.
 Sybase recommends that you design databases for Third Normal Form, however, if performance issues arise, you may have to denormalize to solve them.
 
-What is the need for de-normalization?
-Nearly all of the most frequent queries require access to the full set of joined data.
+</div>
+      <h3 class="question source-text">What is the need for de-normalization?
+</h3>
+      <div class="answer source-text">Nearly all of the most frequent queries require access to the full set of joined data.
 A majority of applications perform table scans when joining tables.
 Computational complexity of derived columns requires temporary tables or excessively complex queries.
 
-What are triggers? Why do we use them? Diff types of triggers? What are magic tables?
-A trigger is a stored procedure bound to a table, which is implicitly executed when a user attempts to modify data with an insert, delete, or update command. 
+</div>
+      <h3 class="question source-text">What are triggers? Why do we use them? Diff types of triggers? What are magic tables?
+</h3>
+      <div class="answer source-text">A trigger is a stored procedure bound to a table, which is implicitly executed when a user attempts to modify data with an insert, delete, or update command. 
 Use: - 
 Validation purpose
 Referential integrity
 Type of trigger: - update/delete/insert
 Two tables are created at the time of trigger execution 1. Inserted 2. Deleted which are called magic tables.
 
-Can I commit transactions in a Trigger?
-No
+</div>
+      <h3 class="question source-text">Can I commit transactions in a Trigger?
+</h3>
+      <div class="answer source-text">No
 
-What is the concept of magic-tables?
-When a trigger is fired, two tables are created ‘inserted’ and ‘deleted’, which are referred as magic tables. These tables are special views of the transaction log that last for the duration of a trigger.  They reflect the changes made in the table by the statement that caused the trigger to execute. The structure of these tables is same as that of the table on which the trigger is executed.
+</div>
+      <h3 class="question source-text">What is the concept of magic-tables?
+</h3>
+      <div class="answer source-text">When a trigger is fired, two tables are created ‘inserted’ and ‘deleted’, which are referred as magic tables. These tables are special views of the transaction log that last for the duration of a trigger.  They reflect the changes made in the table by the statement that caused the trigger to execute. The structure of these tables is same as that of the table on which the trigger is executed.
 Statement	Inserted	Deleted		Insert	New row being inserted	Blank		Update	New values of the row being updated	Old values of the row being updated		Delete	Blank	Row being deleted		
-What is the depth of Triggers? 
-16 Levels i.e. 16 nested triggers can be there in Sybase
+</div>
+      <h3 class="question source-text">What is the depth of Triggers? 
+</h3>
+      <div class="answer source-text">16 Levels i.e. 16 nested triggers can be there in Sybase
 
-How do you check that the depth of the Trigger doesn’t cross the limit?
-Just check the @@nestlevel global variable for the same
+</div>
+      <h3 class="question source-text">How do you check that the depth of the Trigger doesn’t cross the limit?
+</h3>
+      <div class="answer source-text">Just check the @@nestlevel global variable for the same
 
-Can u call triggers explicitly? Can u disable triggers?
-No you cannot, no you cannot in Sybase
+</div>
+      <h3 class="question source-text">Can u call triggers explicitly? Can u disable triggers?
+</h3>
+      <div class="answer source-text">No you cannot, no you cannot in Sybase
 
 I am having a table with no rows and an update trigger on it. If I fire an update statement, will the trigger be fired?
 yes
 
-What are stored procedures?
-Stored procedure is a database object which is collection of SQL statements or constructs. Parameters can be passed and returned, and error codes may be checked. Stored procedures, after their first execution, become memory resident and do not need to be reparsed, reoptimized, or recompiled. So they are faster.
+</div>
+      <h3 class="question source-text">What are stored procedures?
+</h3>
+      <div class="answer source-text">Stored procedure is a database object which is collection of SQL statements or constructs. Parameters can be passed and returned, and error codes may be checked. Stored procedures, after their first execution, become memory resident and do not need to be reparsed, reoptimized, or recompiled. So they are faster.
 
-What are the advantages and disadvantages of S.P? What are diff parameters we can use in SP? Can I use my output parameter as an input parameter in Sybase?
-Advantages: -
+</div>
+      <h3 class="question source-text">What are the advantages and disadvantages of S.P? What are diff parameters we can use in SP? Can I use my output parameter as an input parameter in Sybase?
+</h3>
+      <div class="answer source-text">Advantages: -
 Fast execution: - Stored procedures, after their first execution, become memory resident and do not need to be reparsed, reoptimized, or recompiled. So they are faster.
 Reduced network traffic: - As they are memory resident, less SQL need to cross busy network lines.
 Modular Programming: - A way to brake up the logic in small modules.
@@ -167,17 +311,25 @@ A single parameter can’t be input as well as output.
 
 If there are n numbers of select statements in a SP, and one select is not working properly, how will you exactly point out the select statement that is not functioning correctly?
 OR
-How will you debug a SP?
-Debug it by using print /select statement.
+</div>
+      <h3 class="question source-text">How will you debug a SP?
+</h3>
+      <div class="answer source-text">Debug it by using print /select statement.
 
-Can u rename a column name/ table name? If yes, then will the S.P Work?
-Yes you can and the SP will work fine. But if you try to drop and recreate the procedure with same code then it will give error if column name is hard coded.
+</div>
+      <h3 class="question source-text">Can u rename a column name/ table name? If yes, then will the S.P Work?
+</h3>
+      <div class="answer source-text">Yes you can and the SP will work fine. But if you try to drop and recreate the procedure with same code then it will give error if column name is hard coded.
 
-What is roll-forward? 
-(Ans:- when the server starts it see whether a checkpoint has been fired or not. If the it found the check-point it means data has to write into the physical device, this is so called roll-forward)
+</div>
+      <h3 class="question source-text">What is roll-forward? 
+</h3>
+      <div class="answer source-text">(Ans:- when the server starts it see whether a checkpoint has been fired or not. If the it found the check-point it means data has to write into the physical device, this is so called roll-forward)
 
-How will you tell the row-size?
-Row size of a table can be estimated for that you have to know the storing structure of Sybase means what space Sybase takes to store fixed length column or variable length column. Ex  varchar, char, int, …..
+</div>
+      <h3 class="question source-text">How will you tell the row-size?
+</h3>
+      <div class="answer source-text">Row size of a table can be estimated for that you have to know the storing structure of Sybase means what space Sybase takes to store fixed length column or variable length column. Ex  varchar, char, int, …..
         Select   TableName = obj.name, 
 RowSize = Case col.status 
 when 0 then (sum(col.length))
@@ -194,8 +346,10 @@ group by obj.name,col.status
 	Select count (*) from table_name say 30000 Rows
 	Now the size of the column can be: - 2GB/30000 Rows = 70 KB (approx)
 	
-How will you optimize a query?
-Check the query plan.
+</div>
+      <h3 class="question source-text">How will you optimize a query?
+</h3>
+      <div class="answer source-text">Check the query plan.
 Make sure that the preceding columns of index are available in search criteria. 
 Make sure the Statistics are up-to-date: - Run update statistics on the tables in question if the data in these tables is changed drastically.
 Check Search Arguments: - If possible avoid inequality operator. Avoid operations on columns and constant expressions that can not be evaluated at query compile time.
@@ -229,8 +383,10 @@ proc_driver calls proc_create_temp_tables
 then, 
 proc_driver calls proc_generate_report
 
-What is the diff. between a sub-query and a correlated sub-query?
-Sub-query: - A sub-query is a select statement that is nested inside another select, insert, update, or delete statement, inside a conditional statement.
+</div>
+      <h3 class="question source-text">What is the diff. between a sub-query and a correlated sub-query?
+</h3>
+      <div class="answer source-text">Sub-query: - A sub-query is a select statement that is nested inside another select, insert, update, or delete statement, inside a conditional statement.
 Correlated sub-query: - The sub-query, which depends on the outer query for its values, is called as correlated sub-query.
 
 The subquery_select_list can consist of only one column name, except in the ‘exists’ sub-query, where an (*) is usually used in place of the single column name.
@@ -242,12 +398,16 @@ The maximum number of sub-queries on each side of a union is 16.
 If I have a main query and a sub-query, which would execute first?
 If a sub query is non-correlated then it will be executed first if it is a correlated sub-query then that will be executed in parallel with the main query
 
-What is an Index? How many types of indexes are there?
-Index is used to provide faster access to the data in a table than scanning every page. Sometimes index can be used as mechanism for enforcing uniqueness.
+</div>
+      <h3 class="question source-text">What is an Index? How many types of indexes are there?
+</h3>
+      <div class="answer source-text">Index is used to provide faster access to the data in a table than scanning every page. Sometimes index can be used as mechanism for enforcing uniqueness.
 There are 2 types of indexes: Clustered and Non clustered
 
-What is the diff. Between clustered and non-clustered indexes?
-Clustered Index: - Data is physically sorted. The bottom or leaf level of a clustered index contains the actual data pages of the table. So there can be only one clustered index per table.
+</div>
+      <h3 class="question source-text">What is the diff. Between clustered and non-clustered indexes?
+</h3>
+      <div class="answer source-text">Clustered Index: - Data is physically sorted. The bottom or leaf level of a clustered index contains the actual data pages of the table. So there can be only one clustered index per table.
 Non-Clustered Index: - With a non-clustered index, the physical order of the rows is not the same as their indexed order. The leaf level of a non-clustered index contains pointers to rows on data pages. More precisely, each leaf page contains an indexed value and a pointer to the row with that value. Up to 249 non-clustered indexes are allowed in a table.
 
 Non-clustered indexes 
@@ -270,14 +430,20 @@ Values defined for indid (Index ID) column in sysindexes table are as follows:
 &gt;1 and  &lt;= 250 (i.e. 249) – non clustered indexes
 255 – text or image data.
 
-What is Index Covering?
-When all the keys of non-clustered index are used in select statement and also in where clause then the non-clustered index does not need to go to last level of index it just pick the data from leaf-level so it takes less time to execute the query this is called Index-Covering.
+</div>
+      <h3 class="question source-text">What is Index Covering?
+</h3>
+      <div class="answer source-text">When all the keys of non-clustered index are used in select statement and also in where clause then the non-clustered index does not need to go to last level of index it just pick the data from leaf-level so it takes less time to execute the query this is called Index-Covering.
 
-How can you force an Index?
-Just write the name or the index number in the bracket to force the index.
+</div>
+      <h3 class="question source-text">How can you force an Index?
+</h3>
+      <div class="answer source-text">Just write the name or the index number in the bracket to force the index.
 
-What is Isolation? How many Isolation levels are there? Explain?
-The isolation level refers to the degree to which data can be accessed by other users during a transaction. In other words, it is locking behavior of the server when a transaction is executed. 
+</div>
+      <h3 class="question source-text">What is Isolation? How many Isolation levels are there? Explain?
+</h3>
+      <div class="answer source-text">The isolation level refers to the degree to which data can be accessed by other users during a transaction. In other words, it is locking behavior of the server when a transaction is executed. 
 There are four isolation levels defined. Each isolation level specifies the kinds of actions that are not permitted while concurrent transactions are executing. Higher levels include the restrictions imposed by the lower levels. 
 Global variable: - @@isolation
 Command: - set transaction isolation level
@@ -287,16 +453,22 @@ Level 1 (READ COMMITTED): - Prevents dirty reads. If one transaction is modifyin
 Level 2 (REPEATABLE READS): - allows a single page to be read for many times within the same transaction and guarantees that the same value is read each time. This option prevents other transactions from updating a data row that has been read until the transaction in which it was read is committed or rolled back. 
 Level 3 (SERIALIZABLE READS): - ensures that data read by one transaction is valid until the end of that transaction, hence preventing phantom rows. Adaptive Server supports this level through the holdlock keyword of the select statement, which applies a read-lock on the specified data. Phantom rows occur when one transaction reads a set of rows that satisfy a search condition, and then a second transaction modifies the data (through an insert, delete, update, and so on). If the first transaction repeats the read with the same search conditions, it obtains a different set of rows.
 
-What are diff. types of locks, Explain?
-Shared Lock: - used by process that is reading pages. Multiple shared locks can be held on one page; a single shared lock prevents any exclusive lock from being acquired. Shared locks typically are held only for the duration of the read on a particular page. If holdlock is specified, shared locks are held until the completion of the command or the transaction it is in.
+</div>
+      <h3 class="question source-text">What are diff. types of locks, Explain?
+</h3>
+      <div class="answer source-text">Shared Lock: - used by process that is reading pages. Multiple shared locks can be held on one page; a single shared lock prevents any exclusive lock from being acquired. Shared locks typically are held only for the duration of the read on a particular page. If holdlock is specified, shared locks are held until the completion of the command or the transaction it is in.
 Update lock: - used by process that updates or deletes data, but have not yet done so. Update locks are acquired as the set of rows to be updated or deleted is being determined. Update locks are read-compatible with shared locks during the pre modification phase, but no other update lock or exclusive lock can be acquired on the page. Update locks automatically are updated (converted) to exclusive locks when the data change occurs.
 Exclusive Lock: - used by process that currently adding, changing or deleting information on data pages. Exclusive locks prevent any other type of lock (exclusive, update or shared) from being acquired. Exclusive locks are held on all affected pages until an explicit transaction or a command in the implicit transaction is complete. (Whenever a transaction inserts, updates, or deletes a row, a write lock is set. No other transaction can obtain a lock on the same row when a write lock is set. A write lock is an exclusive lock)
 
-What is update lock?
-Lock acquired by update or delete statement at the time determining rows to be updated or deleted by a particular query.  
+</div>
+      <h3 class="question source-text">What is update lock?
+</h3>
+      <div class="answer source-text">Lock acquired by update or delete statement at the time determining rows to be updated or deleted by a particular query.  
 
-What is deadlock? How SQL Server handles it? How to avoid deadlock?
-Deadlock is the situation when two different user connections fight for the same resources. One user connection acquires a lock on a particular page. The next step is to acquire a lock on the next affected by the transaction. However, a different user connection has already locked that page and is requesting a lock on the page the first user connection has locked. In this situation, neither user connection can continue until the other has continued. This is deadlock.
+</div>
+      <h3 class="question source-text">What is deadlock? How SQL Server handles it? How to avoid deadlock?
+</h3>
+      <div class="answer source-text">Deadlock is the situation when two different user connections fight for the same resources. One user connection acquires a lock on a particular page. The next step is to acquire a lock on the next affected by the transaction. However, a different user connection has already locked that page and is requesting a lock on the page the first user connection has locked. In this situation, neither user connection can continue until the other has continued. This is deadlock.
 The SQL Server continually checks for deadlocks and automatically aborts one of the conflicting transactions. The transaction that is aborted is the one belonging to the process that has accumulated the least amount of CPU time since the start of its session, not the amount of CPU time for the specific transaction.
 Methods for reducing lock contention, such as changing the locking scheme, avoiding table locks, and not holding shared locks
 
@@ -335,8 +507,10 @@ Intent lock : An intent lock indicates that page-level or row-level locks are cu
 Shared lock : This lock is similar to a shared page or lock, except that it affects the entire table. For example, Adaptive Server applies a shared table lock for a select command with a holdlock clause if the command does not use an index. A create nonclustered index command also acquires a shared table lock.
 Exclusive lock This lock is similar to an exclusive page or row lock, except it affects the entire table. For example, Adaptive Server applies an exclusive table lock during a create clustered index command. update and delete statements require exclusive table locks if their search arguments do not reference indexed columns of the object.
 
-What are global variables? Can I update them?
-Global variable are Sybase defined variables. We cannot update the global variable.
+</div>
+      <h3 class="question source-text">What are global variables? Can I update them?
+</h3>
+      <div class="answer source-text">Global variable are Sybase defined variables. We cannot update the global variable.
 
 
 
@@ -358,19 +532,27 @@ Inside a SP what global variables are used? Explain them.
 Apart from the global variables you listed are there any other variables?
 @@isolation : - Current isolation level – default is 1
 
-What are diff. Types of temporary tables? What is the diff. Between them?
-Permanent temporary table (tempdb..TableName): - These are real tables created in the tempdb database and exist until explicitly dropped or until the SQL Server is restarted. They are useful for nonpermanent data that needs to be shared between multiple users.
+</div>
+      <h3 class="question source-text">What are diff. Types of temporary tables? What is the diff. Between them?
+</h3>
+      <div class="answer source-text">Permanent temporary table (tempdb..TableName): - These are real tables created in the tempdb database and exist until explicitly dropped or until the SQL Server is restarted. They are useful for nonpermanent data that needs to be shared between multiple users.
 Temporary temporary table (#TableName): - These tables are created in tempdb database to hold an intermediate result set. They exist only for the duration of a user session or the stored procedure in which they are created.
 Work tables: - These tables are created by Sybase to resolve complex queries where in the data is taken to workable tables and then further manipulation is done on to it for achieving the result. These tables are dropped when query execution completes. User can’t access these tables.
 
-Explain Union, Union all, what is the difference between them?
-Used to combine results of two or more SQL statements provided that the datatypes of respective columns in all the queries match exactly or are implicitly convertible. ‘Union’ removes duplicate rows but ‘Union all’ does not.
+</div>
+      <h3 class="question source-text">Explain Union, Union all, what is the difference between them?
+</h3>
+      <div class="answer source-text">Used to combine results of two or more SQL statements provided that the datatypes of respective columns in all the queries match exactly or are implicitly convertible. ‘Union’ removes duplicate rows but ‘Union all’ does not.
 
-What alternatives do you have for Union?
-You can use the temp table. You can use the ‘OR’ clause in the SQL statement.
+</div>
+      <h3 class="question source-text">What alternatives do you have for Union?
+</h3>
+      <div class="answer source-text">You can use the temp table. You can use the ‘OR’ clause in the SQL statement.
 
-Can u use select into statement in a Union? 
-Possible if it is stated in the first select statement.
+</div>
+      <h3 class="question source-text">Can u use select into statement in a Union? 
+</h3>
+      <div class="answer source-text">Possible if it is stated in the first select statement.
 Eg: Yes.
 	Select * into tab1 from A1
 	Union
@@ -390,41 +572,57 @@ drop table #tmp
 returns 34 rows when 17 rows were there in RecType.
 
 
-Can u change the data type of a column when there are records, without dropping the table?
-In real scenario you can never update the data type of a column but in 11.9.x if you are having SA role, you can go to syscolumns and can update the type column without dropping the table or deleting the table but this is very dangerous because it may corrupt the Sybase storage files. Just think what will happen if you update the data type of char to int or vice-versa. 
+</div>
+      <h3 class="question source-text">Can u change the data type of a column when there are records, without dropping the table?
+</h3>
+      <div class="answer source-text">In real scenario you can never update the data type of a column but in 11.9.x if you are having SA role, you can go to syscolumns and can update the type column without dropping the table or deleting the table but this is very dangerous because it may corrupt the Sybase storage files. Just think what will happen if you update the data type of char to int or vice-versa. 
 We can modify the datatype of a column in 12.5. You can only convert datatypes that are either implicitly or explicitly convertible to the new datatype, or if there is an explicit conversion function in Transact-SQL.(With Sybase 12.1.X and higher, a column type can be altered. You need to be dbo and have select into turned on, in the database defaults. alter table employee modify last_name varchar(80) not null
 go)
 
-Can u drop a column if it is not the last column of the table?
-Yes you can by same alter table.
+</div>
+      <h3 class="question source-text">Can u drop a column if it is not the last column of the table?
+</h3>
+      <div class="answer source-text">Yes you can by same alter table.
 
 If I need a few rows from the table, how can I best achieve it?
 I  – create a view and then call BCP
 II – create a tempdb..table and then call BCP.
 
-What is the diff between numeric and decimal data type?
-Only numeric types with a scale of 0 can be used for the IDENTITY column.
+</div>
+      <h3 class="question source-text">What is the diff between numeric and decimal data type?
+</h3>
+      <div class="answer source-text">Only numeric types with a scale of 0 can be used for the IDENTITY column.
 
-What is the diff between char and varchar data type?
-Char is fix length data type and varchar is variable length data type.
+</div>
+      <h3 class="question source-text">What is the diff between char and varchar data type?
+</h3>
+      <div class="answer source-text">Char is fix length data type and varchar is variable length data type.
 
-What is the diff between money and numeric?
-Money can store a number up to 4 decimal places only. Numeric can save a number up to 37 decimal places.
+</div>
+      <h3 class="question source-text">What is the diff between money and numeric?
+</h3>
+      <div class="answer source-text">Money can store a number up to 4 decimal places only. Numeric can save a number up to 37 decimal places.
 
-What is the meaning of precision and scale of a data type?
-Precision is maximum number of digit you can store in column. We can have 1-38 precision the default is 18
+</div>
+      <h3 class="question source-text">What is the meaning of precision and scale of a data type?
+</h3>
+      <div class="answer source-text">Precision is maximum number of digit you can store in column. We can have 1-38 precision the default is 18
 Scale is the number of digit we can have to the right of decimal point. We can have 0-38 scale. The default is 0.
 E.g.: declare @var numeric(10,4) 
 Here 10 is precision and 4 is scale. We can have 10 digits and 4 decimal points in this variable
 
 What are the diff types of cursors? (Read only &amp; Update)
 
-What is a cursor? Why should we avoid it? How should we avoid it?
-By means of cursor, we can address a set of rows individually, one row at a time. A cursor is a pointer that identifies a specific working row within a set.
+</div>
+      <h3 class="question source-text">What is a cursor? Why should we avoid it? How should we avoid it?
+</h3>
+      <div class="answer source-text">By means of cursor, we can address a set of rows individually, one row at a time. A cursor is a pointer that identifies a specific working row within a set.
 Cursors are very slow. So they can create performance issues and locking problems. We have to avoid these trying to put the logic in a set of queries itself. 
 
-Can I use temporary tables in cursors?
-Yes.
+</div>
+      <h3 class="question source-text">Can I use temporary tables in cursors?
+</h3>
+      <div class="answer source-text">Yes.
 		Eg : create proc p1 
 		as
 		begin
@@ -440,18 +638,26 @@ Yes.
 			end
 		end
 
-Why is @@sqlstatus used for?
-To see the status of sql query executed.
+</div>
+      <h3 class="question source-text">Why is @@sqlstatus used for?
+</h3>
+      <div class="answer source-text">To see the status of sql query executed.
 
-Explain what are the diff values of @@ sqlstatus and what do they mean?
-0	Successful fetching of row		1	Error while fetching the row		2	No more rows to fetch. I.e. cursor pointer is on last row of result		
-When there is a compute by clause, can we have an order by clause in the query?
-Yes you can.
+</div>
+      <h3 class="question source-text">Explain what are the diff values of @@ sqlstatus and what do they mean?
+</h3>
+      <div class="answer source-text">0	Successful fetching of row		1	Error while fetching the row		2	No more rows to fetch. I.e. cursor pointer is on last row of result		
+</div>
+      <h3 class="question source-text">When there is a compute by clause, can we have an order by clause in the query?
+</h3>
+      <div class="answer source-text">Yes you can.
 
 What are joins? What are the diff types of Joins? (Equi, Outer, Self) (Full, Left, Right outer join)
 
-What is the diff between equi join and natural join?
-Joins based on equality (=) are called equijoins. Equijoins compare the values in the columns being joined for equality and then include all the columns in the tables being joined in the results.
+</div>
+      <h3 class="question source-text">What is the diff between equi join and natural join?
+</h3>
+      <div class="answer source-text">Joins based on equality (=) are called equijoins. Equijoins compare the values in the columns being joined for equality and then include all the columns in the tables being joined in the results.
 This query is an example of an equijoin:
 select * from authors, publishers
 where authors.city = publishers.city
@@ -462,8 +668,10 @@ publishers.state, authors.* from publishers, authors
 where publishers.city = authors.city
 The column publishers.city does not appear in the results.
 
-What are constraints/rules/defaults? What is the use?
-All are used to maintain domain integrity. 
+</div>
+      <h3 class="question source-text">What are constraints/rules/defaults? What is the use?
+</h3>
+      <div class="answer source-text">All are used to maintain domain integrity. 
 Rule: - Rule provide a mechanism for enforcing domain constraints for columns or user-defined datatypes. The rules are applied before an insert or update statement is executed. 
 You have to create a rule and then bind it to a column. To drop a rule you have to unbind it from all the columns. If you bind a rule to a column and there is an existing rule bound to a column, it is replaced by the new rule. Rules are not applied when you bulk copy data into the system.
 Defaults: -provide a value for a column when it is not supplied at the time of insert.
@@ -475,28 +683,40 @@ Both Primary key and Unique constraints can be defined at column level or table 
 Check Constraints: - Similar to rules. Can be defined at column level or table level. Multiple constraints can be associated with a single column. Check constraints cannot compare column values to values in other tables, but can look at other columns in the current row (table level constraints). Check constraints can’t contain aggregates.
 Referential-integrity constraints: - This is implemented by declaring primary key and foreign key (references clause) at the time of table creation. 
 
-What is the diff between primary key and unique key?
-Primary key does not allow null values. Unique key allows only one null value for the specified column in the table.
+</div>
+      <h3 class="question source-text">What is the diff between primary key and unique key?
+</h3>
+      <div class="answer source-text">Primary key does not allow null values. Unique key allows only one null value for the specified column in the table.
 
-Can we create a non-clustered, non-unique index on the primary key?
-Yes. alter table tt add constraint pk primary key nonclustered (c1)
+</div>
+      <h3 class="question source-text">Can we create a non-clustered, non-unique index on the primary key?
+</h3>
+      <div class="answer source-text">Yes. alter table tt add constraint pk primary key nonclustered (c1)
 
-What are constraints? Can I drop constraints? How?
-Yes. alter table &lt;table-name&gt; drop constraint &lt;constraint-name&gt;
+</div>
+      <h3 class="question source-text">What are constraints? Can I drop constraints? How?
+</h3>
+      <div class="answer source-text">Yes. alter table &lt;table-name&gt; drop constraint &lt;constraint-name&gt;
 
 How will I create a primary key constraint with non-clustered index ?(default is clustered)
 alter table tt add constraint pk primary key nonclustered (c1)
 
-What is the meaning of User-defined datatypes?
-User-defined datatype is not really a new datatype, but a way of describing an existing datatype. It can enforce datatype consistency in the databases and can simplify management of frequently used rules and defaults. 
+</div>
+      <h3 class="question source-text">What is the meaning of User-defined datatypes?
+</h3>
+      <div class="answer source-text">User-defined datatype is not really a new datatype, but a way of describing an existing datatype. It can enforce datatype consistency in the databases and can simplify management of frequently used rules and defaults. 
 You can bind rules and defaults directly to user-defined datatypes. Any column created with such datatypes automatically inherits the rule and default but a rule or default bound explicitly to a column overrides a rule or default bound to a datatype.
 User-defined datatype is not a database object, so not listed in sysobjects. It is listed in systypes.
 
-Why is save tran used for?
-To save the transaction if rollback occurred. Commit the transaction upto save point.
+</div>
+      <h3 class="question source-text">Why is save tran used for?
+</h3>
+      <div class="answer source-text">To save the transaction if rollback occurred. Commit the transaction upto save point.
 
-What is a transaction? What are diff modes of transaction?
-A transaction is a set of Transact-SQL statements so that they are treated as a unit. Either all statements in the group are executed or no statements are executed. Adaptive Server automatically manages all data modification commands, including single-step change requests, as transactions. By default, each insert, update, and delete statement is considered a single transaction.
+</div>
+      <h3 class="question source-text">What is a transaction? What are diff modes of transaction?
+</h3>
+      <div class="answer source-text">A transaction is a set of Transact-SQL statements so that they are treated as a unit. Either all statements in the group are executed or no statements are executed. Adaptive Server automatically manages all data modification commands, including single-step change requests, as transactions. By default, each insert, update, and delete statement is considered a single transaction.
 
 Adaptive Server supports the following transaction modes:
 The SQL standards-compatible mode, called chained mode, implicitly begins a transaction before any data retrieval or modification statement. These statements include: delete, insert, open, fetch, select, and update. You must still explicitly end the transaction with commit transaction or rollback transaction.
@@ -507,8 +727,10 @@ In unchained transaction mode, the rollback affects only the delete statement, s
 
 How many types of Transactions are there? (Chained/Unchained)
 
-When will Sp_recompile not work?
-When you run sp_recompile tablename &lt;RecType_test&gt;
+</div>
+      <h3 class="question source-text">When will Sp_recompile not work?
+</h3>
+      <div class="answer source-text">When you run sp_recompile tablename &lt;RecType_test&gt;
 Then “Each stored procedure and trigger that uses table 'RecType_test' will be recompiled the next time it is executed.”
 
 If object related to the table exists in different database then sp_recompile won’t work. Sp_recompile will also not work for system tables
@@ -516,11 +738,15 @@ In the following cases sp_recompile will not work: -
 A stored procedure contains select * statement. Alter table to add new columns. The procedure will not pick up new columns even if executed by using the with recompile option. This is because the old columns list is stored in parse tree. To pick up the new columns, a new parse tree should be created. The only way to do this is to drop and re-create the procedure.
 A procedure refers customer table. Rename customer table as old_customer. Create new customer table with diff values. Procedure will continue to use old_customer table though re-compiled with sp_recompile option or with recompile option is used. This is because stored procedure resolves object references by object ID rather than name. To refer the new customer table, you have to either drop old_customer table (now the stored procedure will be compiled and a new parse tree is generated to refer new table) or drop and recreate the procedure (if you want to keep old_customer table)
 
-What are functions in Sybase? Can I create my own functions?
-The functions return special information from the database. 
+</div>
+      <h3 class="question source-text">What are functions in Sybase? Can I create my own functions?
+</h3>
+      <div class="answer source-text">The functions return special information from the database. 
 
-Can I add a column? How? What things to be kept in mind?
-Yes you can
+</div>
+      <h3 class="question source-text">Can I add a column? How? What things to be kept in mind?
+</h3>
+      <div class="answer source-text">Yes you can
 Use alter table command
 For alter table you must be the table owner or SA
 New column should allow null values or to be not null default value should be specified.
@@ -539,14 +765,20 @@ add c3 int default  0 not null
 
 select * from tt
 
-I have 1 million records and I will have 500 updates and deletes every day, Which Index will I use? Why?
-NON-Clustered.
+</div>
+      <h3 class="question source-text">I have 1 million records and I will have 500 updates and deletes every day, Which Index will I use? Why?
+</h3>
+      <div class="answer source-text">NON-Clustered.
 
-How will you give access to a particular table only through a stored procedure?
-Revoke all rights on of the table from all users and Grant rights for the procedure to the users. Hence now the table will be accessed by using procedure only 
+</div>
+      <h3 class="question source-text">How will you give access to a particular table only through a stored procedure?
+</h3>
+      <div class="answer source-text">Revoke all rights on of the table from all users and Grant rights for the procedure to the users. Hence now the table will be accessed by using procedure only 
 
-I have created a raiseerror message. I want to show that message in diff procedures or location. How will I do it?
-Using sp_getmessage and then print statement you can get the user defined error message.
+</div>
+      <h3 class="question source-text">I have created a raiseerror message. I want to show that message in diff procedures or location. How will I do it?
+</h3>
+      <div class="answer source-text">Using sp_getmessage and then print statement you can get the user defined error message.
 Sp_getmessage will get the userdefined message in an output variable.
 Print will print the message.
 Eg :- 
@@ -559,15 +791,19 @@ Eg :-
  	The resultant will be 
 		Message displaying one : one  two : two
 
-Why do we use group by?
-If we want to have an vector aggregate value we use group by clause
+</div>
+      <h3 class="question source-text">Why do we use group by?
+</h3>
+      <div class="answer source-text">If we want to have an vector aggregate value we use group by clause
 ( Vector aggregate :- Where we are getting the aggregated value in relation with some other field. 
 Eg. Select name_fs , sum(amount) from TableA group by name_fs 
 Scalar aggregate : This aggregate is independent value and only one value will be returned. 
 Eg. Select sum(amount) from TableA  )
 
-Can I have two different triggers on the same table for insert operations? One insert trigger inserts records into history table. One insert trigger updates records in other table. Is it possible? In that case which trigger gets executed?
-You can define as many triggers as u want. But only the last defined trigger remain active for the table. If u drop that trigger, the previous latest should fire.
+</div>
+      <h3 class="question source-text">Can I have two different triggers on the same table for insert operations? One insert trigger inserts records into history table. One insert trigger updates records in other table. Is it possible? In that case which trigger gets executed?
+</h3>
+      <div class="answer source-text">You can define as many triggers as u want. But only the last defined trigger remain active for the table. If u drop that trigger, the previous latest should fire.
 
 Is there anyway with which we can display the output of a single record in two lines. (ex.)
  
@@ -592,8 +828,10 @@ Can this be done using a Select Statement and some special characters? NO CURSOR
 select 'Employee Name = '+emp_name +char(13)+ 'Employee Desig = '+emp_desg 
 from tmp1
  
-Can I have a Select statement which has an aggregate function but does not have a “Group By” clause?
-For ex:
+</div>
+      <h3 class="question source-text">Can I have a Select statement which has an aggregate function but does not have a “Group By” clause?
+</h3>
+      <div class="answer source-text">For ex:
 Select type,count(*)
 From titles
 
@@ -622,8 +860,10 @@ So the Output what I want is
 1                     	solo
 5                	XMY
 8                	PQR
-How can we get that? 
-
+</div>
+      <h3 class="question source-text">How can we get that? 
+</h3>
+      <div class="answer source-text">
 	Ans: - 	select id,val
 from temp4 a
 where (@@rowcount - (select count(*) from temp4 b where b.id &gt; a.id )) % 2 &gt; 0
@@ -634,13 +874,17 @@ No. It will return an error saying Optimizer could not find a unique index.
 What should be done to make a cursor statement return unique value without specifying any primary/unique key
 Use distinct clause while declaring the cursor.
 
-Can I get the showplan of a procedure without breaking it or without executing the procedure?
-set showplan on
+</div>
+      <h3 class="question source-text">Can I get the showplan of a procedure without breaking it or without executing the procedure?
+</h3>
+      <div class="answer source-text">set showplan on
 set fmtonly on
 set exec off
 
-I have got a 50,000 records table in tempdb and want to remove 10,000 records. Ii have got the where condition but when I try to delete it will full the tempdb log. Is there any way of deleting these records without making the log full?
-Use set rowcount function. This will limit your number of rows.
+</div>
+      <h3 class="question source-text">I have got a 50,000 records table in tempdb and want to remove 10,000 records. Ii have got the where condition but when I try to delete it will full the tempdb log. Is there any way of deleting these records without making the log full?
+</h3>
+      <div class="answer source-text">Use set rowcount function. This will limit your number of rows.
 
 I have got 10,00,000 records in a table and out of that got 1,00,000 duplicate records (complete row). So in all I have got 9,00,000 unique records in the table. Now I want to remove the duplicate from that table.
 I do not have space to specify a distinct clause and store the results in another table and then bring it back to the original table.
@@ -859,16 +1103,30 @@ Note that the holdlock attribute does not stop another transaction from
 acquiring a shared level lock on the object (i.e. another reader). It only
 stops an exclusive level lock (i.e. a writer) from being acquired.
 
-Some personal questions.
+</div>
+    </section>
+    <section id="topic-2">
+      <h2>Personal interview questions</h2>
+      <div class="answer source-text">Some personal questions.
 
-How will you scale yourself on writing syntax, on a scale of 1-10?
-Tell me something about yourself.
-Why do you want to leave your company?
-Tell me the workflow of your firm.
-Do you want to ask any questions from me?
-What do you think about your Interview? Assess it.
+</div>
+      <h3 class="question source-text">How will you scale yourself on writing syntax, on a scale of 1-10?
+</h3>
+      <div class="answer source-text">Tell me something about yourself.
+</div>
+      <h3 class="question source-text">Why do you want to leave your company?
+</h3>
+      <div class="answer source-text">Tell me the workflow of your firm.
+</div>
+      <h3 class="question source-text">Do you want to ask any questions from me?
+</h3>
+      <div class="answer source-text">What do you think about your Interview? Assess it.
 If you are selected then are you confident that you will perform well with cursors, triggers, views etc.
-1.5.5: How do I force an index to be used?
+</div>
+    </section>
+    <section id="topic-3">
+      <h2>Index hints and reference questions</h2>
+      <div class="answer source-text">1.5.5: How do I force an index to be used?
 
 -------------------------------------------------------------------------------
 
@@ -970,7 +1228,11 @@ are the systables in Sybase.
 
 
 
-Sybase SQL Server 11 
+</div>
+    </section>
+    <section id="topic-4">
+      <h2>Sybase SQL Server 11</h2>
+      <div class="answer source-text">Sybase SQL Server 11 
 On this page: 
  	intro 
 * freq.used commands 
@@ -1005,7 +1267,11 @@ But even before these words - here are some often used commands (working with Sy
 
 
 
-	FUC - Frequently Used Commands	home - top of the page - email			isql -Sserver -Uuser -Ppassword 
+</div>
+    </section>
+    <section id="topic-5">
+      <h2>FUC - Frequently Used Commands</h2>
+      <div class="answer source-text">	FUC - Frequently Used Commands	home - top of the page - email			isql -Sserver -Uuser -Ppassword 
 1&gt; use some_database 
 1&gt; select db_name() 
 1&gt; select @@servername 
@@ -1055,7 +1321,11 @@ name
 
 
 
-	SELECT	home - top of the page - email			select &lt;column-list&gt; from &lt;table-name&gt; 
+</div>
+    </section>
+    <section id="topic-6">
+      <h2>SELECT</h2>
+      <div class="answer source-text">	SELECT	home - top of the page - email			select &lt;column-list&gt; from &lt;table-name&gt; 
 select au_lname, au_fname from authors 
 select title_id, type, price, price * .1 from titles 
 select * from publishers 
@@ -1170,7 +1440,11 @@ order by avg(price) desc
 
 
 
-	JOIN	home - top of the page - email			JOIN Operations: 
+</div>
+    </section>
+    <section id="topic-7">
+      <h2>JOIN</h2>
+      <div class="answer source-text">	JOIN	home - top of the page - email			JOIN Operations: 
 join using common key (or join key): 
 select title, pub_name 
 from titles, publishers 
@@ -1230,7 +1504,11 @@ order by year, month
 
 
 
-	select into, insert, update, delete	home - top of the page - email			Using select into: 
+</div>
+    </section>
+    <section id="topic-8">
+      <h2>select into, insert, update, delete</h2>
+      <div class="answer source-text">	select into, insert, update, delete	home - top of the page - email			Using select into: 
 creates a table on the fly instead of returning the the output to the user: 
 select distinct type 
 into type_lookup 
@@ -1279,7 +1557,11 @@ delete title
 truncate table titles 
 truncate is faster, but it doesn't log individual deletions - thus the ability to recover database is compromised. 
 
-	Datatypes	home - top of the page - email			Datatypes: 
+</div>
+    </section>
+    <section id="topic-9">
+      <h2>Datatypes</h2>
+      <div class="answer source-text">	Datatypes	home - top of the page - email			Datatypes: 
 Once you create a column of certain datatype - you can not  change it without dropping and re-creating the table 
 create table my_table (
    id int not null 
@@ -1385,7 +1667,11 @@ object's full name:
 database_name.owner_name.object_name pubs.dbo.authors 
 Columns can have following properties: Null, Not null, Identity 
   
-	Views and Temporary Tables	home - top of the page - email			Views - logical way of looking at data (you can treat them as tables): 
+</div>
+    </section>
+    <section id="topic-10">
+      <h2>Views and Temporary Tables</h2>
+      <div class="answer source-text">	Views and Temporary Tables	home - top of the page - email			Views - logical way of looking at data (you can treat them as tables): 
 create view author_name as 
   select last = au_lname, first = au_fname from authors 
 select * from author_name 
@@ -1437,7 +1723,11 @@ Creating permanent Temporary table in tempdb:
 select * into tempdb..titles from pubs2..titles
 
 
-	Rules &amp; Defaults	home - top of the page - email			- Rules and defaults are check constraints.
+</div>
+    </section>
+    <section id="topic-11">
+      <h2>Rules &amp; Defaults</h2>
+      <div class="answer source-text">	Rules &amp; Defaults	home - top of the page - email			- Rules and defaults are check constraints.
 Rules: 
 create rule order_quantity as 
   @quantity between 100 and 150000 
@@ -1475,7 +1765,11 @@ Creating User-defined Datatypes:
 sp_addtype ssn_type, 'char(9)', "not null" 
 
  
-	Indexes and Constraints	home - top of the page - email			Indexes: 
+</div>
+    </section>
+    <section id="topic-12">
+      <h2>Indexes and Constraints</h2>
+      <div class="answer source-text">	Indexes and Constraints	home - top of the page - email			Indexes: 
 2 types of indexes - clustered and nonclustered. Both are B-tree. 
 Clustered - only one clustered index per table can exist (data is maintained in clustered index order). 
 Nonclustered indexes - you can have 249 of them per table. They maintain pointers to rows (not data pages). 
@@ -1501,7 +1795,11 @@ Rules, Defaults, Indexes, Constraints, Keys (Primary Key, Foreign Key (primary k
 
 
 
-	Triggers	home - top of the page - email			***************- 
+</div>
+    </section>
+    <section id="topic-13">
+      <h2>Triggers</h2>
+      <div class="answer source-text">	Triggers	home - top of the page - email			***************- 
 create trigger titles_trigger 
 on titles 
 for insert 
@@ -1546,7 +1844,11 @@ Nested Triggers - 16 levels of nesting max
 
   
 
-	T-SQL programming constructs	home - top of the page - email			- 
+</div>
+    </section>
+    <section id="topic-14">
+      <h2>T-SQL programming constructs</h2>
+      <div class="answer source-text">	T-SQL programming constructs	home - top of the page - email			- 
 T-SQL programming constructs: 
 standard arithmetic operations ( + - * / ^) 
 string functions: datalength(), substring(), right(), upper(), lower(), space(), replicate(), stuff(), reverse(), ltrim(), rtrim(), ascii(), char(), str(), soundex(), difference(), charindex(), patindex() 
@@ -1627,7 +1929,11 @@ You can do also custom updating with cursors.
 In general you should avoid cursors - try to substitute them sith complex select statements (usually will run x10 faster) 
 
 
-	Stored procedures	home - top of the page - email			Stored Procedures: 
+</div>
+    </section>
+    <section id="topic-15">
+      <h2>Stored procedures</h2>
+      <div class="answer source-text">	Stored procedures	home - top of the page - email			Stored Procedures: 
 * faster (precompiled in memory) 
 * reduced network traffic 
 * modular programming 
@@ -1753,7 +2059,11 @@ Objects referenced in a procedure:
 exec sp_depends proc_name 
 exec sp_depends table_name 
   
-	Stored procedure with a cursor	home - top of the page - email			if exists (select 1 from sysobjects 
+</div>
+    </section>
+    <section id="topic-16">
+      <h2>Stored procedure with a cursor</h2>
+      <div class="answer source-text">	Stored procedure with a cursor	home - top of the page - email			if exists (select 1 from sysobjects 
 where name = "myname") 
    drop proc myname 
 go 
@@ -1777,7 +2087,11 @@ begin
 end 
 go 
  
-	Transactions	home - top of the page - email			Transactions - several statements grouped together and either commited or rollbacked all together 
+</div>
+    </section>
+    <section id="topic-17">
+      <h2>Transactions</h2>
+      <div class="answer source-text">	Transactions	home - top of the page - email			Transactions - several statements grouped together and either commited or rollbacked all together 
 (all individual steps are recorded into a transaction log for recovery in case of a crash) 
 begin tran 
 save tran 
@@ -1848,7 +2162,11 @@ commit tran
 rollback transaction in a trigger 
 rollback trigger 
 chained transactions - eliminates transaction nesting 
-	Getting info from sys. tables	home - top of the page - email			some examples using sys tables 
+</div>
+    </section>
+    <section id="topic-18">
+      <h2>Getting info from sys. tables</h2>
+      <div class="answer source-text">	Getting info from sys. tables	home - top of the page - email			some examples using sys tables 
 -------------------------------------------------------- 
 select name from sysobjects 
 where sysstat &amp; 7 = 3 
@@ -1898,7 +2216,11 @@ from sysobjects t1
 where t1.id = object_id('my_name') 
 -------------------------------------------------------- 
 
-	script to copy data between databases	home - top of the page - email			You can copy data between databases using migrate utility in DBArtisan. 
+</div>
+    </section>
+    <section id="topic-19">
+      <h2>script to copy data between databases</h2>
+      <div class="answer source-text">	script to copy data between databases	home - top of the page - email			You can copy data between databases using migrate utility in DBArtisan. 
 Or you can use this script (it accepts table name as a parameter): 
 #!/bin/sh -v 
 if [ $# != 1 ]  
@@ -1923,7 +2245,11 @@ go
 update statistics $table 
 go 
 EOF		
-	misc	home - top of the page - email			count distinct types: 
+</div>
+    </section>
+    <section id="topic-20">
+      <h2>misc</h2>
+      <div class="answer source-text">	misc	home - top of the page - email			count distinct types: 
   
 select dept, count(*) from mytable 
 where dept is null 
@@ -1990,7 +2316,11 @@ having max(b) &gt; (select max(a) from #t)
 union 
 select max(a) mm from #t  
 having max(b) &gt; (select max(b) from #t)		
-	tune your SQL	home - top of the page - email			Query Tuning Options 
+</div>
+    </section>
+    <section id="topic-21">
+      <h2>tune your SQL</h2>
+      <div class="answer source-text">	tune your SQL	home - top of the page - email			Query Tuning Options 
 set forceplan on  -  forces SQL Server to join the tables in a query in the order in which they are listed in the from clause. 
 set table count  -  allows you to specify the number of tables that are considered at once as joins are optimized. 
 sp_cachestrategy  - disables and reenables cache strategies and large I/O for individual objects. 
@@ -2041,16 +2371,29 @@ end
 close mycursor 
 deallocate cursor mycursor 
 
-First:
-Can you create a temporary table inside a trigger? Can you use alter statement inside a trigger?
-What will be the @@rowcount value if there are 50 rows processed by the cursor, with a fetch command?
-What is the difference between functions and procedures in Sybase?
-How will you write if condition structure in Sybase (case when…… end)?
-What if I remove index from a table and use the procedure? What if I add a column to a table and run a proc where in I say select * from table. Will it take new column in * list?
-How will you see the user roles (sp_helprotect)?
-How will you see the index information on the table (sp_helpindex)?
-How will you see the space used by the object (sp_spaceused)?
-What happens when a trigger gets executed for update? =&gt; expects to explain inserted and deleted tables (magic tables).
+</div>
+    </section>
+    <section id="topic-22">
+      <h2>First interview question set</h2>
+      <div class="answer source-text">First:
+</div>
+      <h3 class="question source-text">Can you create a temporary table inside a trigger? Can you use alter statement inside a trigger?
+</h3>
+      <h3 class="question source-text">What will be the @@rowcount value if there are 50 rows processed by the cursor, with a fetch command?
+</h3>
+      <h3 class="question source-text">What is the difference between functions and procedures in Sybase?
+</h3>
+      <h3 class="question source-text">How will you write if condition structure in Sybase (case when…… end)?
+</h3>
+      <h3 class="question source-text">What if I remove index from a table and use the procedure? What if I add a column to a table and run a proc where in I say select * from table. Will it take new column in * list?
+</h3>
+      <h3 class="question source-text">How will you see the user roles (sp_helprotect)?
+</h3>
+      <h3 class="question source-text">How will you see the index information on the table (sp_helpindex)?
+</h3>
+      <h3 class="question source-text">How will you see the space used by the object (sp_spaceused)?
+</h3>
+      <div class="answer source-text">What happens when a trigger gets executed for update? =&gt; expects to explain inserted and deleted tables (magic tables).
  Explain Indexes in Sybase.
  Have you heard about demand locking? Explain it.
  What is @@isolation? What is the default value of @@isolation.
@@ -2058,16 +2401,27 @@ What happens when a trigger gets executed for update? =&gt; expects to explain i
 
 
 
-Second:
+</div>
+    </section>
+    <section id="topic-23">
+      <h2>Second interview question set</h2>
+      <div class="answer source-text">Second:
 Explain how will you iterate over multi result set in perl.
 Explain what are magic tables and there role in update trigger.
 Do you know what is MAX_ROW_COUNT/MAX_ROW_SIZE.
-What is the Halloween effect?
-How will you avoid sql to use an index if there is an indexed column in where clause?
+</div>
+      <h3 class="question source-text">What is the Halloween effect?
+</h3>
+      <h3 class="question source-text">How will you avoid sql to use an index if there is an indexed column in where clause?
+</h3>
+      <div class="answer source-text">
 
 
-
-Third:
+</div>
+    </section>
+    <section id="topic-24">
+      <h2>Third interview question set</h2>
+      <div class="answer source-text">Third:
 Can we have clustered index on 2-3 columns? What if I create a non unique clustered index, will it allow me to create it.
 Is bcp a logged operation? If no then what is the –b option? If you say it commits the no. of rows in –b then transaction comes in picture. Then it must be logging it somewhere.
 What will be the value of @@trancount when I rollback a tran
@@ -2081,12 +2435,16 @@ sql2
 rollback t1
 commit t1
 
-when rollback happens what is the @@trancount?
-
+</div>
+      <h3 class="question source-text">when rollback happens what is the @@trancount?
+</h3>
+      <div class="answer source-text">
 =( what are the deleted and inserted tables in context of trigger?
 	Give me example of trigger.
-How will you write an update statement to swap values of a column?
-
+</div>
+      <h3 class="question source-text">How will you write an update statement to swap values of a column?
+</h3>
+      <div class="answer source-text">
 select LOCATION, CITY = case  when l.LOCATION = 'MUM'
                             then 'PUNE'
                             else (case when l.LOCATION = 'PUNE'
@@ -2098,7 +2456,27 @@ from loca l
 
 =(what are self joins?
 
-</pre>
+</div>
+    </section>
   </main>
+  </div>
+  <footer id="source-material">
+    <a href="Sybase_Question_Jun05.doc" download>Download the original Word document</a>
+    <a href="../index.html">Back to EngRef</a>
+  </footer>
+  <script>
+    const categoryToggle = document.querySelector(".category-toggle");
+    const categoryList = document.getElementById("category-list");
+    const readingLayout = document.querySelector(".reading-layout");
+
+    categoryToggle.addEventListener("click", () => {
+      const hideCategories = !categoryList.hidden;
+      categoryList.hidden = hideCategories;
+      readingLayout.classList.toggle("categories-hidden", hideCategories);
+      categoryToggle.setAttribute("aria-expanded", String(!hideCategories));
+      categoryToggle.textContent = hideCategories ? "Show categories" : "Hide categories";
+    });
+    categoryToggle.hidden = false;
+  </script>
 </body>
 </html>
