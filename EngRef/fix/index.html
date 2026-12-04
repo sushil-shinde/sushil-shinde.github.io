@@ -9,7 +9,7 @@
     html { background: #fff; }
     body {
       box-sizing: border-box;
-      max-width: 77rem;
+      max-width: 88rem;
       margin: 0 auto;
       padding: clamp(1.25rem, 4vw, 3rem);
       color: #000;
@@ -49,6 +49,19 @@
       border-inline-end: 1px solid #c6ceda;
       font-size: 11pt;
     }
+    .category-toggle {
+      display: block;
+      margin: 0 0 1rem;
+      padding: .35rem .65rem;
+      border: 1px solid #c6ceda;
+      border-radius: .25rem;
+      background: #fff;
+      color: #1f3864;
+      font: bold 11pt "Times New Roman", Times, serif;
+      cursor: pointer;
+    }
+    .category-toggle[hidden], .categories[hidden] { display: none; }
+    .reading-layout.categories-hidden { grid-template-columns: minmax(0, 1fr); }
     .categories h2 { margin-top: 0; }
     .categories ul { list-style: none; margin: 0; padding: 0; }
     .categories a {
@@ -74,7 +87,7 @@
       body { max-width: none; padding: 0; }
       h2, .question { break-after: avoid; }
       .reading-layout { display: block; }
-      .categories, footer { display: none; }
+      .categories, .category-toggle, footer { display: none; }
     }
   </style>
 </head>
@@ -85,8 +98,9 @@
     <p class="subtitle">Exhaustive Interview Questions &amp; Answers</p>
     <p class="tagline">Electronic Trading Technology Reference Guide</p>
   </header>
+  <button class="category-toggle" type="button" aria-controls="fix-category-list" aria-expanded="true" hidden>Hide categories</button>
   <div class="reading-layout">
-    <nav class="categories" aria-labelledby="fix-categories">
+    <nav class="categories" id="fix-category-list" aria-labelledby="fix-categories">
       <h2 id="fix-categories">Categories</h2>
       <ul>
       <li><a href="#topic-1">1. FIX Protocol Fundamentals</a></li>
@@ -540,5 +554,19 @@
     <a href="../FIX_Protocol_Exhaustive_QnA.docx" download>Download the original Word document</a>
     <a href="../index.html">Back to EngRef</a>
   </footer>
+  <script>
+    const categoryToggle = document.querySelector(".category-toggle");
+    const categoryList = document.getElementById("fix-category-list");
+    const readingLayout = document.querySelector(".reading-layout");
+
+    categoryToggle.addEventListener("click", () => {
+      const hideCategories = !categoryList.hidden;
+      categoryList.hidden = hideCategories;
+      readingLayout.classList.toggle("categories-hidden", hideCategories);
+      categoryToggle.setAttribute("aria-expanded", String(!hideCategories));
+      categoryToggle.textContent = hideCategories ? "Show categories" : "Hide categories";
+    });
+    categoryToggle.hidden = false;
+  </script>
 </body>
 </html>
