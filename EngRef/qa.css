@@ -1,9 +1,4 @@
 /* Center EngRef content within the viewport. */
-html body {
-  width: 100%;
-  max-width: none;
-}
-
 body > header .wrap,
 body > main > .wrap,
 body > footer .wrap {
