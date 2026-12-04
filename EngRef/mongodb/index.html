@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MongoDB interview questions and answers from the EngRef source document.">
+  <title>MongoDB — Interview Questions &amp; Answers</title>
+  <style>
+    html { background: #fff; }
+    body {
+      box-sizing: border-box;
+      max-width: 88rem;
+      margin: 0 auto;
+      padding: clamp(1.25rem, 4vw, 3rem);
+      color: #000;
+      font: 12pt/1.5 "Times New Roman", Times, serif;
+      overflow-wrap: anywhere;
+    }
+    header { text-align: center; }
+    .running-head { color: #595959; margin: 0 0 12pt; }
+    h1 { color: #1f3864; font-size: 23pt; margin: 0 0 3pt; }
+    .subtitle { color: #2e4057; font-size: 15pt; font-weight: bold; margin: 0 0 3pt; }
+    .tagline { color: #595959; font-style: italic; margin: 0 0 12pt; }
+    h2 {
+      color: #1f3864;
+      font-size: 14pt;
+      text-transform: uppercase;
+      margin: 12pt 0 6pt;
+      padding-bottom: 4pt;
+      border-bottom: .75pt solid #1f3864;
+    }
+    .question { font-size: 15pt; color: #1f3864; margin: 5pt 0 2pt; }
+    .answer { font-size: 15pt; margin: 0 0 4pt; text-align: justify; white-space: pre-wrap; }
+    .answer strong { color: #c00000; }
+    footer { margin-top: 18pt; border-top: .75pt solid #1f3864; padding-top: 6pt; }
+    footer a { color: #1f3864; margin-inline-end: 12pt; }
+    .reading-layout {
+      display: grid;
+      grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr);
+      align-items: start;
+      gap: clamp(1.5rem, 4vw, 3rem);
+    }
+    .categories {
+      position: sticky;
+      top: 1rem;
+      max-height: calc(100vh - 2rem);
+      overflow: auto;
+      padding-inline-end: .8rem;
+      border-inline-end: 1px solid #c6ceda;
+      font-size: 11pt;
+    }
+    .category-toggle {
+      display: block;
+      margin: 0 0 1rem;
+      padding: .35rem .65rem;
+      border: 1px solid #c6ceda;
+      border-radius: .25rem;
+      background: #fff;
+      color: #1f3864;
+      font: bold 11pt "Times New Roman", Times, serif;
+      cursor: pointer;
+    }
+    .category-toggle[hidden], .categories[hidden] { display: none; }
+    .reading-layout.categories-hidden { grid-template-columns: minmax(0, 1fr); }
+    .categories h2 { margin-top: 0; }
+    .categories ul { list-style: none; margin: 0; padding: 0; }
+    .categories a {
+      display: block;
+      padding: .28rem .15rem;
+      color: #1f3864;
+      text-decoration: none;
+    }
+    .categories a:hover, .categories a:focus-visible { text-decoration: underline; }
+    .reading-layout main { min-width: 0; }
+    section[id] { scroll-margin-top: 1rem; }
+    @media (max-width: 760px) {
+      .reading-layout { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+      .categories {
+        position: static;
+        max-height: none;
+        border-inline-end: 0;
+        padding-inline-end: 0;
+      }
+    }
+    @media print {
+      @page { size: letter; margin: .5in; }
+      body { max-width: none; padding: 0; }
+      h2, .question { break-after: avoid; }
+      .reading-layout { display: block; }
+      .categories, .category-toggle, footer { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>MONGODB</h1>
+    <p class="subtitle">Interview Questions &amp; Answers</p>
+    <p class="tagline"><a href="../mongodb-interview-qa-1.pdf">Open the original MongoDB PDF</a></p>
+  </header>
+  <button class="category-toggle" type="button" aria-controls="category-list" aria-expanded="true" hidden>Hide categories</button>
+  <div class="reading-layout">
+    <nav class="categories" id="category-list" aria-labelledby="categories-heading">
+      <h2 id="categories-heading">Categories</h2>
+      <ul>
+        <li><a href="#topic-1">1. Fundamentals</a></li>
+        <li><a href="#topic-2">2. CRUD Operations</a></li>
+        <li><a href="#topic-3">3. Aggregation Framework</a></li>
+        <li><a href="#topic-4">4. Indexing</a></li>
+        <li><a href="#topic-5">5. Schema Design</a></li>
+        <li><a href="#topic-6">6. Transactions &amp; Consistency</a></li>
+        <li><a href="#topic-7">7. Sharding &amp; Scaling</a></li>
+        <li><a href="#topic-8">8. Performance &amp; Administration</a></li>
+        <li><a href="#topic-9">9. Security</a></li>
+        <li><a href="#topic-10">10. Drivers &amp; Integration</a></li>
+        <li><a href="#topic-11">11. Scenario / Design Questions</a></li>
+      </ul>
+    </nav>
+  <main>
+    <section id="topic-1">
+      <h2>1. Fundamentals</h2>
+      <h3 class="question">Q: 1. What is MongoDB?</h3>
+      <p class="answer"><strong>A:</strong> A document-oriented, schema-flexible NoSQL database that stores data as BSON documents grouped into collections.</p>
+      <h3 class="question">Q: 2. What type of database is MongoDB?</h3>
+      <p class="answer"><strong>A:</strong> NoSQL, specifically a document store (as opposed to key-value, column-family, or graph databases).</p>
+      <h3 class="question">Q: 3. What is BSON?</h3>
+      <p class="answer"><strong>A:</strong> Binary JSON — MongoDB's storage/wire format. Adds types JSON lacks (Date, ObjectId, Binary, Decimal128, Int32/Int64) and is faster to scan than text JSON.</p>
+      <h3 class="question">Q: 4. Document vs Row, Collection vs Table?</h3>
+      <p class="answer"><strong>A:</strong> A document (BSON object) is like a row but can nest objects/arrays; a collection is like a table but has no fixed schema across documents.</p>
+      <h3 class="question">Q: 5. What is _id?</h3>
+      <p class="answer"><strong>A:</strong> The mandatory unique primary key of every document. Auto-populated with an ObjectId if not supplied.</p>
+      <h3 class="question">Q: 6. What is an ObjectId made of?</h3>
+      <p class="answer"><strong>A:</strong> 12 bytes: 4-byte timestamp, 5-byte random value (unique per machine+process), 3-byte incrementing counter.</p>
+      <h3 class="question">Q: 7. Is MongoDB schema-less?</h3>
+      <p class="answer"><strong>A:</strong> Not truly — it's schema-flexible. Documents in a collection can differ in structure, but tools like $jsonSchema validators can enforce structure.</p>
+      <h3 class="question">Q: 8. What are the main data types supported?</h3>
+      <p class="answer"><strong>A:</strong> String, Integer, Double, Boolean, Date, Array, Object, Null, ObjectId, Binary Data, Decimal128, Timestamp, Regex, and more.</p>
+      <h3 class="question">Q: 9. What is the maximum document size?</h3>
+      <p class="answer"><strong>A:</strong> 16 MB per document (BSON limit).</p>
+      <h3 class="question">Q: 10. What is GridFS?</h3>
+      <p class="answer"><strong>A:</strong> A specification for storing/retrieving files larger than 16MB by splitting them into chunks stored in two collections (fs.files, fs.chunks).</p>
+      <h3 class="question">Q: 11. What are capped collections?</h3>
+      <p class="answer"><strong>A:</strong> Fixed-size collections that preserve insertion order and automatically overwrite the oldest documents when full — useful for logs/caches.</p>
+      <h3 class="question">Q: 12. What is mongod, mongosh, and mongos?</h3>
+      <p class="answer"><strong>A:</strong> mongod is the core database server process; mongosh (or legacy mongo) is the shell/CLI client; mongos is the query router in a sharded cluster.</p>
+    </section>
+    <section id="topic-2">
+      <h2>2. CRUD Operations</h2>
+      <h3 class="question">Q: 13. How do you insert documents?</h3>
+      <p class="answer"><strong>A:</strong> insertOne() for a single document, insertMany() for multiple.</p>
+      <h3 class="question">Q: 14. Difference between find() and findOne()?</h3>
+      <p class="answer"><strong>A:</strong> find() returns a cursor over all matches; findOne() returns only the first matching document (or null).</p>
+      <h3 class="question">Q: 15. How do you update documents?</h3>
+      <p class="answer"><strong>A:</strong> updateOne(), updateMany() (partial update via operators), or replaceOne() (replaces the whole document except _id).</p>
+      <h3 class="question">Q: 16. Common update operators?</h3>
+      <p class="answer"><strong>A:</strong> $set, $unset, $inc, $mul, $rename, $min, $max, $currentDate, $push, $pull, $addToSet, $pop.</p>
+      <h3 class="question">Q: 17. What is $setOnInsert?</h3>
+      <p class="answer"><strong>A:</strong> Sets field values only when an upsert results in an insert (not on a matched update).</p>
+      <h3 class="question">Q: 18. What is an upsert?</h3>
+      <p class="answer"><strong>A:</strong> { upsert: true } on an update — inserts a new document if no document matches the filter.</p>
+      <h3 class="question">Q: 19. How do you delete documents?</h3>
+      <p class="answer"><strong>A:</strong> deleteOne() and deleteMany(); drop() removes an entire collection.</p>
+      <h3 class="question">Q: 20. What are projections?</h3>
+      <p class="answer"><strong>A:</strong> The second argument to find() specifying which fields to include (1) or exclude (0), e.g. find({}, {name: 1, _id: 0}).</p>
+      <h3 class="question">Q: 21. How do you sort, limit, and skip results?</h3>
+      <p class="answer"><strong>A:</strong> Cursor methods: .sort({field: 1|-1}), .limit(n), .skip(n), chainable on find().</p>
+      <h3 class="question">Q: 22. What are array update operators?</h3>
+      <p class="answer"><strong>A:</strong> $push (add), $pull (remove matching), $addToSet (add if not present), $pop (remove first/last), with modifiers like $each, $slice, $sort.</p>
+      <h3 class="question">Q: 23. What is bulkWrite()?</h3>
+      <p class="answer"><strong>A:</strong> Executes a mix of insert/update/delete operations in a single batched call, reducing round trips.</p>
+    </section>
+    <section id="topic-3">
+      <h2>3. Aggregation Framework</h2>
+      <h3 class="question">Q: 24. What is the aggregation pipeline?</h3>
+      <p class="answer"><strong>A:</strong> A sequence of stages that documents pass through, each transforming the data (like a Unix pipe) to produce a final result.</p>
+      <h3 class="question">Q: 25. Common aggregation stages?</h3>
+      <p class="answer"><strong>A:</strong> $match (filter), $group (aggregate), $project (reshape), $sort, $limit, $skip, $unwind (flatten arrays), $lookup (join), $addFields, $count, $facet.</p>
+      <h3 class="question">Q: 26. What does $lookup do?</h3>
+      <p class="answer"><strong>A:</strong> Performs a left outer join to another collection in the same database, adding matched documents as an array field.</p>
+      <h3 class="question">Q: 27. What does $unwind do?</h3>
+      <p class="answer"><strong>A:</strong> Deconstructs an array field, producing one output document per array element.</p>
+      <h3 class="question">Q: 28. What is $group used for?</h3>
+      <p class="answer"><strong>A:</strong> Grouping documents by a key expression and computing aggregates ($sum, $avg, $max, $min, $push, $addToSet) per group.</p>
+      <h3 class="question">Q: 29. Difference between $match early vs late in a pipeline?</h3>
+      <p class="answer"><strong>A:</strong> Placing $match as early as possible reduces the document set flowing through later stages and can use indexes — much better for performance.</p>
+      <h3 class="question">Q: 30. What is $facet?</h3>
+      <p class="answer"><strong>A:</strong> Runs multiple aggregation sub-pipelines within a single stage on the same input set, useful for things like paginated results + total counts in one query.</p>
+      <h3 class="question">Q: 31. What are aggregation accumulators?</h3>
+      <p class="answer"><strong>A:</strong> Operators like $sum, $avg, $first, $last, $push, $addToSet, $stdDevPop used inside $group or $bucket.</p>
+      <h3 class="question">Q: 32. How is aggregation different from MapReduce in MongoDB?</h3>
+      <p class="answer"><strong>A:</strong> Aggregation pipeline is implemented in native code and generally faster; MapReduce (largely deprecated) uses JavaScript functions and is more flexible but slower.</p>
+    </section>
+    <section id="topic-4">
+      <h2>4. Indexing</h2>
+      <h3 class="question">Q: 33. Why use indexes?</h3>
+      <p class="answer"><strong>A:</strong> To avoid full collection scans (COLLSCAN) and speed up query, sort, and filter performance — at the cost of extra storage and slower writes.</p>
+      <h3 class="question">Q: 34. What index types exist?</h3>
+      <p class="answer"><strong>A:</strong> Single field, compound, multikey (arrays), text (full-text search), 2d/2dsphere (geospatial), hashed, wildcard, and TTL.</p>
+      <h3 class="question">Q: 35. What is a compound index, and how does field order matter?</h3>
+      <p class="answer"><strong>A:</strong> An index on multiple fields; MongoDB can use left-to-right prefixes of the index, so field order should match common query/sort patterns.</p>
+      <h3 class="question">Q: 36. What is the ESR rule for compound indexes?</h3>
+      <p class="answer"><strong>A:</strong> Order fields as Equality, Sort, Range — equality matches first, then sort fields, then range filters — for optimal index usage.</p>
+      <h3 class="question">Q: 37. What is a multikey index?</h3>
+      <p class="answer"><strong>A:</strong> An index on an array field; MongoDB indexes each array element separately.</p>
+      <h3 class="question">Q: 38. What is a covered query?</h3>
+      <p class="answer"><strong>A:</strong> A query where all fields returned and filtered are present in the index itself, so MongoDB never reads the underlying documents.</p>
+      <h3 class="question">Q: 39. What is a TTL index?</h3>
+      <p class="answer"><strong>A:</strong> An index on a date field that auto-deletes documents after a specified number of seconds — good for sessions, caches, logs.</p>
+      <h3 class="question">Q: 40. What is a partial index?</h3>
+      <p class="answer"><strong>A:</strong> An index that only includes documents matching a filter expression, reducing index size for sparse use cases.</p>
+      <h3 class="question">Q: 41. What is a sparse index?</h3>
+      <p class="answer"><strong>A:</strong> An index that only includes documents where the indexed field exists, skipping documents missing that field.</p>
+      <h3 class="question">Q: 42. How do you check if a query uses an index?</h3>
+      <p class="answer"><strong>A:</strong> explain() (e.g., db.collection.find(...).explain("executionStats")) shows whether it did an IXSCAN or COLLSCAN.</p>
+      <h3 class="question">Q: 43. What is index intersection?</h3>
+      <p class="answer"><strong>A:</strong> MongoDB's ability to use two or more single-field indexes together to satisfy a query, instead of a compound index.</p>
+    </section>
+    <section id="topic-5">
+      <h2>5. Schema Design</h2>
+      <h3 class="question">Q: 44. Embedding vs referencing — when to use which?</h3>
+      <p class="answer"><strong>A:</strong> Embed when data is accessed together and bounded in size (e.g., an address inside a user doc). Reference when data is large, shared across documents, or grows unboundedly (e.g., orders referencing a customer _id).</p>
+      <h3 class="question">Q: 45. What is denormalization and why is it common here?</h3>
+      <p class="answer"><strong>A:</strong> Duplicating data across documents to avoid joins/$lookup and optimize reads, accepting more complex updates to keep copies in sync.</p>
+      <h3 class="question">Q: 46. What's the risk of unbounded arrays?</h3>
+      <p class="answer"><strong>A:</strong> Can push a document past the 16MB limit and degrade write/read performance as arrays grow (e.g., comments embedded in a post).</p>
+      <h3 class="question">Q: 47. What is the "one-to-few, one-to-many, one-to-squillions" framework?</h3>
+      <p class="answer"><strong>A:</strong> A schema design heuristic: embed for "few" (bounded, small), reference for "many," and use a bucket/reference pattern for "squillions" (very large, unbounded relationships).</p>
+      <h3 class="question">Q: 48. What is the bucket pattern?</h3>
+      <p class="answer"><strong>A:</strong> Grouping many small, related documents (e.g., time-series sensor readings) into a single document containing an array, reducing document count and index overhead.</p>
+      <h3 class="question">Q: 49. What is schema validation in MongoDB?</h3>
+      <p class="answer"><strong>A:</strong> Enforcing structure/type rules on a collection using $jsonSchema validators, applied at insert/update time.</p>
+    </section>
+    <section id="topic-6">
+      <h2>6. Transactions &amp; Consistency</h2>
+      <h3 class="question">Q: 50. Does MongoDB support ACID transactions?</h3>
+      <p class="answer"><strong>A:</strong> Yes — multi-document ACID transactions since v4.0 for replica sets and v4.2 for sharded clusters. Single-document writes are always atomic regardless.</p>
+      <h3 class="question">Q: 51. How do you use a multi-document transaction?</h3>
+      <p class="answer"><strong>A:</strong> Start a session (startSession()), call startTransaction(), perform operations, then commitTransaction() or abortTransaction().</p>
+      <h3 class="question">Q: 52. What is a replica set?</h3>
+      <p class="answer"><strong>A:</strong> A group of mongod instances holding the same data set: one primary handling writes, and secondaries replicating via the oplog.</p>
+      <h3 class="question">Q: 53. What is the oplog?</h3>
+      <p class="answer"><strong>A:</strong> An operations log (capped collection) on the primary recording all write operations, used by secondaries to replicate data.</p>
+      <h3 class="question">Q: 54. How does failover work in a replica set?</h3>
+      <p class="answer"><strong>A:</strong> If the primary becomes unavailable, the remaining members hold an election and promote a new primary automatically.</p>
+      <h3 class="question">Q: 55. What is write concern?</h3>
+      <p class="answer"><strong>A:</strong> The acknowledgment level requested for a write, e.g. w: 1 (primary only), w: "majority" (majority of voting members), j: true (journaled).</p>
+      <h3 class="question">Q: 56. What is read concern?</h3>
+      <p class="answer"><strong>A:</strong> Controls the consistency/isolation guarantee of data returned by a read, e.g. local, available, majority, linearizable, snapshot.</p>
+      <h3 class="question">Q: 57. What is read preference?</h3>
+      <p class="answer"><strong>A:</strong> Determines which replica set members handle reads: primary, primaryPreferred, secondary, secondaryPreferred, nearest.</p>
+      <h3 class="question">Q: 58. What is causal consistency?</h3>
+      <p class="answer"><strong>A:</strong> A session-level guarantee that a client sees the effects of its own prior writes/reads in later reads, even across replica set members.</p>
+    </section>
+    <section id="topic-7">
+      <h2>7. Sharding &amp; Scaling</h2>
+      <h3 class="question">Q: 59. What is sharding?</h3>
+      <p class="answer"><strong>A:</strong> Horizontal partitioning of a collection's data across multiple servers (shards) to scale beyond a single machine's storage/throughput.</p>
+      <h3 class="question">Q: 60. What is a shard key?</h3>
+      <p class="answer"><strong>A:</strong> The field(s) used to distribute documents across shards. Choice heavily affects performance and distribution.</p>
+      <h3 class="question">Q: 61. What makes a good shard key?</h3>
+      <p class="answer"><strong>A:</strong> High cardinality, even read/write distribution (avoiding hotspots), and alignment with the app's common query patterns.</p>
+      <h3 class="question">Q: 62. What is mongos?</h3>
+      <p class="answer"><strong>A:</strong> The query router in a sharded cluster; routes client operations to the appropriate shard(s) and merges results.</p>
+      <h3 class="question">Q: 63. What are config servers?</h3>
+      <p class="answer"><strong>A:</strong> A replica set that stores the sharded cluster's metadata (chunk ranges, shard mappings).</p>
+      <h3 class="question">Q: 64. What is a chunk?</h3>
+      <p class="answer"><strong>A:</strong> A contiguous range of shard-key values; MongoDB splits and migrates chunks between shards to balance data.</p>
+      <h3 class="question">Q: 65. What is the balancer?</h3>
+      <p class="answer"><strong>A:</strong> A background process that migrates chunks between shards to keep data evenly distributed.</p>
+      <h3 class="question">Q: 66. What is a hashed shard key, and why use one?</h3>
+      <p class="answer"><strong>A:</strong> Applies a hash of the field value to determine placement, ensuring even write distribution when the natural key would otherwise be monotonically increasing (e.g., timestamps or ObjectIds), avoiding a single "hot" shard.</p>
+      <h3 class="question">Q: 67. What is zone sharding?</h3>
+      <p class="answer"><strong>A:</strong> Associating ranges of shard-key values with specific shards/zones — useful for geo-based data placement (e.g., keeping EU users' data on EU shards).</p>
+    </section>
+    <section id="topic-8">
+      <h2>8. Performance &amp; Administration</h2>
+      <h3 class="question">Q: 68. How do you analyze query performance?</h3>
+      <p class="answer"><strong>A:</strong> explain() with "executionStats" or "allPlansExecution" verbosity — shows index usage, docs examined vs. returned, and stage timings.</p>
+      <h3 class="question">Q: 69. What is the difference between COLLSCAN and IXSCAN?</h3>
+      <p class="answer"><strong>A:</strong> COLLSCAN is a full collection scan (slow, no index used); IXSCAN means an index was used to locate matching documents.</p>
+      <h3 class="question">Q: 70. What is the WiredTiger storage engine?</h3>
+      <p class="answer"><strong>A:</strong> MongoDB's default storage engine since v3.2 — uses document-level concurrency control, compression, and a B- tree/LSM-based architecture.</p>
+      <h3 class="question">Q: 71. What is journaling?</h3>
+      <p class="answer"><strong>A:</strong> A write-ahead log WiredTiger uses to ensure durability and allow crash recovery.</p>
+      <h3 class="question">Q: 72. How does MongoDB handle concurrency?</h3>
+      <p class="answer"><strong>A:</strong> WiredTiger provides document-level locking (not collection- or database-level), allowing high write concurrency.</p>
+      <h3 class="question">Q: 73. What tools exist for monitoring MongoDB?</h3>
+      <p class="answer"><strong>A:</strong> mongostat, mongotop, the Database Profiler, MongoDB Atlas metrics, and third-party tools (e.g., Ops Manager, Prometheus exporters).</p>
+      <h3 class="question">Q: 74. What is the database profiler?</h3>
+      <p class="answer"><strong>A:</strong> A tool that logs slow/all operations to system.profile for performance analysis, configurable per collection/database.</p>
+      <h3 class="question">Q: 75. How do you back up MongoDB?</h3>
+      <p class="answer"><strong>A:</strong> mongodump/mongorestore for logical backups, filesystem/volume snapshots for physical backups, or Atlas's managed continuous backups.</p>
+    </section>
+    <section id="topic-9">
+      <h2>9. Security</h2>
+      <h3 class="question">Q: 76. What authentication mechanisms does MongoDB support?</h3>
+      <p class="answer"><strong>A:</strong> SCRAM (default), x.509 certificates, LDAP, and Kerberos (Enterprise).</p>
+      <h3 class="question">Q: 77. What is role-based access control (RBAC)?</h3>
+      <p class="answer"><strong>A:</strong> MongoDB's authorization model where users are granted roles (e.g., read, readWrite, dbAdmin) scoped to specific databases/collections.</p>
+      <h3 class="question">Q: 78. How do you enable encryption in MongoDB?</h3>
+      <p class="answer"><strong>A:</strong> TLS/SSL for data in transit, and encrypted storage engine (WiredTiger) or filesystem-level encryption for data at rest.</p>
+      <h3 class="question">Q: 79. What is field-level encryption?</h3>
+      <p class="answer"><strong>A:</strong> Client-Side Field Level Encryption (CSFLE) / Queryable Encryption — encrypts specific fields client-side before they reach the server, so even DB admins can't read plaintext.</p>
+    </section>
+    <section id="topic-10">
+      <h2>10. Drivers &amp; Integration</h2>
+      <h3 class="question">Q: 80. How does MongoDB integrate with Java?</h3>
+      <p class="answer"><strong>A:</strong> Via the official MongoDB Java driver, or higher-level abstractions like Spring Data MongoDB (MongoRepository, MongoTemplate) for repository-style access and object mapping.</p>
+      <h3 class="question">Q: 81. What is MongoTemplate vs MongoRepository in Spring Data?</h3>
+      <p class="answer"><strong>A:</strong> MongoRepository offers declarative, convention-based CRUD methods; MongoTemplate gives lower-level, imperative control for complex queries/aggregations.</p>
+      <h3 class="question">Q: 82. How do you handle connection pooling in the driver?</h3>
+      <p class="answer"><strong>A:</strong> Drivers manage a connection pool automatically per MongoClient instance; pool size is configurable (e.g., maxPoolSize).</p>
+    </section>
+    <section id="topic-11">
+      <h2>11. Scenario / Design Questions</h2>
+      <h3 class="question">Q: 83. Design a schema for an e-commerce order system. Embed or reference line items?</h3>
+      <p class="answer"><strong>A:</strong> Typically embed line items (bounded array within the order document) but reference the product catalog by ID, since product data is large, shared, and changes independently.</p>
+      <h3 class="question">Q: 84. How would you model a many-to-many relationship, e.g., students and courses?</h3>
+      <p class="answer"><strong>A:</strong> Reference both ways with arrays of IDs, or use a separate "enrollment" collection if the relationship itself carries data (grade, enrollment date).</p>
+      <h3 class="question">Q: 85. How would you design a schema for time-series data (e.g., market tick data)?</h3>
+      <p class="answer"><strong>A:</strong> Use MongoDB's native Time Series collections (v5.0+), or the bucket pattern — grouping readings into fixed time- window documents to reduce document/index overhead.</p>
+      <h3 class="question">Q: 86. A collection is growing slow on writes — how do you diagnose it?</h3>
+      <p class="answer"><strong>A:</strong> Check for too many indexes (each write updates every index), unbounded document growth causing reallocation, lock contention, or a hot shard key.</p>
+      <h3 class="question">Q: 87. How would you migrate a schema without downtime?</h3>
+      <p class="answer"><strong>A:</strong> Add new fields with defaults handled in application code, backfill in batches, use versioned documents or a "schema version" field, and roll out application logic that handles both old and new shapes.</p>
+      <h3 class="question">Q: 88. How do you prevent duplicate writes in a distributed, at-least-once delivery system?</h3>
+      <p class="answer"><strong>A:</strong> Use a unique index on an idempotency key (e.g., message/order ID) and rely on upserts or duplicate-key-error handling to make writes idempotent.</p>
+    </section>
+  </main>
+  </div>
+  <footer id="source-material">
+    <a href="../mongodb-interview-qa-1.pdf">Open the original MongoDB PDF</a>
+    <a href="../index.html">Back to EngRef</a>
+  </footer>
+  <script>
+    const categoryToggle = document.querySelector(".category-toggle");
+    const categoryList = document.getElementById("category-list");
+    const readingLayout = document.querySelector(".reading-layout");
+
+    categoryToggle.addEventListener("click", () => {
+      const hideCategories = !categoryList.hidden;
+      categoryList.hidden = hideCategories;
+      readingLayout.classList.toggle("categories-hidden", hideCategories);
+      categoryToggle.setAttribute("aria-expanded", String(!hideCategories));
+      categoryToggle.textContent = hideCategories ? "Show categories" : "Hide categories";
+    });
+    categoryToggle.hidden = false;
+  </script>
+</body>
+</html>
