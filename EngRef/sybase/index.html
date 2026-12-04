@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Practice Sybase SQL Server and ASE interview questions with answers based on the original interview notes.">
+  <meta name="description" content="Sybase SQL Server and ASE questions and answers from the EngRef source material.">
   <meta name="theme-color" content="#12365f">
-  <title>Sybase Interview Questions and Answers | Sushilkumar Shinde</title>
+  <title>Sybase SQL Server and ASE Questions and Answers | Sushilkumar Shinde</title>
   <link rel="icon" type="image/svg+xml" href="../../portfolio/assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,7 @@
   <style>
     details { padding: .75rem 0; border-bottom: 1px solid var(--line); }
     summary { cursor: pointer; font-weight: 600; }
-    details p { margin: .6rem 0 0; }
+    details p { margin: .6rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
     details pre { overflow-x: auto; padding: .75rem; background: var(--bg2); }
   </style>
 </head>
@@ -25,174 +25,155 @@
     <nav aria-label="Main">
       <a href="../../portfolio/index.html">AI &amp; ML Portfolio</a>
       <a href="../index.html">EngRef Topics</a>
-      <a href="index.html" aria-current="page">Sybase</a>
+      <a href="index.html" aria-current="page">Sybase SQL Server and ASE</a>
     </nav>
   </div></header>
   <main><article class="wrap">
-    <h2>Sybase Interview Questions and Answers</h2>
-    <p>Try answering each question aloud before opening the answer. These questions are based on legacy Sybase SQL Server and ASE notes. Check your server version for release-specific syntax and behavior.</p>
-    <nav class="artifact-sections" aria-label="On this page"><a href="#querying">SQL and querying</a><a href="#design">Tables, views, and data integrity</a><a href="#programmability">Procedures, triggers, and cursors</a><a href="#transactions">Transactions, isolation, and locking</a><a href="#performance">Indexes and performance</a><a href="#operations">Bulk loading, metadata, and recovery</a><a href="#source-material">Source material</a></nav>
-    <section id="querying">
-      <h2>SQL and querying</h2>
-      <details>
-        <summary>What does Transact-SQL add to SQL?</summary>
-        <p>It extends SQL with procedural features such as local variables, IF/ELSE, and WHILE. SQL still provides the core operations for defining objects, querying and changing data, and controlling permissions.</p>
-      </details>
-      <details>
-        <summary>When do you use WHERE, GROUP BY, and HAVING?</summary>
-        <p>WHERE filters individual rows before aggregation. GROUP BY forms groups, and HAVING filters those groups based on a condition such as COUNT(*) &gt; 1.</p>
-      </details>
-      <details>
-        <summary>What is the difference between COUNT(*) and COUNT(column)?</summary>
-        <p>COUNT(*) counts all qualifying rows. COUNT(column) counts qualifying rows where that column is non-NULL. Comparing the two gives the number of missing values.</p>
-      </details>
-      <details>
-        <summary>How would you find duplicate identifiers?</summary>
-        <p>Group by the identifier and keep groups whose row count is greater than one.</p>
-        <pre><code>select au_id, count(*) as duplicate_count
+    <h2>Sybase SQL Server and ASE Questions and Answers</h2>
+    <p>34 questions. Select a question to reveal its answer.</p>
+    <p class="note">Selected questions and answers come from the legacy Sybase Question notes. The final section turns examples from the SQL Server 11 guide into practice questions. Check version-specific details against your ASE release.</p>
+    <p><a href="#source-material">Source material</a></p>
+    <nav class="artifact-sections" aria-label="On this page"><a href="#topic-1">Views and data integrity</a><a href="#topic-2">Queries and performance</a><a href="#topic-3">Procedures and triggers</a><a href="#topic-4">Transactions and locking</a><a href="#topic-5">Bulk loading and metadata</a><a href="#topic-6">SQL examples from the SQL Server 11 guide</a></nav>
+    <section id="topic-1">
+      <h2>Views and data integrity</h2>
+      <details><summary>What is view? What is use of view?</summary><p>Views are a logical way of looking at the physical data located in the tables. A view does not represent any physical data. Dropping a view has no effect on underlying tables. But insert and update on view affects the base tables.
+Use: -
+Restrict data access to users: - You can give access to selected columns (vertical restriction) or selected rows (horizontal restriction). 
+Ease of SQL query: - You can create a view on complex but frequently used queries so that users can access the result using simple select * from view.</p></details>
+      <details><summary>Where does the text of a View creation stored?</summary><p>In syscomments system table</p></details>
+      <details><summary>How will you see the definition of a View?</summary><p>select text from syscomments
+where id = object_id (‘NameOfTheView’)
+sp_helptext ‘NameOfTheView’</p></details>
+      <details><summary>What if with check option in view?</summary><p>The with check option flag prevents insertion or updating of rows that will not meet the view criteria.
+ e.g.:
+  create view cal_publishers_chk as
+  select *
+   from publishers
+  where state = “CA”
+  with check option
+
+The source example then updates state to OH. The update fails because those rows would no longer meet the view’s CA filter.</p></details>
+      <details><summary>What is normalization?</summary><p>Normalization in a relational database is an approach to structuring information in order to avoid redundancy and inconsistency. This is done to promote efficient maintenance, storage, and updating.
+There are three main rules or levels of normal forms. First, Second and Third.
+First normal forms, the least structured, are groups of records in which each field (column) contains unique and non-repeating information. Second and third normal forms break down first normal forms, separating them into different tables by defining successively finer interrelationships between fields.
+For relational databases such as Adaptive Server, the standard design creates tables in Third Normal Form.
+Sybase recommends that you design databases for Third Normal Form, however, if performance issues arise, you may have to denormalize to solve them.</p></details>
+      <details><summary>What is the need for de-normalization?</summary><p>Nearly all of the most frequent queries require access to the full set of joined data.
+A majority of applications perform table scans when joining tables.
+Computational complexity of derived columns requires temporary tables or excessively complex queries.</p></details>
+      <details><summary>What are diff. Types of temporary tables? What is the diff. Between them?</summary><p>Permanent temporary table (tempdb..TableName): - These are real tables created in the tempdb database and exist until explicitly dropped or until the SQL Server is restarted. They are useful for nonpermanent data that needs to be shared between multiple users.
+Temporary temporary table (#TableName): - These tables are created in tempdb database to hold an intermediate result set. They exist only for the duration of a user session or the stored procedure in which they are created.
+Work tables: - These tables are created by Sybase to resolve complex queries where in the data is taken to workable tables and then further manipulation is done on to it for achieving the result. These tables are dropped when query execution completes. User can’t access these tables.</p></details>
+      <details><summary>What is the diff between char and varchar data type?</summary><p>Char is fix length data type and varchar is variable length data type.</p></details>
+      <details><summary>What is the meaning of precision and scale of a data type?</summary><p>Precision is maximum number of digit you can store in column. We can have 1-38 precision the default is 18
+Scale is the number of digit we can have to the right of decimal point. We can have 0-38 scale. The default is 0.
+E.g.: declare @var numeric(10,4) 
+Here 10 is precision and 4 is scale. We can have 10 digits and 4 decimal points in this variable</p></details>
+      <details><summary>What are constraints/rules/defaults? What is the use?</summary><p>All are used to maintain domain integrity. 
+Rule: - Rule provide a mechanism for enforcing domain constraints for columns or user-defined datatypes. The rules are applied before an insert or update statement is executed. 
+You have to create a rule and then bind it to a column. To drop a rule you have to unbind it from all the columns. If you bind a rule to a column and there is an existing rule bound to a column, it is replaced by the new rule. Rules are not applied when you bulk copy data into the system.
+Defaults: -provide a value for a column when it is not supplied at the time of insert.
+A default can be created as a database object and then bound to a column or it can be declared at the time of table creation. Only one default may be bound per column. If you try to bind a second default to a column, SQL server will give error. You can’t bind a default to a column that was created or altered to have a default value. The default is applied before a rule is checked. Defaults are applied during bulk copy.
+Constraints: - are used for defining data integrity requirements. There are 3 types
+Primary key and unique constraint: - Unique constraints require that all non-null values be unique and allow a single null value for the column in the table. 
+Primary key constraint requires that all values in a table be unique and not null. A unique clustered index is created by default for primary key column.
+Both Primary key and Unique constraints can be defined at column level or table level i.e. the can be defined on multiple columns (a composite key)
+Check Constraints: - Similar to rules. Can be defined at column level or table level. Multiple constraints can be associated with a single column. Check constraints cannot compare column values to values in other tables, but can look at other columns in the current row (table level constraints). Check constraints can’t contain aggregates.
+Referential-integrity constraints: - This is implemented by declaring primary key and foreign key (references clause) at the time of table creation.</p></details>
+      <details><summary>How will I create a primary key constraint with non-clustered index ?(default is clustered)</summary><p>alter table tt add constraint pk primary key nonclustered (c1)</p></details>
+    </section>
+    <section id="topic-2">
+      <h2>Queries and performance</h2>
+      <details><summary>How will you optimize a query?</summary><p>Check the query plan.
+Make sure that the preceding columns of index are available in search criteria. 
+Make sure the Statistics are up-to-date: - Run update statistics on the tables in question if the data in these tables is changed drastically.
+Check Search Arguments: - If possible avoid inequality operator. Avoid operations on columns and constant expressions that can not be evaluated at query compile time.
+If possible, use index covering.
+If stored procedure accepts parameters, it is better to recompile it at every execution.
+Check the indexes are on proper columns.
+Describe the tables in from clause so as the smaller table occurs first and then the larger tables (this statement is not available in Sybase book).
+Getting Maximum Index Usage</p></details>
+      <details><summary>What is the diff. between a sub-query and a correlated sub-query?</summary><p>Sub-query: - A sub-query is a select statement that is nested inside another select, insert, update, or delete statement, inside a conditional statement.
+Correlated sub-query: - The sub-query, which depends on the outer query for its values, is called as correlated sub-query.</p></details>
+      <details><summary>What is an Index? How many types of indexes are there?</summary><p>Index is used to provide faster access to the data in a table than scanning every page. Sometimes index can be used as mechanism for enforcing uniqueness.
+There are 2 types of indexes: Clustered and Non clustered</p></details>
+      <details><summary>Explain Union, Union all, what is the difference between them?</summary><p>Used to combine results of two or more SQL statements provided that the datatypes of respective columns in all the queries match exactly or are implicitly convertible. ‘Union’ removes duplicate rows but ‘Union all’ does not.</p></details>
+      <details><summary>What is a cursor? Why should we avoid it? How should we avoid it?</summary><p>By means of cursor, we can address a set of rows individually, one row at a time. A cursor is a pointer that identifies a specific working row within a set.
+Cursors are very slow. So they can create performance issues and locking problems. We have to avoid these trying to put the logic in a set of queries itself.</p></details>
+      <details><summary>Explain what are the diff values of @@ sqlstatus and what do they mean?</summary><p>0 Successful fetching of row  1 Error while fetching the row  2 No more rows to fetch. I.e. cursor pointer is on last row of result</p></details>
+      <details><summary>What is the meaning of User-defined datatypes?</summary><p>User-defined datatype is not really a new datatype, but a way of describing an existing datatype. It can enforce datatype consistency in the databases and can simplify management of frequently used rules and defaults. 
+You can bind rules and defaults directly to user-defined datatypes. Any column created with such datatypes automatically inherits the rule and default but a rule or default bound explicitly to a column overrides a rule or default bound to a datatype.
+User-defined datatype is not a database object, so not listed in sysobjects. It is listed in systypes.</p></details>
+      <details><summary>Why do we use group by?</summary><p>If we want to have an vector aggregate value we use group by clause
+( Vector aggregate :- Where we are getting the aggregated value in relation with some other field. 
+Eg. Select name_fs , sum(amount) from TableA group by name_fs 
+Scalar aggregate : This aggregate is independent value and only one value will be returned. 
+Eg. Select sum(amount) from TableA  )</p></details>
+    </section>
+    <section id="topic-3">
+      <h2>Procedures and triggers</h2>
+      <details><summary>What are triggers? Why do we use them? Diff types of triggers? What are magic tables?</summary><p>A trigger is a stored procedure bound to a table, which is implicitly executed when a user attempts to modify data with an insert, delete, or update command. 
+Use: - 
+Validation purpose
+Referential integrity
+Type of trigger: - update/delete/insert
+Two tables are created at the time of trigger execution 1. Inserted 2. Deleted which are called magic tables.</p></details>
+      <details><summary>How will you debug a SP?</summary><p>Debug it by using print /select statement.</p></details>
+      <details><summary>What are global variables? Can I update them?</summary><p>Global variable are Sybase defined variables. We cannot update the global variable.</p></details>
+    </section>
+    <section id="topic-4">
+      <h2>Transactions and locking</h2>
+      <details><summary>What is Isolation? How many Isolation levels are there? Explain?</summary><p>The isolation level refers to the degree to which data can be accessed by other users during a transaction. In other words, it is locking behavior of the server when a transaction is executed. 
+There are four isolation levels defined. Each isolation level specifies the kinds of actions that are not permitted while concurrent transactions are executing. Higher levels include the restrictions imposed by the lower levels. 
+Global variable: - @@isolation
+Command: - set transaction isolation level
+Level 0 (READ UNCOMMITTED): - Allows dirty reads. Such reads occur when one transaction modifies a row, and a second transaction reads that row before the first transaction commits the change. If the first transaction rolls back the change, the information read by the second transaction becomes invalid. Though second transaction is allowed to read the data, it prevents from changing the data that has already been modified by the first uncommitted transaction
+To allow this SQL Server does not attempt to acquire read locks on data pages for a select, so the select command is not blocked by any exclusive locks. In addition, as no read locks are acquired, no update operations attempting to acquire exclusive locks are blocked by the read operation. (dirty reads)
+Level 1 (READ COMMITTED): - Prevents dirty reads. If one transaction is modifying the data, no other transaction is allowed to read or change the same unless the first transaction is either committed or rolled back. This is the default isolation level supported by Adaptive Server.
+Level 2 (REPEATABLE READS): - allows a single page to be read for many times within the same transaction and guarantees that the same value is read each time. This option prevents other transactions from updating a data row that has been read until the transaction in which it was read is committed or rolled back. 
+Level 3 (SERIALIZABLE READS): - ensures that data read by one transaction is valid until the end of that transaction, hence preventing phantom rows. Adaptive Server supports this level through the holdlock keyword of the select statement, which applies a read-lock on the specified data. Phantom rows occur when one transaction reads a set of rows that satisfy a search condition, and then a second transaction modifies the data (through an insert, delete, update, and so on). If the first transaction repeats the read with the same search conditions, it obtains a different set of rows.</p></details>
+      <details><summary>What are diff. types of locks, Explain?</summary><p>Shared Lock: - used by process that is reading pages. Multiple shared locks can be held on one page; a single shared lock prevents any exclusive lock from being acquired. Shared locks typically are held only for the duration of the read on a particular page. If holdlock is specified, shared locks are held until the completion of the command or the transaction it is in.
+Update lock: - used by process that updates or deletes data, but have not yet done so. Update locks are acquired as the set of rows to be updated or deleted is being determined. Update locks are read-compatible with shared locks during the pre modification phase, but no other update lock or exclusive lock can be acquired on the page. Update locks automatically are updated (converted) to exclusive locks when the data change occurs.
+Exclusive Lock: - used by process that currently adding, changing or deleting information on data pages. Exclusive locks prevent any other type of lock (exclusive, update or shared) from being acquired. Exclusive locks are held on all affected pages until an explicit transaction or a command in the implicit transaction is complete. (Whenever a transaction inserts, updates, or deletes a row, a write lock is set. No other transaction can obtain a lock on the same row when a write lock is set. A write lock is an exclusive lock)</p></details>
+      <details><summary>What is update lock?</summary><p>Lock acquired by update or delete statement at the time determining rows to be updated or deleted by a particular query.</p></details>
+      <details><summary>What is deadlock? How SQL Server handles it? How to avoid deadlock?</summary><p>Deadlock is the situation when two different user connections fight for the same resources. One user connection acquires a lock on a particular page. The next step is to acquire a lock on the next affected by the transaction. However, a different user connection has already locked that page and is requesting a lock on the page the first user connection has locked. In this situation, neither user connection can continue until the other has continued. This is deadlock.
+The SQL Server continually checks for deadlocks and automatically aborts one of the conflicting transactions. The transaction that is aborted is the one belonging to the process that has accumulated the least amount of CPU time since the start of its session, not the amount of CPU time for the specific transaction.
+Methods for reducing lock contention, such as changing the locking scheme, avoiding table locks, and not holding shared locks</p></details>
+      <details><summary>What is a transaction? What are diff modes of transaction?</summary><p>A transaction is a set of Transact-SQL statements so that they are treated as a unit. Either all statements in the group are executed or no statements are executed. Adaptive Server automatically manages all data modification commands, including single-step change requests, as transactions. By default, each insert, update, and delete statement is considered a single transaction.</p></details>
+    </section>
+    <section id="topic-5">
+      <h2>Bulk loading and metadata</h2>
+      <details><summary>What are Fast BCP and Slow BCP?</summary><p>Fast BCP: - when you drop the triggers, indexes from the table and run the BCP command and recreate the same then that is so called FAST BCP. This BCP is fast because it need not do the checking of triggers and update the indexes.
+Slow BCP: - Without doing any changes if you run the BCP then that is so called SLOW BCP</p></details>
+      <details><summary>Tell about 5 system tables?</summary><p>sysobjects  :- all the objects in the database
+syscolumns :- all columns of tables 
+sysindexes :- Index details
+syscomments :- comments and texts of stored procedure, view, trigger, rule, default and other database objects.
+sysdepends :- details of a objects which depends on which table or stored procedures
+sysprotects :-  permission list to a particular object to users or alias
+sysusers :- user and alias details in the database.
+sysprocedures :- Details of procedure, defaults, rules, trigger and views
+syssegments:- 
+segment Name status  0 system 0  1 default 1  2 logsegment 0</p></details>
+    </section>
+    <section id="topic-6">
+      <h2>SQL examples from the SQL Server 11 guide</h2>
+      <details><summary>How does DISTINCT work on more than one column?</summary><p>In the guide’s SELECT DISTINCT city, state FROM authors example, duplicate rows are removed based on the city and state combination. Either column can still contain repeated values by itself.</p></details>
+      <details><summary>What is the difference between WHERE and HAVING?</summary><p>The guide uses WHERE to select rows before averaging and HAVING to filter the grouped result. HAVING AVG(price) &gt; 20 keeps only groups whose average price exceeds 20.</p></details>
+      <details><summary>How does the guide find duplicate author IDs?</summary><p>Group authors by au_id and use HAVING COUNT(*) &gt; 1 to keep identifiers found more than once.
+
+select au_id, count(*)
 from authors
 group by au_id
-having count(*) &gt; 1;</code></pre>
-      </details>
-      <details>
-        <summary>How do inner, outer, and self joins differ?</summary>
-        <p>An inner join returns matching rows. An outer join preserves unmatched rows on the specified side and fills missing columns with NULL. A self join uses aliases to join a table to itself, for example to connect each employee to their manager.</p>
-      </details>
-      <details>
-        <summary>When would you use UNION ALL instead of UNION?</summary>
-        <p>Use UNION ALL when duplicates should be retained or the result sets are already disjoint. UNION removes duplicate result rows. Both require the same number of columns in compatible positions.</p>
-      </details>
-      <details>
-        <summary>How do INSERT, UPDATE, DELETE, and SELECT INTO differ?</summary>
-        <p>INSERT adds rows to an existing table. UPDATE changes existing rows. DELETE removes rows. SELECT INTO creates a new table from a query result. Before an UPDATE or DELETE, check the target rows using the same WHERE predicate.</p>
-      </details>
-      <p class="note">Based on <a href="#sql-server-guide">Sybase SQL Server 11</a>.</p>
-    </section>
-    <section id="design">
-      <h2>Tables, views, and data integrity</h2>
-      <details>
-        <summary>What is a view, and why would you use one?</summary>
-        <p>A view is a named query over underlying data. Use it to simplify a repeated query or expose selected rows and columns. Dropping a view leaves its base tables in place.</p>
-      </details>
-      <details>
-        <summary>What does WITH CHECK OPTION enforce?</summary>
-        <p>Rows inserted or updated through the view must still satisfy its filter. In a view limited to California publishers, changing a publisher’s state to Ohio through that view would fail.</p>
-      </details>
-      <details>
-        <summary>How does a temporary table differ from a view?</summary>
-        <p>A temporary table stores intermediate rows and can be used by later statements within its scope. A view exposes a saved query definition. Use temporary tables for intermediate processing and views for reusable access.</p>
-      </details>
-      <details>
-        <summary>Why normalize a database, and when might you denormalize?</summary>
-        <p>Normalization reduces duplicated facts and update inconsistencies by organizing related data into tables. Denormalization can reduce expensive joins for a measured workload, at the cost of extra storage and a way to keep duplicated values consistent.</p>
-      </details>
-      <details>
-        <summary>How do primary keys, foreign keys, and defaults differ?</summary>
-        <p>A primary key identifies a row and enforces uniqueness. A foreign key enforces valid references to related rows. A default supplies a value when an insert omits that column.</p>
-      </details>
-      <details>
-        <summary>When would you choose CHAR, VARCHAR, or NUMERIC?</summary>
-        <p>Use CHAR for fixed-width values, VARCHAR for variable-length text, and NUMERIC when exact decimal precision and scale matter. Choose lengths and precision for the data you actually need to represent.</p>
-      </details>
-      <p class="note">Based on <a href="#sql-server-guide">Sybase SQL Server 11</a> and <a href="#interview-notes">Sybase Question notes</a>.</p>
-    </section>
-    <section id="programmability">
-      <h2>Procedures, triggers, and cursors</h2>
-      <details>
-        <summary>Why use stored procedures?</summary>
-        <p>A stored procedure packages database work behind a named interface. Parameters make it reusable, a call can replace several network round trips, and execute permissions can provide controlled access to the operation.</p>
-      </details>
-      <details>
-        <summary>How would you debug a stored procedure with several queries?</summary>
-        <p>Reproduce the issue with the same parameters, then inspect intermediate values and row counts around each query. The notes suggest PRINT or SELECT for diagnostics. Check the statement inputs and isolate the first step whose output differs from expectations.</p>
-      </details>
-      <details>
-        <summary>What are the inserted and deleted tables in a trigger?</summary>
-        <p>They hold the affected row sets for the triggering statement. INSERT supplies new rows in inserted, DELETE supplies old rows in deleted, and UPDATE supplies both. A trigger should handle batches of affected rows.</p>
-      </details>
-      <details>
-        <summary>What is a cursor, and when would you use one?</summary>
-        <p>A cursor lets you fetch and handle rows individually. It can be useful when an operation genuinely depends on row-by-row state. Prefer a set-based statement when it can express the same operation, and close and deallocate the cursor when done.</p>
-      </details>
-      <details>
-        <summary>How would you inspect an object definition and its indexes?</summary>
-        <p>Use sp_helptext for source text where available, sp_help for object details, and sp_helpindex for index information. These help distinguish an object's definition from its physical access paths.</p>
-      </details>
-      <p class="note">Based on <a href="#sql-server-guide">Sybase SQL Server 11</a> and <a href="#interview-notes">Sybase Question notes</a>.</p>
-    </section>
-    <section id="transactions">
-      <h2>Transactions, isolation, and locking</h2>
-      <details>
-        <summary>What do BEGIN TRAN, COMMIT, and ROLLBACK do?</summary>
-        <p>BEGIN TRAN starts a unit of work. COMMIT completes it, and ROLLBACK undoes uncommitted changes. Put related updates in one transaction so they succeed or fail together.</p>
-      </details>
-      <details>
-        <summary>Why use SAVE TRAN?</summary>
-        <p>It marks a point inside a transaction. Rolling back to the savepoint undoes changes after that point, leaving earlier changes pending in the same transaction.</p>
-      </details>
-      <details>
-        <summary>What is the difference between chained and unchained mode?</summary>
-        <p>In chained mode, qualifying statements can automatically start a transaction that needs an explicit end. In unchained mode, statements generally run as individual units unless you explicitly start a transaction.</p>
-      </details>
-      <details>
-        <summary>What are dirty reads, nonrepeatable reads, and phantoms?</summary>
-        <p>A dirty read sees uncommitted changes. A nonrepeatable read occurs when reading the same row again yields changed data. A phantom occurs when repeating a predicate returns a different set of matching rows. Isolation governs which of these can occur.</p>
-      </details>
-      <details>
-        <summary>How do shared, update, and exclusive locks differ?</summary>
-        <p>A shared lock supports reading. An update lock signals intent to modify and can be converted to exclusive when the write occurs. An exclusive lock protects the modification. Compatibility depends on the lock and the requested operation.</p>
-      </details>
-      <details>
-        <summary>How would you reduce deadlock risk?</summary>
-        <p>Keep transactions short, access shared objects in a consistent order, and use selective predicates to avoid touching unnecessary rows. If the application retries a deadlock victim, retry the whole transaction so its work stays consistent.</p>
-      </details>
-      <p class="note">Based on <a href="#sql-server-guide">Sybase SQL Server 11</a> and <a href="#interview-notes">Sybase Question notes</a>.</p>
-    </section>
-    <section id="performance">
-      <h2>Indexes and performance</h2>
-      <details>
-        <summary>What is the difference between a clustered and a nonclustered index?</summary>
-        <p>On an allpages-locked table, a clustered index organizes the data rows by its key. A nonclustered index is a separate structure that locates rows. For ASE tables with other locking schemes, check the storage behavior for that scheme.</p>
-      </details>
-      <details>
-        <summary>What is a covering index?</summary>
-        <p>It contains the columns needed for a particular query, allowing the optimizer to answer it from the index without fetching base-table rows. Balance the read benefit against index storage and maintenance on writes.</p>
-      </details>
-      <details>
-        <summary>How would you investigate a slow query?</summary>
-        <p>Reproduce it with representative inputs, inspect the plan with SET SHOWPLAN, and compare I/O with SET STATISTICS IO. Look at scans, join choices, and whether statistics or indexes match the predicates. Measure again after changing one factor.</p>
-      </details>
-      <details>
-        <summary>Does a subquery always run before the outer query?</summary>
-        <p>The optimizer chooses the physical plan. An uncorrelated subquery can be evaluated independently. A correlated one references outer rows, though the optimizer may rewrite it. Use the plan to see how the server executes the statement.</p>
-      </details>
-      <details>
-        <summary>When is a table scan reasonable?</summary>
-        <p>A scan can be cheaper for a small table or a query returning much of it. A selective index can help when only a small fraction qualifies. Compare plans and I/O under representative conditions.</p>
-      </details>
-      <p class="note">Based on <a href="#sql-server-guide">Sybase SQL Server 11</a> and <a href="#interview-notes">Sybase Question notes</a>.</p>
-    </section>
-    <section id="operations">
-      <h2>Bulk loading, metadata, and recovery</h2>
-      <details>
-        <summary>What is the difference between fast and slow BCP?</summary>
-        <p>Fast bulk copy reduces row-level logging when ASE and the target table meet its prerequisites. Slow bulk copy is fully logged. Indexes, triggers, and server settings can affect eligibility. Confirm the target version, validation steps, and backup implications before loading.</p>
-      </details>
-      <details>
-        <summary>Which system tables help you inspect a database?</summary>
-        <p>The notes highlight sysobjects for objects, syscolumns for column metadata, sysindexes for index details, syscomments for stored object text, and sysprotects for object permissions.</p>
-      </details>
-      <details>
-        <summary>What is the difference between roll-forward and rollback during recovery?</summary>
-        <p>Roll-forward reapplies logged changes that need to be reflected in data pages. Rollback undoes transactions that did not commit. Recovery uses the log to restore a transactionally consistent state.</p>
-      </details>
-      <p class="note">Based on <a href="#interview-notes">Sybase Question notes</a>.</p>
+having count(*) &gt; 1;</p></details>
+      <details><summary>How do COUNT(*) and COUNT(expression) differ?</summary><p>The guide distinguishes COUNT(*) for the number of rows found from COUNT(expression) for the number of non-NULL values.</p></details>
+      <details><summary>What does BETWEEN include?</summary><p>The guide shows that price BETWEEN 5 AND 10 is equivalent to price &gt;= 5 AND price &lt;= 10. Both endpoints are included.</p></details>
     </section>
     <section id="source-material">
       <h2>Source material</h2>
       <ul>
-        <li id="sql-server-guide"><a href="SybaseSQLServer11.doc" download>Sybase SQL Server 11 (.doc)</a></li>
-        <li id="interview-notes"><a href="Sybase_Question_Jun05.doc" download>Sybase Question notes (.doc)</a></li>
+        <li><a href="Sybase_Question_Jun05.doc" download>Sybase Question notes (.doc)</a></li>
+        <li><a href="SybaseSQLServer11.doc" download>Sybase SQL Server 11 guide (.doc)</a></li>
       </ul>
     </section>
   </article></main>
