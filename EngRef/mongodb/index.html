@@ -90,7 +90,7 @@
       .categories, .category-toggle, footer { display: none; }
     }
   </style>
-  <link rel="stylesheet" href="../page-jump.css">
+  <link rel="stylesheet" href="../page-jump.css?v=2">
 </head>
 <body>
   <header id="page-top">
@@ -98,7 +98,10 @@
     <p class="subtitle">Interview Questions &amp; Answers</p>
     <p class="tagline"><a href="../mongodb-interview-qa-1.pdf">Open the original MongoDB PDF</a></p>
   </header>
-  <button class="category-toggle" type="button" aria-controls="category-list" aria-expanded="true" hidden>Hide categories</button>
+  <div class="reading-toolbar">
+    <span class="reading-toolbar-title">MongoDB</span>
+    <button class="category-toggle" type="button" aria-controls="category-list" aria-expanded="true" hidden>Hide categories</button>
+  </div>
   <div class="reading-layout">
     <nav class="categories" id="category-list" aria-labelledby="categories-heading">
       <h2 id="categories-heading">Categories</h2>
@@ -347,6 +350,11 @@
       readingLayout.classList.toggle("categories-hidden", hideCategories);
       categoryToggle.setAttribute("aria-expanded", String(!hideCategories));
       categoryToggle.textContent = hideCategories ? "Show categories" : "Hide categories";
+
+      if (!hideCategories && window.matchMedia("(max-width: 760px)").matches &&
+          categoryList.getBoundingClientRect().top < categoryToggle.closest(".reading-toolbar").getBoundingClientRect().bottom) {
+        categoryList.scrollIntoView({block: "start"});
+      }
     });
     categoryToggle.hidden = false;
   </script>
