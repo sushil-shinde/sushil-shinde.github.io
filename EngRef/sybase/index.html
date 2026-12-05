@@ -91,9 +91,10 @@
       .categories, .category-toggle, footer { display: none; }
     }
   </style>
+  <link rel="stylesheet" href="../page-jump.css">
 </head>
 <body>
-  <header>
+  <header id="page-top">
     <h1>SYBASE QUESTION</h1>
     <p class="subtitle">June 2005</p>
     <p class="tagline"><a href="Sybase_Question_Jun05.doc" download>Download the original Word document</a></p>
@@ -2464,6 +2465,10 @@ from loca l
     <a href="Sybase_Question_Jun05.doc" download>Download the original Word document</a>
     <a href="../index.html">Back to EngRef</a>
   </footer>
+  <nav class="page-jump" aria-label="Page shortcuts">
+    <a href="#page-top">Top</a>
+    <a href="#source-material">Bottom</a>
+  </nav>
   <script>
     const categoryToggle = document.querySelector(".category-toggle");
     const categoryList = document.getElementById("category-list");

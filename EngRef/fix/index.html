@@ -90,9 +90,10 @@
       .categories, .category-toggle, footer { display: none; }
     }
   </style>
+  <link rel="stylesheet" href="../page-jump.css">
 </head>
 <body>
-  <header>
+  <header id="page-top">
     <p class="running-head">FIX Protocol — Exhaustive Q&amp;A Reference</p>
     <h1>FIX PROTOCOL</h1>
     <p class="subtitle">Exhaustive Interview Questions &amp; Answers</p>
@@ -554,6 +555,10 @@
     <a href="../FIX_Protocol_Exhaustive_QnA.docx" download>Download the original Word document</a>
     <a href="../index.html">Back to EngRef</a>
   </footer>
+  <nav class="page-jump" aria-label="Page shortcuts">
+    <a href="#page-top">Top</a>
+    <a href="#source-material">Bottom</a>
+  </nav>
   <script>
     const categoryToggle = document.querySelector(".category-toggle");
     const categoryList = document.getElementById("fix-category-list");

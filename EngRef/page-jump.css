@@ -1,0 +1,33 @@
+body { padding-bottom: max(5rem, calc(4rem + env(safe-area-inset-bottom))); }
+
+.page-jump {
+  position: fixed;
+  z-index: 2;
+  inset-inline-end: max(.75rem, env(safe-area-inset-right));
+  inset-block-end: max(.75rem, env(safe-area-inset-bottom));
+  display: flex;
+  gap: .4rem;
+}
+
+.page-jump a {
+  display: grid;
+  place-items: center;
+  min-block-size: 44px;
+  padding-inline: .85rem;
+  border-radius: .35rem;
+  background: #1f3864;
+  color: #fff;
+  font: bold 11pt "Times New Roman", Times, serif;
+  text-decoration: none;
+}
+
+.page-jump a:hover { text-decoration: underline; }
+.page-jump a:focus-visible {
+  outline: 2px solid #1f3864;
+  outline-offset: 2px;
+}
+
+@media print {
+  .page-jump { display: none; }
+  body { padding-bottom: 0; }
+}
