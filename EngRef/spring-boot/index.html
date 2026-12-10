@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="79 Spring Boot interview questions and answers for experienced Java developers.">
+  <title>Spring Boot — Interview Questions &amp; Answers</title>
+  <style>
+    html { background: #fff; }
+    body {
+      box-sizing: border-box;
+      max-width: 88rem;
+      margin: 0 auto;
+      padding: clamp(1.25rem, 4vw, 3rem);
+      color: #000;
+      font: 12pt/1.5 "Times New Roman", Times, serif;
+      overflow-wrap: anywhere;
+    }
+    header { text-align: center; }
+    .running-head { color: #595959; margin: 0 0 12pt; }
+    h1 { color: #1f3864; font-size: 23pt; margin: 0 0 3pt; }
+    .subtitle { color: #2e4057; font-size: 15pt; font-weight: bold; margin: 0 0 3pt; }
+    .tagline { color: #595959; font-style: italic; margin: 0 0 12pt; }
+    h2 {
+      color: #1f3864;
+      font-size: 14pt;
+      text-transform: uppercase;
+      margin: 12pt 0 6pt;
+      padding-bottom: 4pt;
+      border-bottom: .75pt solid #1f3864;
+    }
+    .question { font-size: 15pt; color: #1f3864; margin: 5pt 0 2pt; }
+    .answer { font-size: 15pt; margin: 0 0 4pt; text-align: justify; white-space: pre-wrap; }
+    .answer strong { color: #c00000; }
+    footer { margin-top: 18pt; border-top: .75pt solid #1f3864; padding-top: 6pt; }
+    footer a { color: #1f3864; margin-inline-end: 12pt; }
+    .reading-layout {
+      display: grid;
+      grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr);
+      align-items: start;
+      gap: clamp(1.5rem, 4vw, 3rem);
+    }
+    .categories {
+      position: sticky;
+      top: 1rem;
+      max-height: calc(100vh - 2rem);
+      overflow: auto;
+      padding-inline-end: .8rem;
+      border-inline-end: 1px solid #c6ceda;
+      font-size: 11pt;
+    }
+    .category-toggle {
+      display: block;
+      margin: 0 0 1rem;
+      padding: .35rem .65rem;
+      border: 1px solid #c6ceda;
+      border-radius: .25rem;
+      background: #fff;
+      color: #1f3864;
+      font: bold 11pt "Times New Roman", Times, serif;
+      cursor: pointer;
+    }
+    .category-toggle[hidden], .categories[hidden] { display: none; }
+    .reading-layout.categories-hidden { grid-template-columns: minmax(0, 1fr); }
+    .categories h2 { margin-top: 0; }
+    .categories ul { list-style: none; margin: 0; padding: 0; }
+    .categories a {
+      display: block;
+      padding: .28rem .15rem;
+      color: #1f3864;
+      text-decoration: none;
+    }
+    .categories a:hover, .categories a:focus-visible { text-decoration: underline; }
+    .reading-layout main { min-width: 0; }
+    section[id] { scroll-margin-top: 1rem; }
+    @media (max-width: 760px) {
+      .reading-layout { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+      .categories {
+        position: static;
+        max-height: none;
+        border-inline-end: 0;
+        padding-inline-end: 0;
+      }
+    }
+    @media print {
+      @page { size: letter; margin: .5in; }
+      body { max-width: none; padding: 0; }
+      h2, .question { break-after: avoid; }
+      .reading-layout { display: block; }
+      .categories, .category-toggle, footer { display: none; }
+    }
+      pre { background: #f4f6f9; border: 1px solid #c6ceda; padding: .8rem; overflow: auto; white-space: pre-wrap; font-size: 11pt; }
+    .qa-table-wrap { overflow-x: auto; margin: .6rem 0 1rem; }
+    .qa-table { border-collapse: collapse; width: 100%; font-size: 12pt; }
+    .qa-table th, .qa-table td { border: 1px solid #c6ceda; padding: .4rem .6rem; text-align: left; vertical-align: top; }
+    .qa-table th { background: #eef2f7; color: #1f3864; }
+  </style>
+  <link rel="stylesheet" href="../page-jump.css?v=2">
+</head>
+<body>
+  <header id="page-top">
+    <h1>SPRING BOOT</h1>
+    <p class="subtitle">Interview Questions &amp; Answers</p>
+    <p class="tagline">79 questions · Spring Boot 3.x baseline · <a href="../index.html">Back to EngRef</a></p>
+  </header>
+  <div class="reading-toolbar">
+    <span class="reading-toolbar-title">Spring Boot</span>
+    <button class="category-toggle" type="button" aria-controls="category-list" aria-expanded="true" hidden>Hide categories</button>
+  </div>
+  <div class="reading-layout">
+    <nav class="categories" id="category-list" aria-labelledby="categories-heading">
+      <h2 id="categories-heading">Categories</h2>
+      <ul>
+        <li><a href="#topic-1">1. Spring Boot Fundamentals</a></li>
+        <li><a href="#topic-2">2. Dependency Injection and Spring Beans</a></li>
+        <li><a href="#topic-3">3. REST API and Spring MVC</a></li>
+        <li><a href="#topic-4">4. Transaction Management</a></li>
+        <li><a href="#topic-5">5. Spring Data JPA and Hibernate</a></li>
+        <li><a href="#topic-6">6. AOP, Multithreading and Asynchronous Processing</a></li>
+        <li><a href="#topic-7">7. Spring Boot Microservices</a></li>
+        <li><a href="#topic-8">8. Spring Boot Security</a></li>
+        <li><a href="#topic-9">9. Monitoring, Performance and Testing</a></li>
+        <li><a href="#topic-10">10. Senior-Level Scenario-Based Interview Questions</a></li>
+        <li><a href="#topic-11">11. Spring Boot 2 vs Spring Boot 3</a></li>
+      </ul>
+    </nav>
+  <main>
+    <section id="topic-1">
+      <h2>1. Spring Boot Fundamentals</h2>
+      <h3 class="question" id="q-1">Q: 1. What is Spring Boot?</h3>
+      <p class="answer"><strong>A:</strong> Spring Boot builds on the Spring Framework to simplify standalone, production-ready applications. It provides auto-configuration, starter dependencies, embedded servers, externalized configuration, Actuator monitoring and reduced boilerplate.</p>
+      <h3 class="question" id="q-2">Q: 2. What is the difference between Spring and Spring Boot?</h3>
+      <p class="answer"><strong>A:</strong> Spring Framework provides IoC, DI, AOP, MVC and transaction infrastructure. Spring Boot builds on those features and provides opinionated defaults, managed dependencies, auto-configuration, embedded servers and production monitoring. Spring can be configured manually; Boot reduces initial setup.</p>
+      <div class="qa-table-wrap"><table class="qa-table"><thead><tr><th scope="col">Spring Framework</th><th scope="col">Spring Boot</th></tr></thead><tbody><tr><td>Core framework</td><td>Built on Spring Framework</td></tr><tr><td>Manual configuration often needed</td><td>Auto-configuration</td></tr><tr><td>Manually managed dependencies</td><td>Managed dependency versions</td></tr><tr><td>Server setup may be required</td><td>Embedded servers</td></tr><tr><td>Monitoring needs setup</td><td>Actuator</td></tr></tbody></table></div>
+      <h3 class="question" id="q-3">Q: 3. How does Spring Boot work internally?</h3>
+      <p class="answer"><strong>A:</strong> SpringApplication.run() determines the application type, prepares the environment, creates the application context, loads configuration classes, performs component scanning and auto-configuration, initializes beans, starts the embedded server (for web applications), executes runners and publishes ApplicationReadyEvent.</p>
+      <h3 class="question" id="q-4">Q: 4. What is @SpringBootApplication?</h3>
+      <p class="answer"><strong>A:</strong> It combines @SpringBootConfiguration (configuration class), @EnableAutoConfiguration (automatic configuration) and @ComponentScan (component discovery). The main method calls SpringApplication.run(TradingApplication.class, args).</p>
+      <pre><code>@SpringBootApplication
+public class TradingApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(TradingApplication.class, args);
+    }
+}</code></pre>
+      <h3 class="question" id="q-5">Q: 5. How does Spring Boot auto-configuration work internally?</h3>
+      <p class="answer"><strong>A:</strong> Modern Boot discovers auto-configuration candidates from META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports. Conditional annotations determine whether configurations apply: @ConditionalOnClass, @ConditionalOnMissingBean, @ConditionalOnProperty, @ConditionalOnBean and @ConditionalOnWebApplication. For example, defining your own DataSource normally makes the relevant default configuration back off.</p>
+      <h3 class="question" id="q-6">Q: 6. How do you disable auto-configuration?</h3>
+      <p class="answer"><strong>A:</strong> Use @SpringBootApplication(exclude = DataSourceAutoConfiguration.class), or set spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration.</p>
+      <pre><code>@SpringBootApplication(exclude = DataSourceAutoConfiguration.class)</code></pre>
+      <h3 class="question" id="q-7">Q: 7. What are Spring Boot starters?</h3>
+      <p class="answer"><strong>A:</strong> Starters group compatible dependencies: spring-boot-starter-web (MVC/REST), data-jpa (database), security, test, actuator, webflux (reactive) and cache. Boot's dependency management coordinates versions.</p>
+      <h3 class="question" id="q-8">Q: 8. What is the default embedded server?</h3>
+      <p class="answer"><strong>A:</strong> Tomcat for Spring MVC. Spring Boot 3.x also supports Jetty and Undertow. WebFlux uses Reactor Netty by default.</p>
+      <h3 class="question" id="q-9">Q: 9. How do you change the default port?</h3>
+      <p class="answer"><strong>A:</strong> Set server.port=9090 in application.properties, server: {port: 9090} in YAML, or run java -jar application.jar --server.port=9090.</p>
+      <pre><code>server.port=9090
+
+# Command line:
+java -jar application.jar --server.port=9090</code></pre>
+      <h3 class="question" id="q-10">Q: 10. What are Spring Boot profiles?</h3>
+      <p class="answer"><strong>A:</strong> Profiles select environment-specific configuration such as application-dev.properties, application-test.properties, application-uat.properties and application-prod.properties. Activate with spring.profiles.active=prod. Use @Profile("prod") on a bean or configuration class to conditionally register it.</p>
+      <pre><code>@Bean
+@Profile("prod")
+public TradingService tradingService() {
+    return new ProductionTradingService();
+}</code></pre>
+      <h3 class="question" id="q-11">Q: 11. What is the configuration property precedence?</h3>
+      <p class="answer"><strong>A:</strong> Simplified highest to lowest (excluding special test and development sources): command-line arguments → SPRING_APPLICATION_JSON → Java system properties → OS environment variables → external profile-specific config → external application config → packaged profile-specific config → packaged application config → default properties. Higher-priority values override lower-priority ones.</p>
+    </section>
+    <section id="topic-2">
+      <h2>2. Dependency Injection and Spring Beans</h2>
+      <h3 class="question" id="q-12">Q: 12. What is Inversion of Control (IoC)?</h3>
+      <p class="answer"><strong>A:</strong> Object creation and lifecycle management are delegated to the Spring container instead of being performed manually by application code.</p>
+      <h3 class="question" id="q-13">Q: 13. What is Dependency Injection (DI)?</h3>
+      <p class="answer"><strong>A:</strong> Dependencies are supplied externally by the container, through constructors, setters or fields. Constructor injection is generally preferred.</p>
+      <pre><code>@Service
+public class OrderService {
+    private final OrderRepository repository;
+    public OrderService(OrderRepository repository) {
+        this.repository = repository;
+    }
+}</code></pre>
+      <h3 class="question" id="q-14">Q: 14. Why is constructor injection preferred?</h3>
+      <p class="answer"><strong>A:</strong> It makes dependencies explicit, enables final references, simplifies unit testing and ensures required dependencies are supplied during construction. A single constructor does not require @Autowired.</p>
+      <h3 class="question" id="q-15">Q: 15. What is the difference between Spring annotations?</h3>
+      <p class="answer"><strong>A:</strong> @Component: generic managed component; @Service: business logic; @Repository: data access and exception translation support; @Controller: MVC; @RestController: REST; @Configuration: configuration class; @Bean: explicit bean registration.</p>
+      <h3 class="question" id="q-16">Q: 16. What is the difference between @Component and @Bean?</h3>
+      <p class="answer"><strong>A:</strong> @Component is placed on a class and discovered by component scanning. @Bean is placed on a factory method, allowing explicit creation and configuration, especially for third-party classes.</p>
+      <pre><code>@Configuration
+public class AppConfig {
+    @Bean
+    public ObjectMapper objectMapper() {
+        return new ObjectMapper();
+    }
+}</code></pre>
+      <h3 class="question" id="q-17">Q: 17. Explain the Spring Bean lifecycle.</h3>
+      <p class="answer"><strong>A:</strong> Bean definition → instantiation → dependency injection → Aware callbacks → BeanPostProcessor before initialization → @PostConstruct and initialization callbacks → BeanPostProcessor after initialization → ready for use → @PreDestroy/destruction callbacks when the singleton's container closes. Prototype destruction is not automatically managed.</p>
+      <h3 class="question" id="q-18">Q: 18. What are the different Spring Bean scopes?</h3>
+      <p class="answer"><strong>A:</strong> Singleton: one instance per bean definition per container (default). Prototype: new instance per container request. Request: per HTTP request. Session: per HTTP session. Application: per servlet context. WebSocket: per WebSocket session.</p>
+      <div class="qa-table-wrap"><table class="qa-table"><thead><tr><th scope="col">Scope</th><th scope="col">Lifecycle</th></tr></thead><tbody><tr><td>Singleton</td><td>One per bean definition/container</td></tr><tr><td>Prototype</td><td>New on each container request</td></tr><tr><td>Request</td><td>Per HTTP request</td></tr><tr><td>Session</td><td>Per HTTP session</td></tr><tr><td>Application</td><td>Per servlet context</td></tr><tr><td>WebSocket</td><td>Per WebSocket session</td></tr></tbody></table></div>
+      <h3 class="question" id="q-19">Q: 19. Are Spring singleton beans thread-safe?</h3>
+      <p class="answer"><strong>A:</strong> No. Multiple threads may share the same service instance. An instance variable such as int orderCount incremented with orderCount++ is unsafe under concurrency. Prefer stateless services and local variables; where appropriate use atomic operations, synchronization or concurrent collections.</p>
+      <pre><code>// Unsafe shared mutable state
+private int orderCount = 0;
+public void processOrder() {
+    orderCount++;
+}</code></pre>
+      <h3 class="question" id="q-20">Q: 20. What happens when multiple beans implement the same interface?</h3>
+      <p class="answer"><strong>A:</strong> Spring may throw NoUniqueBeanDefinitionException if it cannot resolve a dependency. @Primary selects a preferred bean; @Qualifier explicitly identifies the desired bean, for example @Qualifier("equityService") TradeService service.</p>
+      <pre><code>public OrderService(
+    @Qualifier("equityService") TradeService service) {
+    this.service = service;
+}</code></pre>
+      <h3 class="question" id="q-21">Q: 21. What is circular dependency?</h3>
+      <p class="answer"><strong>A:</strong> Two beans depend on each other, such as OrderService → TradeService → OrderService. Boot disables circular references by default from 2.6. Refactor responsibilities to eliminate the cycle; @Lazy can sometimes defer a dependency but is not the preferred architectural fix.</p>
+      <h3 class="question" id="q-22">Q: 22. What is the difference between BeanFactory and ApplicationContext?</h3>
+      <p class="answer"><strong>A:</strong> BeanFactory supplies core IoC and DI. ApplicationContext extends it with events, internationalization, integrated infrastructure and eager singleton initialization by default. Spring Boot normally uses ApplicationContext.</p>
+    </section>
+    <section id="topic-3">
+      <h2>3. REST API and Spring MVC</h2>
+      <h3 class="question" id="q-23">Q: 23. How does Spring Boot handle an HTTP request internally?</h3>
+      <p class="answer"><strong>A:</strong> Client → embedded servlet container → servlet filters → DispatcherServlet → HandlerMapping/HandlerAdapter → controller → service → repository/database. On return, message converters can serialize response objects into JSON. DispatcherServlet is the front controller.</p>
+      <h3 class="question" id="q-24">Q: 24. What is the difference between @Controller and @RestController?</h3>
+      <p class="answer"><strong>A:</strong> @Controller is commonly used for MVC views. @RestController combines @Controller and @ResponseBody so returned values normally become response bodies.</p>
+      <h3 class="question" id="q-25">Q: 25. Explain HTTP methods.</h3>
+      <p class="answer"><strong>A:</strong> GET retrieves a resource (idempotent); POST creates/processes a resource (not generally idempotent); PUT replaces a resource (idempotent); PATCH partially updates a resource (not necessarily idempotent); DELETE removes a resource (idempotent). Idempotency means the same intended server-side effect, not necessarily the same response.</p>
+      <div class="qa-table-wrap"><table class="qa-table"><thead><tr><th scope="col">HTTP method</th><th scope="col">Idempotent?</th></tr></thead><tbody><tr><td>GET</td><td>Yes</td></tr><tr><td>POST</td><td>Generally no</td></tr><tr><td>PUT</td><td>Yes</td></tr><tr><td>PATCH</td><td>Not guaranteed</td></tr><tr><td>DELETE</td><td>Yes</td></tr></tbody></table></div>
+      <h3 class="question" id="q-26">Q: 26. What is the difference between @PathVariable and @RequestParam?</h3>
+      <p class="answer"><strong>A:</strong> @PathVariable reads a URL path segment, e.g. /orders/1001 with @GetMapping("/orders/{id}"). @RequestParam reads a request parameter, e.g. /orders?status=EXECUTED.</p>
+      <pre><code>@GetMapping("/orders/{id}")
+public Order getOrder(@PathVariable Long id) {
+    return orderService.getOrder(id);
+}
+
+@GetMapping("/orders")
+public List&lt;Order&gt; getOrders(@RequestParam String status) {
+    return orderService.getOrders(status);
+}</code></pre>
+      <h3 class="question" id="q-27">Q: 27. How do you implement global exception handling?</h3>
+      <p class="answer"><strong>A:</strong> Use @RestControllerAdvice and @ExceptionHandler to map exceptions to HTTP responses, such as OrderNotFoundException to 404. In production, standardize error codes, messages and correlation IDs. Spring supports ProblemDetail for structured error responses.</p>
+      <pre><code>@RestControllerAdvice
+public class GlobalExceptionHandler {
+    @ExceptionHandler(OrderNotFoundException.class)
+    public ResponseEntity&lt;String&gt; handleException(OrderNotFoundException ex) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ex.getMessage());
+    }
+}</code></pre>
+      <h3 class="question" id="q-28">Q: 28. How do you validate REST API requests?</h3>
+      <p class="answer"><strong>A:</strong> Use Jakarta Bean Validation constraints such as @NotBlank, @Positive and @NotNull on request DTO fields, and @Valid @RequestBody on the controller parameter. Return appropriate validation errors.</p>
+      <pre><code>public record OrderRequest(
+    @NotBlank String symbol,
+    @Positive int quantity,
+    @NotNull @Positive BigDecimal price
+) {}
+
+@PostMapping("/orders")
+public ResponseEntity&lt;Order&gt; createOrder(@Valid @RequestBody OrderRequest request) {
+    return ResponseEntity.status(HttpStatus.CREATED)
+        .body(orderService.createOrder(request));
+}</code></pre>
+      <h3 class="question" id="q-29">Q: 29. What is the difference between Filter, Interceptor and AOP?</h3>
+      <p class="answer"><strong>A:</strong> Servlet filters surround HTTP request/response processing, useful for headers and security. Spring MVC interceptors operate around handler execution and expose MVC handler information. AOP advises eligible Spring bean method executions, useful for transactions, auditing and logging.</p>
+      <div class="qa-table-wrap"><table class="qa-table"><thead><tr><th scope="col">Feature</th><th scope="col">Filter</th><th scope="col">Interceptor</th><th scope="col">AOP</th></tr></thead><tbody><tr><td>Level</td><td>Servlet</td><td>Spring MVC</td><td>Bean method</td></tr><tr><td>Use</td><td>Security, headers</td><td>Request logging</td><td>Transactions, auditing</td></tr></tbody></table></div>
+    </section>
+    <section id="topic-4">
+      <h2>4. Transaction Management</h2>
+      <h3 class="question" id="q-30">Q: 30. What is @Transactional?</h3>
+      <p class="answer"><strong>A:</strong> It defines transaction boundaries around a method or class. Related operations can commit or roll back together. For example, debit and credit operations in a funds transfer should participate in the same database transaction, and an exception triggering rollback should undo both.</p>
+      <pre><code>@Transactional
+public void transferFunds(Long source, Long destination, BigDecimal amount) {
+    accountRepository.debit(source, amount);
+    accountRepository.credit(destination, amount);
+}</code></pre>
+      <h3 class="question" id="q-31">Q: 31. How does @Transactional work internally?</h3>
+      <p class="answer"><strong>A:</strong> By default, a Spring AOP proxy intercepts eligible calls, uses a transaction manager to begin or join a transaction, executes the target method and commits or rolls back according to transaction rules. Imperative transaction context is normally associated with the current thread.</p>
+      <h3 class="question" id="q-32">Q: 32. When does @Transactional not work?</h3>
+      <p class="answer"><strong>A:</strong> Common proxy-mode pitfalls: self-invocation, private methods, manually created objects, methods not eligible for proxy interception, swallowed exceptions, checked exceptions without rollback rules and new threads. An internal call from processOrder() to saveOrder() bypasses the proxy; move the transactional operation to a separate Spring bean. If the caller already has a transaction, the internal call still participates in it.</p>
+      <pre><code>@Service
+public class OrderService {
+    public void processOrder() {
+        saveOrder(); // Self-invocation bypasses proxy
+    }
+    @Transactional
+    public void saveOrder() {
+        // Database operations
+    }
+}</code></pre>
+      <h3 class="question" id="q-33">Q: 33. Does Spring roll back transactions for checked exceptions?</h3>
+      <p class="answer"><strong>A:</strong> By default, RuntimeException and Error cause rollback; checked exceptions do not. Use @Transactional(rollbackFor = Exception.class) or appropriate configured rollback rules when required.</p>
+      <pre><code>@Transactional(rollbackFor = Exception.class)
+public void processTrade() throws Exception {
+    // Business operations
+}</code></pre>
+      <h3 class="question" id="q-34">Q: 34. Explain transaction propagation.</h3>
+      <p class="answer"><strong>A:</strong> REQUIRED: join or create (default). REQUIRES_NEW: suspend existing and create an independent transaction. SUPPORTS: join if available. NOT_SUPPORTED: suspend and execute without one. MANDATORY: requires an existing transaction. NEVER: fails if one exists. NESTED: savepoint-based nested scope when supported.</p>
+      <div class="qa-table-wrap"><table class="qa-table"><thead><tr><th scope="col">Propagation</th><th scope="col">Behavior</th></tr></thead><tbody><tr><td>REQUIRED</td><td>Join or create</td></tr><tr><td>REQUIRES_NEW</td><td>Independent transaction</td></tr><tr><td>SUPPORTS</td><td>Join if available</td></tr><tr><td>NOT_SUPPORTED</td><td>Run without transaction</td></tr><tr><td>MANDATORY</td><td>Must exist</td></tr><tr><td>NEVER</td><td>Must not exist</td></tr><tr><td>NESTED</td><td>Savepoint if supported</td></tr></tbody></table></div>
+      <h3 class="question" id="q-35">Q: 35. What is the difference between REQUIRED and REQUIRES_NEW?</h3>
+      <p class="answer"><strong>A:</strong> REQUIRED shares the existing physical transaction; REQUIRES_NEW suspends it and uses an independent physical transaction that can commit or roll back separately. Example: an audit record may need to persist even if the order transaction fails. REQUIRES_NEW requires sufficient connection pool capacity.</p>
+      <h3 class="question" id="q-36">Q: 36. What are transaction isolation levels?</h3>
+      <p class="answer"><strong>A:</strong> READ_UNCOMMITTED permits dirty, non-repeatable and phantom reads; READ_COMMITTED prevents dirty reads; REPEATABLE_READ prevents dirty and non-repeatable reads; SERIALIZABLE prevents all three. These are standard minimum guarantees; individual databases may be stronger. Spring defaults to the database's isolation level.</p>
+      <div class="qa-table-wrap"><table class="qa-table"><thead><tr><th scope="col">Isolation</th><th scope="col">Dirty read prevented</th><th scope="col">Non-repeatable read prevented</th><th scope="col">Phantom read prevented</th></tr></thead><tbody><tr><td>READ_UNCOMMITTED</td><td>No</td><td>No</td><td>No</td></tr><tr><td>READ_COMMITTED</td><td>Yes</td><td>No</td><td>No</td></tr><tr><td>REPEATABLE_READ</td><td>Yes</td><td>Yes</td><td>No</td></tr><tr><td>SERIALIZABLE</td><td>Yes</td><td>Yes</td><td>Yes</td></tr></tbody></table></div>
+      <h3 class="question" id="q-37">Q: 37. What is UnexpectedRollbackException?</h3>
+      <p class="answer"><strong>A:</strong> An inner REQUIRED method marks a shared transaction rollback-only. The outer method catches the exception and continues, then attempts commit. Spring throws UnexpectedRollbackException because the shared transaction must roll back.</p>
+    </section>
+    <section id="topic-5">
+      <h2>5. Spring Data JPA and Hibernate</h2>
+      <h3 class="question" id="q-38">Q: 38. What is the difference between JPA, Hibernate and Spring Data JPA?</h3>
+      <p class="answer"><strong>A:</strong> JPA is the persistence specification. Hibernate implements JPA. Spring Data JPA provides a repository abstraction on top of JPA, reducing data-access boilerplate.</p>
+      <h3 class="question" id="q-39">Q: 39. What is the difference between save() and saveAndFlush()?</h3>
+      <p class="answer"><strong>A:</strong> save() persists or merges an entity into the persistence context. SQL synchronization may occur later. saveAndFlush() also flushes pending persistence-context changes to the database immediately. Flush is not commit: an active transaction may still roll back.</p>
+      <h3 class="question" id="q-40">Q: 40. What is the N+1 query problem?</h3>
+      <p class="answer"><strong>A:</strong> Fetching 100 orders and lazily accessing each order's trade collection can produce 1 initial query plus 100 additional queries. A suitable fetch join, @EntityGraph, DTO projection or batch fetching can reduce query count. Beware collection fetch joins with pagination.</p>
+      <pre><code>@Query("""
+    SELECT DISTINCT o FROM Order o JOIN FETCH o.trades
+    """)
+List&lt;Order&gt; findOrdersWithTrades();</code></pre>
+      <h3 class="question" id="q-41">Q: 41. What is the difference between lazy and eager loading?</h3>
+      <p class="answer"><strong>A:</strong> Lazy loading generally fetches associations on access; eager loading requires associated data to be fetched eagerly. Both can produce N+1 queries. Eager loading does not guarantee one SQL query. Choose fetch plans based on actual use cases.</p>
+      <h3 class="question" id="q-42">Q: 42. What is LazyInitializationException?</h3>
+      <p class="answer"><strong>A:</strong> An uninitialized lazy association is accessed after its Hibernate session closes. Fetch the necessary data within a transaction, use DTO projections, JOIN FETCH or entity graphs. Making all associations eager is not a good general solution.</p>
+      <h3 class="question" id="q-43">Q: 43. What is the difference between optimistic and pessimistic locking?</h3>
+      <p class="answer"><strong>A:</strong> Optimistic locking uses a version field (@Version) to detect conflicting writes; conflicts fail and may need a controlled retry. Pessimistic locking acquires database locks, e.g. @Lock(LockModeType.PESSIMISTIC_WRITE). It may block and requires care around deadlocks. Choose based on contention and workload.</p>
+      <pre><code>@Entity
+public class Trade {
+    @Id private Long id;
+    @Version private Long version;
+}
+
+@Lock(LockModeType.PESSIMISTIC_WRITE)
+@Query("SELECT a FROM Account a WHERE a.id = :id")
+Optional&lt;Account&gt; findForUpdate(@Param("id") Long id);</code></pre>
+      <div class="qa-table-wrap"><table class="qa-table"><thead><tr><th scope="col">Optimistic</th><th scope="col">Pessimistic</th></tr></thead><tbody><tr><td>Detect conflict</td><td>Acquire lock</td></tr><tr><td>@Version</td><td>PESSIMISTIC_WRITE</td></tr><tr><td>Can fail on conflicting update</td><td>Can block or deadlock</td></tr></tbody></table></div>
+      <h3 class="question" id="q-44">Q: 44. What is HikariCP?</h3>
+      <p class="answer"><strong>A:</strong> A high-performance JDBC connection pool commonly used by Spring Boot. Reuses connections instead of creating one per request. Example settings: spring.datasource.hikari.maximum-pool-size=20, minimum-idle=5, connection-timeout=30000. Size the pool based on workload and database capacity, not arbitrary defaults.</p>
+      <pre><code>spring.datasource.hikari.maximum-pool-size=20
+spring.datasource.hikari.minimum-idle=5
+spring.datasource.hikari.connection-timeout=30000</code></pre>
+    </section>
+    <section id="topic-6">
+      <h2>6. AOP, Multithreading and Asynchronous Processing</h2>
+      <h3 class="question" id="q-45">Q: 45. What is Spring AOP?</h3>
+      <p class="answer"><strong>A:</strong> Aspect-Oriented Programming separates cross-cutting concerns from business logic, such as logging, transactions and authorization. Aspect: cross-cutting functionality. Advice: code executed around a join point. Pointcut: expression selecting join points. Join point: method execution in Spring AOP. Proxy: intercepting object.</p>
+      <h3 class="question" id="q-46">Q: 46. What is the difference between JDK dynamic proxies and CGLIB proxies?</h3>
+      <p class="answer"><strong>A:</strong> JDK proxies implement interfaces and intercept exposed interface methods. CGLIB proxies subclass the target and cannot override final or private methods. Boot normally defaults to class-based AOP proxies unless configured otherwise.</p>
+      <div class="qa-table-wrap"><table class="qa-table"><thead><tr><th scope="col">JDK</th><th scope="col">CGLIB</th></tr></thead><tbody><tr><td>Interface-based</td><td>Subclass-based</td></tr><tr><td>Requires interface</td><td>No interface required</td></tr><tr><td>Exposed interface methods</td><td>Cannot override final/private methods</td></tr></tbody></table></div>
+      <h3 class="question" id="q-47">Q: 47. How does @Async work?</h3>
+      <p class="answer"><strong>A:</strong> With @EnableAsync, eligible @Async method calls pass through a proxy and run in a task executor. Use CompletableFuture for results. Self-invocation bypasses the proxy; handle exceptions and configure executor capacity. Transaction and thread-local context do not automatically propagate to another thread.</p>
+      <pre><code>@Configuration
+@EnableAsync
+public class AsyncConfig {}
+
+@Service
+public class NotificationService {
+    @Async
+    public CompletableFuture&lt;String&gt; sendNotification() {
+        return CompletableFuture.completedFuture("Sent");
+    }
+}</code></pre>
+      <h3 class="question" id="q-48">Q: 48. How do you configure a custom thread pool?</h3>
+      <p class="answer"><strong>A:</strong> Define a ThreadPoolTaskExecutor bean with core pool size, maximum pool size, bounded queue, thread-name prefix and rejection policy. Select the executor using @Async("tradeExecutor"). Monitor queue size and saturation; avoid arbitrary production sizing.</p>
+      <pre><code>@Bean("tradeExecutor")
+public Executor tradeExecutor() {
+    ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
+    executor.setCorePoolSize(10);
+    executor.setMaxPoolSize(20);
+    executor.setQueueCapacity(100);
+    executor.setThreadNamePrefix("Trade-");
+    return executor;
+}
+
+@Async("tradeExecutor")
+public void processTrade() {
+    // Process trade
+}</code></pre>
+      <h3 class="question" id="q-49">Q: 49. What is the difference between Spring MVC and Spring WebFlux?</h3>
+      <p class="answer"><strong>A:</strong> MVC is servlet-based, traditionally blocking, and works naturally with JDBC/JPA. WebFlux is reactive, designed for non-blocking processing, often uses Reactor Netty, and uses Mono/Flux and reactive drivers. WebFlux is not automatically faster; blocking calls can undermine its scalability.</p>
+      <div class="qa-table-wrap"><table class="qa-table"><thead><tr><th scope="col">MVC</th><th scope="col">WebFlux</th></tr></thead><tbody><tr><td>Servlet-based</td><td>Reactive</td></tr><tr><td>Usually blocking</td><td>Non-blocking design</td></tr><tr><td>Tomcat commonly</td><td>Reactor Netty commonly</td></tr><tr><td>Objects/collections</td><td>Mono/Flux</td></tr><tr><td>JDBC/JPA</td><td>Reactive drivers</td></tr></tbody></table></div>
+      <h3 class="question" id="q-50">Q: 50. What are virtual threads in Spring Boot?</h3>
+      <p class="answer"><strong>A:</strong> Java 21 introduced standard lightweight virtual threads. Boot 3.2+ supports spring.threads.virtual.enabled=true. They help scale blocking I/O workloads, but do not increase database capacity or accelerate CPU-bound work.</p>
+      <pre><code>spring.threads.virtual.enabled=true</code></pre>
+    </section>
+    <section id="topic-7">
+      <h2>7. Spring Boot Microservices</h2>
+      <h3 class="question" id="q-51">Q: 51. What is a microservice?</h3>
+      <p class="answer"><strong>A:</strong> An independently deployable service responsible for a specific business capability. Example trading architecture: client → API gateway → order, risk and market data services → Kafka/event bus → execution, position and audit services. Actual exchange connectivity and low-latency paths may require different designs.</p>
+      <h3 class="question" id="q-52">Q: 52. How do microservices communicate?</h3>
+      <p class="answer"><strong>A:</strong> Synchronous: REST, gRPC or HTTP clients such as OpenFeign, useful for immediate responses. Asynchronous: Kafka, RabbitMQ or event-driven messaging, useful for decoupled processing.</p>
+      <h3 class="question" id="q-53">Q: 53. What is a circuit breaker?</h3>
+      <p class="answer"><strong>A:</strong> It prevents repeated calls to an unhealthy downstream dependency. CLOSED: requests flow. OPEN: requests are blocked after a failure threshold. HALF-OPEN: limited trial calls determine whether to close or reopen. Resilience4j is a common implementation.</p>
+      <h3 class="question" id="q-54">Q: 54. What is the difference between Retry, Circuit Breaker and Bulkhead?</h3>
+      <p class="answer"><strong>A:</strong> Retry repeats transiently failed operations; Circuit Breaker stops calls to unhealthy services; Bulkhead isolates resources; Rate Limiter controls frequency; Timeout limits waiting. In trading, retries must be idempotent or reconciled to avoid duplicates.</p>
+      <div class="qa-table-wrap"><table class="qa-table"><thead><tr><th scope="col">Pattern</th><th scope="col">Purpose</th></tr></thead><tbody><tr><td>Retry</td><td>Repeat transient failure</td></tr><tr><td>Circuit Breaker</td><td>Stop unhealthy calls</td></tr><tr><td>Bulkhead</td><td>Isolate resources</td></tr><tr><td>Rate Limiter</td><td>Control frequency</td></tr><tr><td>Timeout</td><td>Limit waiting</td></tr></tbody></table></div>
+      <h3 class="question" id="q-55">Q: 55. How do you manage distributed transactions?</h3>
+      <p class="answer"><strong>A:</strong> Local @Transactional does not automatically span independent services. Use Saga, transactional outbox, compensating actions and idempotent consumers as appropriate. Two-phase commit is possible for compatible participants but increases coupling and operational complexity.</p>
+      <h3 class="question" id="q-56">Q: 56. What is the Saga pattern?</h3>
+      <p class="answer"><strong>A:</strong> A distributed workflow is split into local transactions with compensating actions. Example: create order → reserve funds → execute trade → confirm order. If execution definitively fails, release funds and cancel the order. An executed trade cannot simply be rolled back. Saga can use orchestration or choreography.</p>
+      <h3 class="question" id="q-57">Q: 57. What is the Transactional Outbox pattern?</h3>
+      <p class="answer"><strong>A:</strong> Save business data and an outgoing event record in the same database transaction. A separate publisher or CDC process sends the event to Kafka. This avoids the database-update/event-publication dual-write gap. Consumers must still handle duplicates.</p>
+    </section>
+    <section id="topic-8">
+      <h2>8. Spring Boot Security</h2>
+      <h3 class="question" id="q-58">Q: 58. What is the difference between authentication and authorization?</h3>
+      <p class="answer"><strong>A:</strong> Authentication verifies identity; authorization determines allowed actions. A trader may submit orders while a supervisor may additionally approve restricted operations.</p>
+      <h3 class="question" id="q-59">Q: 59. How does JWT authentication work?</h3>
+      <p class="answer"><strong>A:</strong> Client authenticates with an identity provider → provider issues signed token → client sends Bearer token → resource server validates signature, expiration, issuer and configured audience → permissions checked → controller. Signed JWTs are not necessarily encrypted; avoid sensitive payloads.</p>
+      <h3 class="question" id="q-60">Q: 60. How do you configure Spring Security in Spring Boot 3?</h3>
+      <p class="answer"><strong>A:</strong> Use a SecurityFilterChain bean with HttpSecurity. Configure authorizeHttpRequests, requestMatchers, roles and oauth2ResourceServer(jwt) as required. Configure the JWT decoder and authority mapping. WebSecurityConfigurerAdapter is no longer available in Spring Security 6.</p>
+      <pre><code>@Configuration
+@EnableWebSecurity
+public class SecurityConfig {
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        http.authorizeHttpRequests(auth -&gt; auth
+            .requestMatchers("/actuator/health").permitAll()
+            .requestMatchers("/admin/**").hasRole("ADMIN")
+            .anyRequest().authenticated());
+        http.oauth2ResourceServer(oauth -&gt; oauth.jwt(Customizer.withDefaults()));
+        return http.build();
+    }
+}</code></pre>
+      <h3 class="question" id="q-61">Q: 61. What is the difference between 401 and 403?</h3>
+      <p class="answer"><strong>A:</strong> 401 Unauthorized indicates missing or invalid authentication. 403 Forbidden indicates that the request is understood but access is denied.</p>
+      <h3 class="question" id="q-62">Q: 62. What is the difference between CORS and CSRF?</h3>
+      <p class="answer"><strong>A:</strong> CORS controls whether browser JavaScript can access cross-origin responses. CSRF protection prevents forged requests that exploit automatically attached credentials, especially cookies. CORS is not authentication; do not disable CSRF without evaluating the authentication design.</p>
+    </section>
+    <section id="topic-9">
+      <h2>9. Monitoring, Performance and Testing</h2>
+      <h3 class="question" id="q-63">Q: 63. What is Spring Boot Actuator?</h3>
+      <p class="answer"><strong>A:</strong> Production monitoring and management endpoints: /actuator/health, info, metrics, beans, conditions, loggers, threaddump, heapdump and prometheus (when configured). Enable and expose endpoints selectively and secure sensitive endpoints.</p>
+      <h3 class="question" id="q-64">Q: 64. How do you implement caching?</h3>
+      <p class="answer"><strong>A:</strong> Enable @EnableCaching; use @Cacheable to reuse results, @CachePut to execute and update cache, and @CacheEvict to remove entries. Redis and Caffeine are common providers. Data freshness, eviction and expiration are especially important in trading.</p>
+      <pre><code>@EnableCaching
+@Configuration
+public class CacheConfig {}
+
+@Cacheable(value = "instruments", key = "#symbol")
+public Instrument getInstrument(String symbol) {
+    return instrumentRepository.findBySymbol(symbol);
+}</code></pre>
+      <h3 class="question" id="q-65">Q: 65. How do you improve Spring Boot application performance?</h3>
+      <p class="answer"><strong>A:</strong> Measure first. Investigate database queries, connection pool utilization, executor saturation, downstream latency, GC, memory, lock contention, serialization and caching. Monitor p95 and p99 latency, not only averages.</p>
+      <h3 class="question" id="q-66">Q: 66. What is the difference between unit and integration testing?</h3>
+      <p class="answer"><strong>A:</strong> Unit tests isolate a component, typically with JUnit and Mockito. Integration tests verify interactions with actual infrastructure or other components, using Spring Boot Test and Testcontainers when appropriate. Unit tests are generally faster.</p>
+      <h3 class="question" id="q-67">Q: 67. Explain Spring Boot testing annotations.</h3>
+      <p class="answer"><strong>A:</strong> @SpringBootTest loads the full context; @WebMvcTest tests MVC slices; @DataJpaTest tests JPA slices; @MockitoBean overrides a context bean with a Mockito mock; @Mock creates a mock; @InjectMocks creates a test object with mocks; @AutoConfigureMockMvc configures MockMvc; @ActiveProfiles selects profiles. @MockitoBean is available in Framework 6.2/Boot 3.4 onward; older Boot versions use @MockBean.</p>
+      <h3 class="question" id="q-68">Q: 68. What is Testcontainers?</h3>
+      <p class="answer"><strong>A:</strong> A library that runs temporary containerized dependencies, such as PostgreSQL, Kafka, Redis or MySQL, for realistic integration testing instead of relying only on mocks or in-memory substitutes.</p>
+    </section>
+    <section id="topic-10">
+      <h2>10. Senior-Level Scenario-Based Interview Questions</h2>
+      <h3 class="question" id="q-69">Q: 69. A customer submits the same trade twice. How would you prevent duplicate orders?</h3>
+      <p class="answer"><strong>A:</strong> Use a unique client order ID as an idempotency key. Enforce uniqueness at database level and store the original result. Identical requests return the existing result; the same key with a different payload is rejected. Handle concurrent submissions atomically.</p>
+      <h3 class="question" id="q-70">Q: 70. The order service saves an order successfully, but Kafka publishing fails. How would you handle this?</h3>
+      <p class="answer"><strong>A:</strong> Use the transactional outbox: persist the order and pending event in one transaction; publish with a separate process and controlled retries. Consumers process messages idempotently.</p>
+      <h3 class="question" id="q-71">Q: 71. Your Spring Boot API response time suddenly increases from 100 milliseconds to 5 seconds. How would you investigate?</h3>
+      <p class="answer"><strong>A:</strong> Check metrics/errors and recent changes; use distributed tracing to locate slow requests; inspect database queries and connection pools, thread dumps and lock contention, downstream latency, CPU, memory and GC. Resolve the measured bottleneck and verify recovery.</p>
+      <h3 class="question" id="q-72">Q: 72. Two threads attempt to update the same account balance. How would you prevent incorrect balances?</h3>
+      <p class="answer"><strong>A:</strong> Use database-level concurrency control: optimistic locking, pessimistic locking, atomic conditional SQL updates or appropriate isolation. Java synchronized alone cannot coordinate separate application instances.</p>
+      <h3 class="question" id="q-73">Q: 73. An external exchange API times out after submitting a trade. Would you retry?</h3>
+      <p class="answer"><strong>A:</strong> Not blindly. A timeout does not establish failure; the exchange may have accepted the order. Reconcile using the unique client order ID and use supported idempotent submission mechanisms before retrying.</p>
+      <h3 class="question" id="q-74">Q: 74. How would you design a highly available Spring Boot application?</h3>
+      <p class="answer"><strong>A:</strong> Multiple stateless instances behind a load balancer, health/readiness checks, database redundancy, graceful shutdown, fault isolation, monitoring and recovery. Critical trading also requires disaster recovery, message reconciliation and business continuity.</p>
+      <h3 class="question" id="q-75">Q: 75. How would you prevent message loss in a Kafka-based Spring Boot application?</h3>
+      <p class="answer"><strong>A:</strong> Use appropriate producer acknowledgments, replication and durable topic settings; acknowledge or commit consumer offsets after successful processing. Implement controlled retries and a dead-letter strategy where appropriate. Handle duplicates because delivery may occur more than once.</p>
+      <h3 class="question" id="q-76">Q: 76. How would you handle millions of market data updates?</h3>
+      <p class="answer"><strong>A:</strong> Separate ingestion from downstream processing. Evaluate partitioned messaging, efficient serialization, bounded queues, parallel processing and suitable in-memory structures. Monitor lag, throughput and tail latency; verify Spring Boot and broker-based messaging meet latency-critical requirements.</p>
+      <h3 class="question" id="q-77">Q: 77. How would you deploy a new version without downtime?</h3>
+      <p class="answer"><strong>A:</strong> Use rolling, blue-green or canary deployment with readiness checks, graceful shutdown, backward-compatible schema changes and API compatibility. Verify in-flight orders and messages are handled safely.</p>
+      <h3 class="question" id="q-78">Q: 78. How would you secure sensitive configuration?</h3>
+      <p class="answer"><strong>A:</strong> Avoid credentials in source control. Use a secrets manager such as HashiCorp Vault or AWS Secrets Manager, restricted access, credential rotation and audit logging. Exclude secrets from application logs.</p>
+    </section>
+    <section id="topic-11">
+      <h2>11. Spring Boot 2 vs Spring Boot 3</h2>
+      <h3 class="question" id="q-79">Q: 79. What are the major differences?</h3>
+      <p class="answer"><strong>A:</strong> Boot 2.x: minimum Java 8, Framework 5, Security 5, Hibernate 5, javax enterprise APIs, Spring Cloud Sleuth commonly used. Boot 3.x: minimum Java 17, Framework 6, Security 6, Hibernate 6, jakarta enterprise APIs, Micrometer Tracing, integrated AOT/native image support, virtual threads from 3.2 with Java 21. Migration needs dependency compatibility, Jakarta changes, Hibernate/security updates and regression testing.</p>
+      <div class="qa-table-wrap"><table class="qa-table"><thead><tr><th scope="col">Feature</th><th scope="col">Boot 2.x</th><th scope="col">Boot 3.x</th></tr></thead><tbody><tr><td>Minimum Java</td><td>8</td><td>17</td></tr><tr><td>Spring Framework</td><td>5</td><td>6</td></tr><tr><td>Security</td><td>5</td><td>6</td></tr><tr><td>Enterprise APIs</td><td>javax</td><td>jakarta</td></tr><tr><td>Hibernate</td><td>5</td><td>6</td></tr><tr><td>Tracing</td><td>Sleuth</td><td>Micrometer Tracing</td></tr><tr><td>Virtual threads</td><td>Not directly supported</td><td>3.2+ with Java 21</td></tr></tbody></table></div>
+    </section>
+  </main>
+  </div>
+  <footer id="source-material">
+    <a href="https://docs.spring.io/spring-boot/reference/">Spring Boot documentation</a>
+    <a href="https://docs.spring.io/spring-framework/reference/">Spring Framework documentation</a>
+    <a href="../index.html">Back to EngRef</a>
+  </footer>
+  <nav class="page-jump" aria-label="Page shortcuts">
+    <a href="#page-top">Top</a>
+    <a href="#source-material">Bottom</a>
+  </nav>
+  <script>
+    const categoryToggle = document.querySelector(".category-toggle");
+    const categoryList = document.getElementById("category-list");
+    const readingLayout = document.querySelector(".reading-layout");
+
+    categoryToggle.addEventListener("click", () => {
+      const hideCategories = !categoryList.hidden;
+      categoryList.hidden = hideCategories;
+      readingLayout.classList.toggle("categories-hidden", hideCategories);
+      categoryToggle.setAttribute("aria-expanded", String(!hideCategories));
+      categoryToggle.textContent = hideCategories ? "Show categories" : "Hide categories";
+
+      if (!hideCategories && window.matchMedia("(max-width: 760px)").matches &&
+          categoryList.getBoundingClientRect().top < categoryToggle.closest(".reading-toolbar").getBoundingClientRect().bottom) {
+        categoryList.scrollIntoView({block: "start"});
+      }
+    });
+    categoryToggle.hidden = false;
+  </script>
+</body>
+</html>
